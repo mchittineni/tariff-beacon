@@ -52,6 +52,7 @@ beforeEach(() => {
 });
 
 interface Setup {
+  products?: ReadonlySet<string>;
   details?: ProductDetails;
   product?: Partial<KrakenProduct>;
   tariffs?: readonly KrakenTariff[];
@@ -60,6 +61,7 @@ interface Setup {
 }
 
 function collect({
+  products,
   details = {},
   product,
   tariffs = [tariff],
@@ -88,7 +90,7 @@ function collect({
       return Promise.resolve(select(list, from, to));
     }
   };
-  return collectKraken({ ...octopusSource, getDetails: () => details }, now, client);
+  return collectKraken({ ...octopusSource, getDetails: () => details }, { products, now, client });
 }
 
 async function records(setup: Setup): Promise<readonly Tariff[]> {
@@ -396,6 +398,13 @@ describe("products", () => {
     const [record] = await records({ product: { brand: "COOP_ENERGY" }, rates });
     expect(record?.supplier.id).toBe("octopus-energy");
     expect(record?.brand).toEqual({ id: "co-op-energy", name: "Co-op Energy" });
+  });
+
+  test("can collect only some products", async () => {
+    const other = await collect({ products: new Set(["OTHER"]), rates });
+    expect(other).toEqual({ tariffs: [], excluded: [], failures: [] });
+    expect(requests).toEqual([]);
+    expect((await collect({ products: new Set(["TEST"]), rates })).tariffs).toHaveLength(1);
   });
 
   test("lists what was left out and why", async () => {

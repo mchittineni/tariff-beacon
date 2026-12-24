@@ -1,22 +1,13 @@
-import { readFileSync } from "node:fs";
-import { regionCodeSchema, tariffSchema, type Tariff } from "@tariff-beacon/schema";
+import type { Tariff } from "@tariff-beacon/schema";
 import { describe, expect, test } from "vitest";
 import type { CollectorResult } from "../../src/collector.ts";
 import { approvals, type Approval } from "../../src/quality/approvals.ts";
 import { reviewTariffs, type ReviewOptions } from "../../src/quality/review.ts";
+import { loadFixture as load } from "../load-fixture.ts";
 
 const now = new Date("2026-12-23T12:00:00Z");
 const SOURCE = "test";
 const price = (value: number) => ({ excVat: value, incVat: value });
-
-/** Real prices for London, from the schema package, repeated in every region. */
-function load(name: string, change: Partial<Tariff> = {}): Tariff[] {
-  const url = new URL(`../../../schema/fixtures/${name}.json`, import.meta.url);
-  const tariff = tariffSchema.parse(JSON.parse(readFileSync(url, "utf8")));
-  const effective = { from: "2026-12-01T00:00:00Z", to: null };
-  const provenance = { ...tariff.provenance, effective };
-  return regionCodeSchema.options.map((region) => ({ ...tariff, provenance, region, ...change }));
-}
 
 const withRate = (value: number, change: Partial<Tariff> = {}) =>
   load("single", { rates: { type: "single", rate: price(value) }, ...change });
