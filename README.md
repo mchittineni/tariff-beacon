@@ -4,7 +4,7 @@
 
 Open-source tracker for UK energy tariffs: up-to-date rates across suppliers and switching recommendations based on your needs.
 
-> **Status:** early development. The project skeleton is in place, but it does not collect or show any rates yet.
+> **Status:** early development. The project skeleton is in place, but it does not publish or show any rates yet.
 
 - [Roadmap](ROADMAP.md)
 - [Architecture decisions](docs/adr/README.md)
@@ -27,15 +27,15 @@ Then open <http://localhost:4321/tariff-beacon>.
 
 ## Commands
 
-| Command           | What it does                                     |
-| ----------------- | ------------------------------------------------ |
-| `npm install`     | Installs everything                              |
-| `npm run dev`     | Runs the website locally                         |
-| `npm test`        | Runs the unit tests                              |
-| `npm run check`   | Checks formatting, linting and types, then tests |
-| `npm run format`  | Fixes formatting                                 |
-| `npm run build`   | Builds the website into `apps/web/dist`          |
-| `npm run collect` | Runs the data collectors. There are none so far  |
+| Command           | What it does                                                 |
+| ----------------- | ------------------------------------------------------------ |
+| `npm install`     | Installs everything                                          |
+| `npm run dev`     | Runs the website locally                                     |
+| `npm test`        | Runs the unit tests                                          |
+| `npm run check`   | Checks formatting, linting and types, then tests             |
+| `npm run format`  | Fixes formatting                                             |
+| `npm run build`   | Builds the website into `apps/web/dist`                      |
+| `npm run collect` | Collects Octopus Energy, Co-op Energy and London Power rates |
 
 ## Project layout
 
