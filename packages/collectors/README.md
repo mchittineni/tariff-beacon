@@ -77,7 +77,7 @@ Small mistakes can still get through, such as a price that is 10% wrong.
 
 #### Approve held data
 
-If the data is right, add an entry to [`data/approvals.json`](data/approvals.json) and say how you checked it. For a one-off change, set `until` to a day or two ahead. For a tariff that is not sold everywhere, list the `regions` that must still have a price.
+If the data is right, add an entry to [`data/approvals.json`](data/approvals.json) and say how you checked it. For a one-off change, set `until` to a day or two ahead. For a tariff that is not sold everywhere, list the `regions` that must still have a price. If a supplier drops a whole set of prices, use an empty list and set `until`.
 
 ### Octopus Energy
 
