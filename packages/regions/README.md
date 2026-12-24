@@ -37,3 +37,5 @@ A postcode is personal data. It goes to Octopus Energy to find the region, and i
 ## Sources
 
 Region names are based on the boundary data above. The example postcodes in `fixtures` are random public postcodes from [postcodes.io](https://postcodes.io), one for each region. The boundary map confirms the region of each one.
+
+Boundary data: Supported by National Energy SO Open Data. Postcodes: contains Ordnance Survey data © Crown copyright and database right 2025, Royal Mail data © Royal Mail copyright and database right 2025, and National Statistics and NRS data © Crown copyright and database right 2025. See [data sources](../../docs/data-sources.md).
