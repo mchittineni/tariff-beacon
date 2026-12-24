@@ -20,6 +20,7 @@
     "dev": "npm run dev --workspace @tariff-beacon/web --",
     "build": "npm run build --workspace @tariff-beacon/web --",
     "collect": "npm run collect --workspace @tariff-beacon/collectors --",
+    "schema": "npm run generate --workspace @tariff-beacon/schema",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
