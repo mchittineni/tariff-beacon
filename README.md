@@ -2,11 +2,46 @@
 
 Open-source tracker for UK energy tariffs: up-to-date rates across suppliers and switching recommendations based on your needs.
 
-> **Status:** planning. There is nothing to run yet.
+> **Status:** early development. The project skeleton is in place, but it does not collect or show any rates yet.
 
 - [Roadmap](ROADMAP.md)
 - [Architecture decisions](docs/adr/README.md)
 - [Open issues](https://github.com/mchittineni/uk-energy-radar/issues)
+
+## Run it locally
+
+You need [Node.js](https://nodejs.org/) 26.3 or later. If you use nvm, run `nvm install` in the project folder to get it.
+
+```sh
+git clone https://github.com/mchittineni/uk-energy-radar.git
+cd uk-energy-radar
+npm install
+npm run dev
+```
+
+Then open <http://localhost:4321/uk-energy-radar>.
+
+## Commands
+
+| Command           | What it does                                     |
+| ----------------- | ------------------------------------------------ |
+| `npm install`     | Installs everything                              |
+| `npm run dev`     | Runs the website locally                         |
+| `npm test`        | Runs the unit tests                              |
+| `npm run check`   | Checks formatting, linting and types, then tests |
+| `npm run format`  | Fixes formatting                                 |
+| `npm run build`   | Builds the website into `apps/web/dist`          |
+| `npm run collect` | Runs the data collectors. There are none so far  |
+
+## Project layout
+
+| Folder                | Contents                                                       |
+| --------------------- | -------------------------------------------------------------- |
+| `packages/schema`     | Tariff types and validation                                    |
+| `packages/engine`     | Cost and ranking calculations, with no network or browser code |
+| `packages/collectors` | One module per data source                                     |
+| `apps/web`            | The website                                                    |
+| `docs/adr`            | Architecture decisions                                         |
 
 ## Licence
 
