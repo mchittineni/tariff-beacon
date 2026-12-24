@@ -24,27 +24,27 @@ describe("temporary failures are retried", () => {
     ["an incomplete response", () => Promise.resolve(new Response('{"count":'))]
   ])("%s", async (_name, fail) => {
     fetchMock.mockImplementationOnce(fail).mockResolvedValueOnce(Response.json({ ok: true }));
-    expect(await createGetJson({ sleep })(url)).toEqual({ ok: true });
+    expect(await createGetJson({ sleep, intervalMs: 0 })(url)).toEqual({ ok: true });
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
   test("each wait is longer, and the last failure is reported", async () => {
     fetchMock.mockImplementation(() => Promise.resolve(status(500)));
-    const failure = createGetJson({ sleep, attempts: 4 })(url);
+    const failure = createGetJson({ sleep, intervalMs: 0, attempts: 4 })(url);
     await expect(failure).rejects.toMatchObject({ status: 500, url: url.href });
     await expect(failure).rejects.toBeInstanceOf(HttpError);
     expect(fetchMock).toHaveBeenCalledTimes(4);
     const [first = 0, second = 0, third = 0] = waits();
-    expect(first).toBeGreaterThanOrEqual(500);
-    expect(second).toBeGreaterThanOrEqual(1000);
-    expect(third).toBeGreaterThanOrEqual(2000);
+    expect(first).toBeGreaterThanOrEqual(1000);
+    expect(second).toBeGreaterThanOrEqual(2000);
+    expect(third).toBeGreaterThanOrEqual(4000);
     expect(waits()).toHaveLength(3);
   });
 });
 
 test("other client errors are not retried", async () => {
   fetchMock.mockResolvedValue(status(404));
-  await expect(createGetJson({ sleep })(url)).rejects.toMatchObject({ status: 404 });
+  await expect(createGetJson({ sleep, intervalMs: 0 })(url)).rejects.toMatchObject({ status: 404 });
   expect(fetchMock).toHaveBeenCalledTimes(1);
 });
 
@@ -55,14 +55,16 @@ describe("Retry-After", () => {
       .mockResolvedValueOnce(status(429, { "retry-after": "20" }))
       .mockResolvedValueOnce(status(429, { "retry-after": later }))
       .mockResolvedValueOnce(Response.json({}));
-    await createGetJson({ sleep })(url);
+    await createGetJson({ sleep, intervalMs: 0 })(url);
     expect(waits()[0]).toBe(20_000);
     expect(waits()[1]).toBeGreaterThan(25_000);
   });
 
   test("gives up if the wait is too long", async () => {
     fetchMock.mockResolvedValue(status(429, { "retry-after": "3600" }));
-    await expect(createGetJson({ sleep })(url)).rejects.toMatchObject({ status: 429 });
+    await expect(createGetJson({ sleep, intervalMs: 0 })(url)).rejects.toMatchObject({
+      status: 429
+    });
     expect(sleep).not.toHaveBeenCalled();
   });
 });
@@ -74,7 +76,7 @@ test("a request that takes too long fails", async () => {
         init?.signal?.addEventListener("abort", () => reject(init.signal?.reason as Error));
       })
   );
-  const getJson = createGetJson({ sleep, attempts: 1, timeoutMs: 10 });
+  const getJson = createGetJson({ sleep, intervalMs: 0, attempts: 1, timeoutMs: 10 });
   await expect(getJson(url)).rejects.toMatchObject({
     status: null,
     cause: { name: "TimeoutError" }
@@ -91,7 +93,7 @@ test("never runs more requests at once than allowed, even after failures", async
     active--;
     return ++count % 3 === 0 ? status(404) : Response.json({});
   });
-  const getJson = createGetJson({ sleep, concurrency: 3 });
+  const getJson = createGetJson({ sleep, intervalMs: 0, concurrency: 3 });
   const results = await Promise.allSettled(Array.from({ length: 20 }, () => getJson(url)));
   expect(results).toHaveLength(20);
   expect(most).toBe(3);
@@ -99,10 +101,31 @@ test("never runs more requests at once than allowed, even after failures", async
 
 test("uses a generic name that can be changed", async () => {
   fetchMock.mockImplementation(() => Promise.resolve(Response.json({})));
-  await createGetJson()(url);
-  await createGetJson({ userAgent: "custom" })(url);
+  await createGetJson({ intervalMs: 0 })(url);
+  await createGetJson({ intervalMs: 0, userAgent: "custom" })(url);
   const agents = fetchMock.mock.calls.map(([, init]) =>
     new Headers(init?.headers).get("user-agent")
   );
   expect(agents).toEqual(["energy-tariff-collector", "custom"]);
+});
+
+describe("spacing", () => {
+  test("requests start at least the set time apart", async () => {
+    fetchMock.mockImplementation(() => Promise.resolve(Response.json({})));
+    const getJson = createGetJson({ sleep, intervalMs: 1000, concurrency: 3 });
+    await Promise.all([getJson(url), getJson(url), getJson(url)]);
+    const [second = 0, third = 0] = waits();
+    expect(second).toBeGreaterThan(900);
+    expect(third).toBeGreaterThan(1900);
+  });
+
+  test("a request to slow down also delays other requests", async () => {
+    fetchMock
+      .mockResolvedValueOnce(status(429, { "retry-after": "30" }))
+      .mockImplementation(() => Promise.resolve(Response.json({})));
+    const getJson = createGetJson({ sleep, intervalMs: 0, concurrency: 1 });
+    await Promise.all([getJson(url), getJson(url)]);
+    expect(waits()).toHaveLength(2);
+    for (const wait of waits()) expect(wait).toBeGreaterThan(29_000);
+  });
 });
