@@ -32,7 +32,7 @@ afterEach(() => {
 
 const reply = (path: string, body: unknown) =>
   responses.set(`/v1/products/${path}`, () => Response.json(body));
-const client = createKrakenClient(HOST, { attempts: 1 });
+const client = createKrakenClient(HOST, { attempts: 1, intervalMs: 0 });
 const day = { from: new Date("2026-12-24T00:00:00Z"), to: new Date("2026-12-25T00:00:00Z") };
 
 async function readProduct(name: string) {
