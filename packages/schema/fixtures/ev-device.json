@@ -1,0 +1,75 @@
+{
+  "schemaVersion": 1,
+  "supplier": {
+    "id": "octopus-energy",
+    "name": "Octopus Energy"
+  },
+  "brand": {
+    "id": "octopus-energy",
+    "name": "Octopus Energy"
+  },
+  "name": "Intelligent Octopus Go",
+  "sourceId": "IOG-SMB-VAR-26-11-04",
+  "fuel": "electricity",
+  "direction": "import",
+  "region": "_C",
+  "paymentMethod": "direct-debit",
+  "pricing": "variable",
+  "rates": {
+    "type": "ev-device",
+    "household": {
+      "day": {
+        "excVat": 34.1553,
+        "incVat": 34.1553
+      },
+      "night": {
+        "excVat": 9.9,
+        "incVat": 9.9
+      },
+      "nightWindows": [
+        {
+          "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+          "from": "23:30",
+          "to": "05:30"
+        }
+      ]
+    },
+    "device": {
+      "peak": {
+        "excVat": 34.1553,
+        "incVat": 34.1553
+      },
+      "offPeak": {
+        "excVat": 9.9,
+        "incVat": 9.9
+      }
+    }
+  },
+  "standingCharge": {
+    "excVat": 42.56,
+    "incVat": 42.56
+  },
+  "contract": {
+    "type": "none"
+  },
+  "exitFee": {
+    "type": "none"
+  },
+  "eligibility": {
+    "requires": ["electric-vehicle", "smart-meter"],
+    "notes": null
+  },
+  "availability": {
+    "from": "2026-11-05T00:00:00Z",
+    "to": null
+  },
+  "provenance": {
+    "url": "https://api.octopus.energy/v1/products/IOG-SMB-VAR-26-11-04/",
+    "fetchedAt": "2026-12-24T16:37:33Z",
+    "effective": {
+      "from": "2026-12-24T00:00:00Z",
+      "to": "2026-12-25T00:00:00Z"
+    },
+    "status": "live"
+  }
+}

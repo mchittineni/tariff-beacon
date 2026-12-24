@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "supplier": {
+    "id": "octopus-energy",
+    "name": "Octopus Energy"
+  },
+  "brand": {
+    "id": "octopus-energy",
+    "name": "Octopus Energy"
+  },
+  "name": "Octopus 12M Fixed",
+  "sourceId": "OE-FIX-12M-26-12-16",
+  "fuel": "gas",
+  "direction": "import",
+  "region": "_C",
+  "paymentMethod": "direct-debit",
+  "pricing": "fixed",
+  "rates": {
+    "type": "single",
+    "rate": {
+      "excVat": 9.229,
+      "incVat": 9.69045
+    }
+  },
+  "standingCharge": {
+    "excVat": 27.8484,
+    "incVat": 29.24082
+  },
+  "contract": {
+    "type": "months",
+    "months": 12
+  },
+  "exitFee": {
+    "type": "fixed",
+    "amount": {
+      "excVat": 4761,
+      "incVat": 5000
+    }
+  },
+  "eligibility": null,
+  "availability": {
+    "from": "2026-12-16T00:00:00Z",
+    "to": null
+  },
+  "provenance": {
+    "url": "https://api.octopus.energy/v1/products/OE-FIX-12M-26-12-16/",
+    "fetchedAt": "2026-12-24T16:37:33Z",
+    "effective": {
+      "from": "2026-12-16T00:00:00Z",
+      "to": null
+    },
+    "status": "live"
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "supplier": {
+    "id": "octopus-energy",
+    "name": "Octopus Energy"
+  },
+  "brand": {
+    "id": "octopus-energy",
+    "name": "Octopus Energy"
+  },
+  "name": "Cosy Octopus",
+  "sourceId": "COSY-22-12-08",
+  "fuel": "electricity",
+  "direction": "import",
+  "region": "_C",
+  "paymentMethod": "direct-debit",
+  "pricing": "variable",
+  "rates": {
+    "type": "time-of-use",
+    "periods": [
+      {
+        "name": "Cosy",
+        "rate": {
+          "excVat": 14.1216,
+          "incVat": 14.1216
+        },
+        "windows": [
+          {
+            "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+            "from": "04:00",
+            "to": "07:00"
+          },
+          {
+            "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+            "from": "13:00",
+            "to": "16:00"
+          },
+          {
+            "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+            "from": "22:00",
+            "to": "24:00"
+          }
+        ]
+      },
+      {
+        "name": "Day",
+        "rate": {
+          "excVat": 28.796,
+          "incVat": 28.796
+        },
+        "windows": [
+          {
+            "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+            "from": "00:00",
+            "to": "04:00"
+          },
+          {
+            "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+            "from": "07:00",
+            "to": "13:00"
+          },
+          {
+            "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+            "from": "19:00",
+            "to": "22:00"
+          }
+        ]
+      },
+      {
+        "name": "Peak",
+        "rate": {
+          "excVat": 43.194,
+          "incVat": 43.194
+        },
+        "windows": [
+          {
+            "days": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"],
+            "from": "16:00",
+            "to": "19:00"
+          }
+        ]
+      }
+    ]
+  },
+  "standingCharge": {
+    "excVat": 42.2934,
+    "incVat": 42.2934
+  },
+  "contract": {
+    "type": "none"
+  },
+  "exitFee": {
+    "type": "none"
+  },
+  "eligibility": {
+    "requires": ["heat-pump", "smart-meter"],
+    "notes": null
+  },
+  "availability": {
+    "from": "2022-12-13T00:00:00Z",
+    "to": null
+  },
+  "provenance": {
+    "url": "https://api.octopus.energy/v1/products/COSY-22-12-08/",
+    "fetchedAt": "2026-12-24T16:37:33Z",
+    "effective": {
+      "from": "2026-12-24T00:00:00Z",
+      "to": "2026-12-25T00:00:00Z"
+    },
+    "status": "live"
+  }
+}
