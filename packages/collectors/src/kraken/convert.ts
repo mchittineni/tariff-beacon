@@ -10,7 +10,7 @@ import { addDays, startOfUkDay, toUkTime } from "../uk-time.ts";
 import type { KrakenClient } from "./client.ts";
 import { detectShape, toDailyRates, toHalfHourlyRates, toTimeOfUseRates } from "./rate-shapes.ts";
 import type { KrakenProduct, KrakenRate, KrakenTariff, RateType } from "./responses.ts";
-import { combine, toSegments, type Segment } from "./segments.ts";
+import { closeOverlaps, combine, toSegments, type Segment } from "./segments.ts";
 
 type PaymentCode = "DIRECT_DEBIT" | "NON_DIRECT_DEBIT" | null;
 
@@ -24,9 +24,13 @@ const PAYMENT_METHODS: Readonly<Record<string, readonly [PaymentMethod, PaymentC
   ]
 };
 
+/** Facts the API gets wrong or only mentions in the description. They replace its fields. */
+export type ProductDetails = Partial<Pick<Tariff, "pricing" | "contract" | "eligibility">>;
+
 export interface ConvertContext {
   readonly client: KrakenClient;
   readonly product: KrakenProduct;
+  readonly details: ProductDetails;
   readonly supplier: Tariff["supplier"];
   readonly brand: Tariff["brand"];
   readonly url: string;
@@ -65,7 +69,10 @@ async function readHistory(
     client.getStandingCharges(tariff, { from }),
     ...types.map((type) => client.getUnitRates(tariff, type, { from }))
   ]);
-  return { charges, rates: new Map(types.map((type, index) => [type, rates[index] ?? []])) };
+  return {
+    charges: closeOverlaps(charges),
+    rates: new Map(types.map((type, index) => [type, rates[index] ?? []]))
+  };
 }
 
 /** True if there is one price for every payment method, and no past or future change is listed. */
@@ -203,6 +210,7 @@ async function convertTariff(
           exitFee: tariff.exitFee,
           eligibility: null,
           availability: { from: product.availableFrom, to: product.availableTo },
+          ...context.details,
           provenance: {
             url: context.url,
             fetchedAt: context.now.toISOString(),
@@ -236,11 +244,12 @@ export async function convertProduct(
     groups.set(key, [...(groups.get(key) ?? []), tariff]);
   }
 
+  const isVariable = context.product.isVariable || context.details.pricing === "variable";
   const converted = await Promise.all(
     [...groups.values()].map(async ([first, ...others]) => {
       if (!first) return [];
       const history = await readHistory(context, first);
-      const canCopy = !context.product.isVariable && isConstant(history);
+      const canCopy = !isVariable && isConstant(history);
       const rest = others.map(async (tariff) => {
         const copied = canCopy ? copyDates(history, tariff) : null;
         return convertTariff(context, tariff, copied ?? (await readHistory(context, tariff)));
