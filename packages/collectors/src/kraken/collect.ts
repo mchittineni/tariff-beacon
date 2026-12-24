@@ -21,11 +21,21 @@ export interface KrakenSource {
   readonly getDetails?: (product: KrakenProduct) => ProductDetails;
 }
 
+export interface CollectOptions {
+  /** Collect only the products with these codes. */
+  readonly products?: ReadonlySet<string> | undefined;
+  readonly now?: Date;
+  readonly client?: KrakenClient;
+}
+
 /** Collects every product from one API. A product is either complete or listed as a failure. */
 export async function collectKraken(
   source: KrakenSource,
-  now = new Date(),
-  client: KrakenClient = createKrakenClient(source.host)
+  {
+    products: wanted,
+    now = new Date(),
+    client = createKrakenClient(source.host)
+  }: CollectOptions = {}
 ): Promise<CollectorResult> {
   const excluded: { code: string; reason: string }[] = [];
   const failures: { code: string; error: Error }[] = [];
@@ -33,6 +43,7 @@ export async function collectKraken(
   const products = await client.listProducts();
   const replaced = source.findReplaced?.(products, now);
   for (const product of products) {
+    if (wanted && !wanted.has(product.code)) continue;
     const reason = source.getExclusion(product) ?? replaced?.get(product.code);
     if (reason) excluded.push({ code: product.code, reason });
     else included.push(product);
