@@ -1,11 +1,6 @@
-import type { Fuel, Tariff } from "@tariff-beacon/schema";
+import type { Collector } from "./collector.ts";
+import { octopus } from "./octopus.ts";
 
-/** One data source. Each supplier API gets its own collector. */
-export interface Collector {
-  readonly id: string;
-  readonly name: string;
-  readonly fuels: readonly Fuel[];
-  collect(): Promise<readonly Tariff[]>;
-}
+export type { Collector, CollectorResult } from "./collector.ts";
 
-export const collectors: readonly Collector[] = [];
+export const collectors: readonly Collector[] = [octopus];

@@ -3,6 +3,8 @@ import { setTimeout as delay } from "node:timers/promises";
 export interface HttpOptions {
   /** Requests in progress at once. Keep this low to be considerate to the source. */
   readonly concurrency?: number;
+  /** Shortest time between the start of two requests. */
+  readonly intervalMs?: number;
   readonly timeoutMs?: number;
   /** Total tries for each request, including the first. */
   readonly attempts?: number;
@@ -12,7 +14,7 @@ export interface HttpOptions {
 
 export type GetJson = (url: URL) => Promise<unknown>;
 
-const FIRST_RETRY_MS = 500;
+const FIRST_RETRY_MS = 1000;
 /** If a source asks us to wait longer than this, give up until the next run. */
 const MAX_WAIT_MS = 60_000;
 
@@ -54,18 +56,29 @@ function readRetryAfter(value: string | null): number {
 /** Creates a JSON reader with a request limit, timeouts and retries for temporary failures. */
 export function createGetJson(options: HttpOptions = {}): GetJson {
   const {
-    concurrency = 4,
+    concurrency = 2,
+    intervalMs = 200,
     timeoutMs = 30_000,
-    attempts = 4,
+    attempts = 5,
     userAgent = "energy-tariff-collector",
     sleep = delay
   } = options;
   const limit = createLimiter(concurrency);
+  let nextStart = 0;
+
+  /** Spaces out requests. A source that asks us to slow down delays new requests too. */
+  async function waitForTurn(): Promise<void> {
+    const now = Date.now();
+    const start = Math.max(now, nextStart);
+    nextStart = start + intervalMs;
+    if (start > now) await sleep(start - now);
+  }
 
   async function request(url: URL): Promise<unknown> {
     for (let attempt = 1; ; attempt++) {
       let error: HttpError;
       let retryAfter = 0;
+      await waitForTurn();
       try {
         const response = await fetch(url, {
           headers: { accept: "application/json", "user-agent": userAgent },
@@ -82,7 +95,9 @@ export function createGetJson(options: HttpOptions = {}): GetJson {
       }
       if (attempt >= attempts || retryAfter > MAX_WAIT_MS) throw error;
       const backoff = FIRST_RETRY_MS * 2 ** (attempt - 1) * (1 + Math.random());
-      await sleep(Math.max(backoff, retryAfter));
+      const wait = Math.max(backoff, retryAfter);
+      if (error.status === 429) nextStart = Math.max(nextStart, Date.now() + wait);
+      else await sleep(wait);
     }
   }
 
