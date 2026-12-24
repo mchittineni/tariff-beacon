@@ -1,0 +1,257 @@
+# Roadmap
+
+UK Energy Radar will track energy tariffs across suppliers and recommend a better deal based on each household's needs.
+
+Status: planning. Nothing is built yet. Progress is tracked in [milestones](https://github.com/mchittineni/uk-energy-radar/milestones) and the [live checklist](https://github.com/mchittineni/uk-energy-radar/issues/58).
+
+## Principles
+
+- **Honest coverage.** Every rate shows its source and age. We never claim to compare the whole market while suppliers are missing.
+- **Independent ranking.** Nothing commercial affects the order of results.
+- **Private by default.** Usage data and API keys stay in the browser and go only to the user's own supplier.
+- **Explainable numbers.** Every total can be broken down and checked.
+
+## Where the rates come from
+
+| Source | Covers | Status on 24 December 2026 |
+| --- | --- | --- |
+| Open supplier APIs | Octopus, Co-op Energy, London Power, EDF, E.ON Next, Sainsbury's Energy | Available now without a key |
+| Ofgem price cap | Maximum standard variable rates in 14 regions | Published each quarter, needs a checked import |
+| Retail Energy Code tariff APIs | Electricity suppliers required to publish, with gas optional | Go-live set for 18 February 2027; the register holds sample entries only |
+| Community submissions | Suppliers and gas tariffs with no open source | Planned as a labelled stopgap |
+
+## Order of work
+
+```mermaid
+flowchart LR
+  A[v0.1 Foundations] --> B[v0.2 Live rates]
+  B --> C[v0.3 Dashboard]
+  B --> D[v0.4 Recommend]
+  B --> E[v0.5 Whole market]
+  C --> D
+  D --> F[v0.6 Personal usage]
+  D --> G[v1.0 Launch]
+  E --> G
+  F --> G
+  G --> H[v1.1 Smarter decisions]
+  G --> I[v1.2 Home planning]
+  G --> J[v2.0 Connected energy]
+```
+
+- v0.5 has the only external date. Its research and client ([#32](https://github.com/mchittineni/uk-energy-radar/issues/32), [#34](https://github.com/mchittineni/uk-energy-radar/issues/34)) can start early against the sample supplier, alongside v0.3 and v0.4.
+- The cost engine ([#25](https://github.com/mchittineni/uk-energy-radar/issues/25)) depends only on the schema, so it can also start early.
+- Other milestones have an order, not dates.
+
+## What is missing today
+
+Based on a review of the public pages of [Octotrack](https://octotrack.co.uk/) and [OctoPrice](https://www.octopriceuk.app/) on 24 December 2026. Both are useful tools focused on Octopus Energy. Some of their pages load data dynamically, so this may not be complete.
+
+| Need | Octotrack | OctoPrice | This project |
+| --- | --- | --- | --- |
+| Regional rates and price trends | Yes | Yes | [#18](https://github.com/mchittineni/uk-energy-radar/issues/18), [#19](https://github.com/mchittineni/uk-energy-radar/issues/19), [#22](https://github.com/mchittineni/uk-energy-radar/issues/22) |
+| Comparison using your own usage | Not found | Octopus customers | [#40](https://github.com/mchittineni/uk-energy-radar/issues/40), [#41](https://github.com/mchittineni/uk-energy-radar/issues/41) |
+| Load shifting, tariff hopping, year in review | Not found | Yes | [#44](https://github.com/mchittineni/uk-energy-radar/issues/44), [#45](https://github.com/mchittineni/uk-energy-radar/issues/45), [#47](https://github.com/mchittineni/uk-energy-radar/issues/47) |
+| Suppliers other than Octopus | Not found | Not found | [#10](https://github.com/mchittineni/uk-energy-radar/issues/10), [#11](https://github.com/mchittineni/uk-energy-radar/issues/11), [#33](https://github.com/mchittineni/uk-energy-radar/issues/33), [#36](https://github.com/mchittineni/uk-energy-radar/issues/36) |
+| Recommendation from household needs, no account | Not found | Not found | [#27](https://github.com/mchittineni/uk-energy-radar/issues/27), [#28](https://github.com/mchittineni/uk-energy-radar/issues/28), [#29](https://github.com/mchittineni/uk-energy-radar/issues/29) |
+| Usage upload for customers of any supplier | Not found | Not found | [#40](https://github.com/mchittineni/uk-energy-radar/issues/40) |
+| Best time to switch, including exit fees | Not found | Not found | [#62](https://github.com/mchittineni/uk-energy-radar/issues/62) |
+| Separate suppliers for each fuel | Not found | Not found | [#59](https://github.com/mchittineni/uk-energy-radar/issues/59) |
+| Supplier service quality | Not found | Not found | [#63](https://github.com/mchittineni/uk-energy-radar/issues/63) |
+| Price and deal alerts | Not found | Not found | [#48](https://github.com/mchittineni/uk-energy-radar/issues/48) |
+| Bill checking | Not found | Not found | [#64](https://github.com/mchittineni/uk-energy-radar/issues/64) |
+| Published recommendation accuracy | Not found | Not found | [#65](https://github.com/mchittineni/uk-energy-radar/issues/65) |
+| EV, heat pump and solar payback planning | Tariff pages only | Solar and battery simulation | [#69](https://github.com/mchittineni/uk-energy-radar/issues/69), [#70](https://github.com/mchittineni/uk-energy-radar/issues/70), [#71](https://github.com/mchittineni/uk-energy-radar/issues/71) |
+| Financial support | Not found | Not found | [#73](https://github.com/mchittineni/uk-energy-radar/issues/73) |
+| Carbon intensity | Not found | Not found | [#51](https://github.com/mchittineni/uk-energy-radar/issues/51) |
+| Public API and Home Assistant | Not found | Not found | [#50](https://github.com/mchittineni/uk-energy-radar/issues/50), [#74](https://github.com/mchittineni/uk-energy-radar/issues/74) |
+
+## Milestones
+
+### [v0.1 Foundations](https://github.com/mchittineni/uk-energy-radar/milestone/1)
+
+Decisions, repo scaffolding, tariff schema and quality gates that everything else builds on.
+
+**Done when:** A documented architecture, an agreed tariff schema and a repository where every PR is checked.
+
+| Issue | Priority | Depends on |
+| --- | --- | --- |
+| [#1](https://github.com/mchittineni/uk-energy-radar/issues/1) Decide architecture and tech stack (ADR 0001) | P1 | None |
+| [#2](https://github.com/mchittineni/uk-energy-radar/issues/2) Scaffold the repository | P1 | #1 |
+| [#3](https://github.com/mchittineni/uk-energy-radar/issues/3) Add CI for lint, types, tests and build | P1 | #2 |
+| [#4](https://github.com/mchittineni/uk-energy-radar/issues/4) Define the supplier-neutral tariff schema | P1 | #1 |
+| [#5](https://github.com/mchittineni/uk-energy-radar/issues/5) Add GB region reference data and postcode lookup | P1 | #4 |
+| [#6](https://github.com/mchittineni/uk-energy-radar/issues/6) Add community health files and templates | P2 | None |
+| [#7](https://github.com/mchittineni/uk-energy-radar/issues/7) Review source terms, licensing and comparison-site obligations | P1 | None |
+
+### [v0.2 Live rates pipeline](https://github.com/mchittineni/uk-energy-radar/milestone/2)
+
+Scheduled collection of up-to-date rates from suppliers with open APIs (Octopus, Co-op, London Power, EDF, E.ON Next, Sainsbury's) plus the Ofgem price cap.
+
+**Done when:** Rates for six brands and the price cap refresh on schedule, and bad data is held back.
+
+| Issue | Priority | Depends on |
+| --- | --- | --- |
+| [#8](https://github.com/mchittineni/uk-energy-radar/issues/8) Build a shared Kraken tariff API client | P1 | #4, #2 |
+| [#9](https://github.com/mchittineni/uk-energy-radar/issues/9) Collect Octopus, Co-op Energy and London Power tariffs | P1 | #8 |
+| [#10](https://github.com/mchittineni/uk-energy-radar/issues/10) Collect EDF tariffs | P1 | #8 |
+| [#11](https://github.com/mchittineni/uk-energy-radar/issues/11) Collect E.ON Next and Sainsbury's Energy tariffs | P1 | #8 |
+| [#12](https://github.com/mchittineni/uk-energy-radar/issues/12) Add Ofgem price cap rates by region | P1 | #4 |
+| [#13](https://github.com/mchittineni/uk-energy-radar/issues/13) Schedule rate refreshes | P1 | #9, #10, #11, #12 |
+| [#14](https://github.com/mchittineni/uk-energy-radar/issues/14) Add data quality checks before publishing | P1 | #13 |
+| [#15](https://github.com/mchittineni/uk-energy-radar/issues/15) Store rate history | P2 | #13 |
+
+### [v0.3 Rates dashboard](https://github.com/mchittineni/uk-energy-radar/milestone/3)
+
+Region-first dashboard for every tracked supplier: today, tomorrow, trends and tariff pages. Covers the Octotrack feature set.
+
+**Done when:** Anyone can enter a postcode and see today's rates across the tracked suppliers.
+
+| Issue | Priority | Depends on |
+| --- | --- | --- |
+| [#16](https://github.com/mchittineni/uk-energy-radar/issues/16) Build the app shell and design system | P1 | #2 |
+| [#17](https://github.com/mchittineni/uk-energy-radar/issues/17) Add region finder and region switcher | P1 | #16, #5 |
+| [#18](https://github.com/mchittineni/uk-energy-radar/issues/18) Build the regional overview dashboard | P1 | #17, #13 |
+| [#19](https://github.com/mchittineni/uk-energy-radar/issues/19) Build the all-supplier rates table | P1 | #17, #13 |
+| [#20](https://github.com/mchittineni/uk-energy-radar/issues/20) Add tariff detail pages | P2 | #19, #15 |
+| [#21](https://github.com/mchittineni/uk-energy-radar/issues/21) Add half-hourly price view with cheapest windows | P1 | #18 |
+| [#22](https://github.com/mchittineni/uk-energy-radar/issues/22) Add price trend charts | P2 | #15, #18 |
+| [#23](https://github.com/mchittineni/uk-energy-radar/issues/23) Show export tariffs | P2 | #19 |
+| [#24](https://github.com/mchittineni/uk-energy-radar/issues/24) Add a price cap page | P2 | #12, #17 |
+
+### [v0.4 Compare and recommend](https://github.com/mchittineni/uk-energy-radar/milestone/4)
+
+Annual cost engine and requirement-based recommendations across suppliers. The core of the project.
+
+**Done when:** A household can state its needs and get an explained recommendation, including 'stay where you are'.
+
+| Issue | Priority | Depends on |
+| --- | --- | --- |
+| [#25](https://github.com/mchittineni/uk-energy-radar/issues/25) Build the annual cost engine | P1 | #4 |
+| [#26](https://github.com/mchittineni/uk-energy-radar/issues/26) Model household usage without a smart meter login | P1 | #25 |
+| [#27](https://github.com/mchittineni/uk-energy-radar/issues/27) Build the requirements questionnaire | P1 | #26, #5 |
+| [#28](https://github.com/mchittineni/uk-energy-radar/issues/28) Build the recommendation engine | P1 | #25, #27, #7 |
+| [#29](https://github.com/mchittineni/uk-energy-radar/issues/29) Build the comparison results page | P1 | #28 |
+| [#30](https://github.com/mchittineni/uk-energy-radar/issues/30) Add switching guidance and supplier links | P2 | #29 |
+| [#31](https://github.com/mchittineni/uk-energy-radar/issues/31) Add price-change scenarios for fixed versus variable | P3 | #29 |
+| [#59](https://github.com/mchittineni/uk-energy-radar/issues/59) Compare dual-fuel deals with separate suppliers for each fuel | P2 | #28 |
+| [#60](https://github.com/mchittineni/uk-energy-radar/issues/60) Highlight low standing charge deals for low users | P2 | #29 |
+| [#61](https://github.com/mchittineni/uk-energy-radar/issues/61) Support prepayment and multi-rate meter households | P1 | #28 |
+
+### [v0.5 Whole-market coverage](https://github.com/mchittineni/uk-energy-radar/milestone/5)
+
+Every electricity supplier through the Retail Energy Code tariff APIs. Due date is the regulatory go-live, 18 February 2027.
+
+**Done when:** Every supplier in the central register is collected automatically, and gaps are shown openly.
+
+| Issue | Priority | Depends on |
+| --- | --- | --- |
+| [#32](https://github.com/mchittineni/uk-energy-radar/issues/32) Document the Retail Energy Code tariff API rules | P1 | #7 |
+| [#33](https://github.com/mchittineni/uk-energy-radar/issues/33) Discover suppliers from the central register | P1 | #32 |
+| [#34](https://github.com/mchittineni/uk-energy-radar/issues/34) Build the standard supplier tariff API client | P1 | #32, #8 |
+| [#35](https://github.com/mchittineni/uk-energy-radar/issues/35) Merge supplier sources and resolve conflicts | P2 | #33, #34 |
+| [#36](https://github.com/mchittineni/uk-energy-radar/issues/36) Accept community-submitted tariffs as an interim source | P2 | #14, #7 |
+| [#37](https://github.com/mchittineni/uk-energy-radar/issues/37) Publish a supplier coverage page | P2 | #33, #19 |
+| [#38](https://github.com/mchittineni/uk-energy-radar/issues/38) Investigate Northern Ireland coverage | P3 | #5 |
+
+### [v0.6 Personal usage tools](https://github.com/mchittineni/uk-energy-radar/milestone/6)
+
+Tools based on real consumption: savings, load shifting, tariff hopping, year in review. Covers the OctoPrice feature set, opened up to other suppliers.
+
+**Done when:** Customers of any supplier can analyse their own usage without it leaving the browser, except to their own supplier.
+
+| Issue | Priority | Depends on |
+| --- | --- | --- |
+| [#39](https://github.com/mchittineni/uk-energy-radar/issues/39) Design private, browser-only account handling | P1 | #1 |
+| [#40](https://github.com/mchittineni/uk-energy-radar/issues/40) Import usage from Octopus or a CSV file | P1 | #39 |
+| [#41](https://github.com/mchittineni/uk-energy-radar/issues/41) Compare tariffs using actual half-hourly usage | P1 | #40, #28, #15 |
+| [#42](https://github.com/mchittineni/uk-energy-radar/issues/42) Add an account and tariff summary | P2 | #40 |
+| [#43](https://github.com/mchittineni/uk-energy-radar/issues/43) Add a savings tracker | P2 | #41 |
+| [#44](https://github.com/mchittineni/uk-energy-radar/issues/44) Add a load-shifting and battery simulator | P2 | #41 |
+| [#45](https://github.com/mchittineni/uk-energy-radar/issues/45) Add a tariff-hopping planner | P3 | #41 |
+| [#46](https://github.com/mchittineni/uk-energy-radar/issues/46) Add a missing meter data checker | P2 | #40 |
+| [#47](https://github.com/mchittineni/uk-energy-radar/issues/47) Add a year in review | P3 | #40 |
+
+### [v1.0 Public launch](https://github.com/mchittineni/uk-energy-radar/milestone/7)
+
+Installable app, alerts, public API, accessibility, SEO and docs.
+
+**Done when:** A stable, accessible, documented v1.0 with alerts and a public API.
+
+| Issue | Priority | Depends on |
+| --- | --- | --- |
+| [#48](https://github.com/mchittineni/uk-energy-radar/issues/48) Add price and deal alerts | P2 | #21, #28 |
+| [#49](https://github.com/mchittineni/uk-energy-radar/issues/49) Make the app installable and usable offline | P2 | #18 |
+| [#50](https://github.com/mchittineni/uk-energy-radar/issues/50) Publish a documented public JSON API | P2 | #4, #35 |
+| [#51](https://github.com/mchittineni/uk-energy-radar/issues/51) Show carbon intensity beside half-hourly prices | P3 | #21 |
+| [#52](https://github.com/mchittineni/uk-energy-radar/issues/52) Meet WCAG 2.2 AA | P1 | #29, #21 |
+| [#53](https://github.com/mchittineni/uk-energy-radar/issues/53) Add end-to-end tests for key journeys | P1 | #29, #40 |
+| [#54](https://github.com/mchittineni/uk-energy-radar/issues/54) Set performance budgets | P2 | #18 |
+| [#55](https://github.com/mchittineni/uk-energy-radar/issues/55) Add SEO, sitemap and link previews | P2 | #20 |
+| [#56](https://github.com/mchittineni/uk-energy-radar/issues/56) Write user, methodology and contributor docs | P1 | #29, #37 |
+| [#57](https://github.com/mchittineni/uk-energy-radar/issues/57) Deploy and release v1.0 | P1 | #52, #53, #56 |
+
+### [v1.1 Smarter decisions](https://github.com/mchittineni/uk-energy-radar/milestone/8)
+
+Go beyond unit rates: service quality, timing, bill checking and proof that recommendations work.
+
+**Done when:** Advice covers timing and service quality, and its accuracy is published.
+
+| Issue | Priority | Depends on |
+| --- | --- | --- |
+| [#62](https://github.com/mchittineni/uk-energy-radar/issues/62) Add a 'when to switch' planner | P1 | #29 |
+| [#63](https://github.com/mchittineni/uk-energy-radar/issues/63) Add supplier service quality to comparisons | P2 | #29 |
+| [#64](https://github.com/mchittineni/uk-energy-radar/issues/64) Add a bill checker | P2 | #25, #15 |
+| [#65](https://github.com/mchittineni/uk-energy-radar/issues/65) Backtest and publish recommendation accuracy | P2 | #28, #15 |
+| [#66](https://github.com/mchittineni/uk-energy-radar/issues/66) Add a market change feed and weekly summary | P2 | #15, #33 |
+| [#67](https://github.com/mchittineni/uk-energy-radar/issues/67) Forecast short-term dynamic prices and the next price cap | P3 | #15, #31 |
+| [#68](https://github.com/mchittineni/uk-energy-radar/issues/68) Track free and discounted electricity events | P3 | #20 |
+
+### [v1.2 Home energy planning](https://github.com/mchittineni/uk-energy-radar/milestone/9)
+
+Help households decide on EV charging, heating, solar and batteries, and find financial support.
+
+**Done when:** Households can plan EV charging, heating, solar and storage, and find support.
+
+| Issue | Priority | Depends on |
+| --- | --- | --- |
+| [#69](https://github.com/mchittineni/uk-energy-radar/issues/69) Add an EV charging planner | P2 | #25, #21 |
+| [#70](https://github.com/mchittineni/uk-energy-radar/issues/70) Add a heat pump versus gas boiler running cost calculator | P2 | #25, #26 |
+| [#71](https://github.com/mchittineni/uk-energy-radar/issues/71) Add a solar and battery payback calculator | P2 | #44, #23 |
+| [#72](https://github.com/mchittineni/uk-energy-radar/issues/72) Add an appliance running cost calculator | P3 | #21 |
+| [#73](https://github.com/mchittineni/uk-energy-radar/issues/73) Add a financial support finder | P1 | #27 |
+
+### [v2.0 Connected energy](https://github.com/mchittineni/uk-energy-radar/milestone/10)
+
+Smart home integrations, consented tariff access and wider audiences.
+
+**Done when:** Prices work with smart homes, and the next steps for consented data are decided.
+
+| Issue | Priority | Depends on |
+| --- | --- | --- |
+| [#74](https://github.com/mchittineni/uk-energy-radar/issues/74) Build a Home Assistant integration | P2 | #50 |
+| [#75](https://github.com/mchittineni/uk-energy-radar/issues/75) Prepare for consented customer tariff access | P2 | #32, #39 |
+| [#76](https://github.com/mchittineni/uk-energy-radar/issues/76) Add language support, starting with Welsh | P3 | #16 |
+| [#77](https://github.com/mchittineni/uk-energy-radar/issues/77) Support multiple homes and shareable household profiles | P3 | #27, #39 |
+| [#78](https://github.com/mchittineni/uk-energy-radar/issues/78) Investigate small business tariffs | P3 | #32 |
+
+Priorities: **P1** is needed for the milestone, **P2** is important but not blocking, **P3** is nice to have.
+
+## Main risks
+
+| Risk | Response |
+| --- | --- |
+| The February 2027 go-live moves, or suppliers join late | Ship with open APIs and labelled community rates ([#36](https://github.com/mchittineni/uk-energy-radar/issues/36), [#37](https://github.com/mchittineni/uk-energy-radar/issues/37)) |
+| Gas stays optional in the new APIs | Keep the existing collectors and community rates for gas ([#35](https://github.com/mchittineni/uk-energy-radar/issues/35)) |
+| A wrong rate leads to bad advice | Quality checks, visible sources and a correction form ([#14](https://github.com/mchittineni/uk-energy-radar/issues/14), [#6](https://github.com/mchittineni/uk-energy-radar/issues/6)) |
+| Source terms limit reuse | Review terms before launch ([#7](https://github.com/mchittineni/uk-energy-radar/issues/7)) |
+| API keys or usage data leak | Threat model before any key input ships ([#39](https://github.com/mchittineni/uk-energy-radar/issues/39)) |
+
+## Out of scope
+
+- Carrying out the switch. We link to the supplier.
+- Paid placement in results.
+- Scraping sites whose terms or access controls disallow it.
+
+## Suggest a change
+
+[Open an issue](https://github.com/mchittineni/uk-energy-radar/issues/new) describing the need. Items move between milestones as we learn more.
