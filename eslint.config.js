@@ -18,5 +18,10 @@ export default defineConfig(
       "no-restricted-globals": ["error", "fetch", "process", "Buffer", "window", "document"],
       "no-restricted-imports": ["error", { patterns: ["node:*"] }]
     }
+  },
+  {
+    // This package handles postcodes, which must never be logged.
+    files: ["packages/regions/src/**/*.ts"],
+    rules: { "no-console": "error" }
   }
 );
