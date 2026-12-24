@@ -43,6 +43,10 @@ Then open <http://localhost:4321/uk-energy-radar>.
 | `apps/web`            | The website                                                    |
 | `docs/adr`            | Architecture decisions                                         |
 
+## Support the project
+
+The project is free and open source. If it helps you, you can support it through [GitHub Sponsors](https://github.com/sponsors/mchittineni) or [Buy Me a Coffee](https://buymeacoffee.com/mchittineni). Support never affects how tariffs are ranked.
+
 ## Licence
 
 [MIT](LICENSE)
