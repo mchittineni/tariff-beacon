@@ -1,0 +1,99 @@
+name: Wrong or missing rate
+description: Report a rate, charge or tariff that is wrong, out of date or missing
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue will be public.** Do not include your address, full postcode, account number, meter number or API key. Remove them from screenshots.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong?
+      options:
+        - A rate or charge is wrong
+        - A tariff is missing
+        - A tariff is no longer available
+        - Other tariff details are wrong
+    validations:
+      required: true
+  - type: input
+    id: supplier
+    attributes:
+      label: Supplier
+      placeholder: EDF
+    validations:
+      required: true
+  - type: input
+    id: tariff
+    attributes:
+      label: Tariff name
+      placeholder: Simply Fixed Jan28v2
+    validations:
+      required: true
+  - type: dropdown
+    id: fuel
+    attributes:
+      label: Fuel
+      options:
+        - Electricity
+        - Gas
+        - Both
+        - Electricity export
+    validations:
+      required: true
+  - type: dropdown
+    id: region
+    attributes:
+      label: Region
+      description: Rates differ by region.
+      options:
+        - East England
+        - East Midlands
+        - London
+        - "North Wales, Merseyside and Cheshire"
+        - West Midlands
+        - North East England
+        - North West England
+        - Southern England
+        - South East England
+        - South Wales
+        - South West England
+        - Yorkshire
+        - South and Central Scotland
+        - North Scotland
+        - All regions
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: payment
+    attributes:
+      label: Payment method
+      options:
+        - Direct Debit
+        - Standard credit (pay each bill)
+        - Prepayment
+        - Not sure
+  - type: input
+    id: source
+    attributes:
+      label: Source link
+      description: A public page or document that shows the correct details, preferably from the supplier. We cannot change a rate without one.
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What should it say?
+      description: Include what we show now, the correct value, and whether it includes VAT.
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: When did you check the source?
+      placeholder: 24 December 2026
+    validations:
+      required: true

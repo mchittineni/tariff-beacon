@@ -1,0 +1,32 @@
+name: Bug report
+description: Something on the website or in the code does not work
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If a rate is wrong or missing, use the **Wrong or missing rate** form instead.
+
+        **This issue will be public.** Do not include your address, full postcode, account number, meter number or API key.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Include the steps to make it happen again.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: page
+    attributes:
+      label: Page link
+  - type: input
+    id: device
+    attributes:
+      label: Browser and device
+      placeholder: Firefox on Windows
