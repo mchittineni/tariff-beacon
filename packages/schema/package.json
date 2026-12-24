@@ -6,7 +6,13 @@
   "license": "MIT",
   "type": "module",
   "exports": "./src/index.ts",
+  "scripts": {
+    "generate": "node src/generate.ts && prettier --write tariff.schema.json"
+  },
   "dependencies": {
     "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "ajv": "^8.20.0"
   }
 }
