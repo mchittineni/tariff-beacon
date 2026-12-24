@@ -1,0 +1,213 @@
+{
+  "code": "VAR-22-11-01",
+  "full_name": "Flexible Octopus",
+  "display_name": "Flexible Octopus",
+  "description": "Flexible Octopus prices fluctuate with the cost of supply and usually update every 3 months.",
+  "is_variable": true,
+  "is_green": false,
+  "is_tracker": false,
+  "is_prepay": false,
+  "is_business": false,
+  "is_restricted": false,
+  "term": null,
+  "available_from": "2023-03-28T10:35:00+01:00",
+  "available_to": null,
+  "tariffs_active_at": "2026-12-24T05:59:31.994059Z",
+  "single_register_electricity_tariffs": {
+    "_A": {
+      "varying": {
+        "code": "E-1R-VAR-22-11-01-A",
+        "standing_charge_exc_vat": 50.5464,
+        "standing_charge_inc_vat": 50.5464,
+        "online_discount_exc_vat": 0,
+        "online_discount_inc_vat": 0.0,
+        "dual_fuel_discount_exc_vat": 0,
+        "dual_fuel_discount_inc_vat": 0.0,
+        "exit_fees_exc_vat": 0,
+        "exit_fees_inc_vat": 0,
+        "exit_fees_type": "NONE",
+        "links": [
+          {
+            "href": "https://api.oegb-kraken.energy/v1/products/VAR-22-11-01/electricity-tariffs/E-1R-VAR-22-11-01-A/standing-charges/",
+            "method": "GET",
+            "rel": "standing_charges"
+          },
+          {
+            "href": "https://api.oegb-kraken.energy/v1/products/VAR-22-11-01/electricity-tariffs/E-1R-VAR-22-11-01-A/standard-unit-rates/",
+            "method": "GET",
+            "rel": "standard_unit_rates"
+          }
+        ],
+        "standard_unit_rate_exc_vat": 26.6132,
+        "standard_unit_rate_inc_vat": 26.6132
+      }
+    },
+    "_C": {
+      "varying": {
+        "code": "E-1R-VAR-22-11-01-C",
+        "standing_charge_exc_vat": 41.3869,
+        "standing_charge_inc_vat": 41.3869,
+        "online_discount_exc_vat": 0,
+        "online_discount_inc_vat": 0.0,
+        "dual_fuel_discount_exc_vat": 0,
+        "dual_fuel_discount_inc_vat": 0.0,
+        "exit_fees_exc_vat": 0,
+        "exit_fees_inc_vat": 0,
+        "exit_fees_type": "NONE",
+        "links": [
+          {
+            "href": "https://api.oegb-kraken.energy/v1/products/VAR-22-11-01/electricity-tariffs/E-1R-VAR-22-11-01-C/standing-charges/",
+            "method": "GET",
+            "rel": "standing_charges"
+          },
+          {
+            "href": "https://api.oegb-kraken.energy/v1/products/VAR-22-11-01/electricity-tariffs/E-1R-VAR-22-11-01-C/standard-unit-rates/",
+            "method": "GET",
+            "rel": "standard_unit_rates"
+          }
+        ],
+        "standard_unit_rate_exc_vat": 26.5956,
+        "standard_unit_rate_inc_vat": 26.5956
+      }
+    }
+  },
+  "dual_register_electricity_tariffs": {
+    "_A": {
+      "varying": {
+        "code": "E-2R-VAR-22-11-01-A",
+        "standing_charge_exc_vat": 50.7536,
+        "standing_charge_inc_vat": 50.7536,
+        "online_discount_exc_vat": 0,
+        "online_discount_inc_vat": 0.0,
+        "dual_fuel_discount_exc_vat": 0,
+        "dual_fuel_discount_inc_vat": 0.0,
+        "exit_fees_exc_vat": 0,
+        "exit_fees_inc_vat": 0,
+        "exit_fees_type": "NONE",
+        "links": [
+          {
+            "href": "https://api.oegb-kraken.energy/v1/products/VAR-22-11-01/electricity-tariffs/E-2R-VAR-22-11-01-A/standing-charges/",
+            "method": "GET",
+            "rel": "standing_charges"
+          },
+          {
+            "href": "https://api.oegb-kraken.energy/v1/products/VAR-22-11-01/electricity-tariffs/E-2R-VAR-22-11-01-A/day-unit-rates/",
+            "method": "GET",
+            "rel": "day_unit_rates"
+          },
+          {
+            "href": "https://api.oegb-kraken.energy/v1/products/VAR-22-11-01/electricity-tariffs/E-2R-VAR-22-11-01-A/night-unit-rates/",
+            "method": "GET",
+            "rel": "night_unit_rates"
+          }
+        ],
+        "day_unit_rate_exc_vat": 33.2822,
+        "day_unit_rate_inc_vat": 33.2822,
+        "night_unit_rate_exc_vat": 13.9608,
+        "night_unit_rate_inc_vat": 13.9608
+      }
+    },
+    "_C": {
+      "varying": {
+        "code": "E-2R-VAR-22-11-01-C",
+        "standing_charge_exc_vat": 40.9555,
+        "standing_charge_inc_vat": 40.9555,
+        "online_discount_exc_vat": 0,
+        "online_discount_inc_vat": 0.0,
+        "dual_fuel_discount_exc_vat": 0,
+        "dual_fuel_discount_inc_vat": 0.0,
+        "exit_fees_exc_vat": 0,
+        "exit_fees_inc_vat": 0,
+        "exit_fees_type": "NONE",
+        "links": [
+          {
+            "href": "https://api.oegb-kraken.energy/v1/products/VAR-22-11-01/electricity-tariffs/E-2R-VAR-22-11-01-C/standing-charges/",
+            "method": "GET",
+            "rel": "standing_charges"
+          },
+          {
+            "href": "https://api.oegb-kraken.energy/v1/products/VAR-22-11-01/electricity-tariffs/E-2R-VAR-22-11-01-C/day-unit-rates/",
+            "method": "GET",
+            "rel": "day_unit_rates"
+          },
+          {
+            "href": "https://api.oegb-kraken.energy/v1/products/VAR-22-11-01/electricity-tariffs/E-2R-VAR-22-11-01-C/night-unit-rates/",
+            "method": "GET",
+            "rel": "night_unit_rates"
+          }
+        ],
+        "day_unit_rate_exc_vat": 33.1101,
+        "day_unit_rate_inc_vat": 33.1101,
+        "night_unit_rate_exc_vat": 13.9892,
+        "night_unit_rate_inc_vat": 13.9892
+      }
+    }
+  },
+  "four_rate_ev_electricity_tariffs": {},
+  "single_register_gas_tariffs": {
+    "_A": {
+      "varying": {
+        "code": "G-1R-VAR-22-11-01-A",
+        "standing_charge_exc_vat": 27.0292,
+        "standing_charge_inc_vat": 28.38066,
+        "online_discount_exc_vat": 0,
+        "online_discount_inc_vat": 0.0,
+        "dual_fuel_discount_exc_vat": 0,
+        "dual_fuel_discount_inc_vat": 0.0,
+        "exit_fees_exc_vat": 0,
+        "exit_fees_inc_vat": 0,
+        "exit_fees_type": "NONE",
+        "links": [
+          {
+            "href": "https://api.oegb-kraken.energy/v1/products/VAR-22-11-01/gas-tariffs/G-1R-VAR-22-11-01-A/standing-charges/",
+            "method": "GET",
+            "rel": "standing_charges"
+          },
+          {
+            "href": "https://api.oegb-kraken.energy/v1/products/VAR-22-11-01/gas-tariffs/G-1R-VAR-22-11-01-A/standard-unit-rates/",
+            "method": "GET",
+            "rel": "standard_unit_rates"
+          }
+        ],
+        "standard_unit_rate_exc_vat": 7.5347,
+        "standard_unit_rate_inc_vat": 7.911435
+      }
+    },
+    "_C": {
+      "varying": {
+        "code": "G-1R-VAR-22-11-01-C",
+        "standing_charge_exc_vat": 27.8484,
+        "standing_charge_inc_vat": 29.24082,
+        "online_discount_exc_vat": 0,
+        "online_discount_inc_vat": 0.0,
+        "dual_fuel_discount_exc_vat": 0,
+        "dual_fuel_discount_inc_vat": 0.0,
+        "exit_fees_exc_vat": 0,
+        "exit_fees_inc_vat": 0,
+        "exit_fees_type": "NONE",
+        "links": [
+          {
+            "href": "https://api.oegb-kraken.energy/v1/products/VAR-22-11-01/gas-tariffs/G-1R-VAR-22-11-01-C/standing-charges/",
+            "method": "GET",
+            "rel": "standing_charges"
+          },
+          {
+            "href": "https://api.oegb-kraken.energy/v1/products/VAR-22-11-01/gas-tariffs/G-1R-VAR-22-11-01-C/standard-unit-rates/",
+            "method": "GET",
+            "rel": "standard_unit_rates"
+          }
+        ],
+        "standard_unit_rate_exc_vat": 7.7583,
+        "standard_unit_rate_inc_vat": 8.146215
+      }
+    }
+  },
+  "links": [
+    {
+      "href": "https://api.oegb-kraken.energy/v1/products/VAR-22-11-01/",
+      "method": "GET",
+      "rel": "self"
+    }
+  ],
+  "brand": "OCTOPUS_ENERGY"
+}

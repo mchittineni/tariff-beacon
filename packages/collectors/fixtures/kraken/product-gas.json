@@ -1,0 +1,85 @@
+{
+  "code": "NEXT_DRIVE_FIXED_GAS_V38",
+  "full_name": "Next Drive Fixed V38",
+  "display_name": "Next Drive Fixed V38",
+  "description": "This 12 month fixed price tariff gives you cheaper electricity prices overnight, and comes with a one off donation to Woodland Trust and access to a bundle of EV benefits. You must own or lease an electric or hybrid vehicle and pay by Direct Debit. There is no exit fee with this tariff. You must have a smart meter and agree to us collecting half-hourly data to help you see your consumption, ensure accurate billing, pay the markets for the electricity you've used, reduce costs, lower carbon emissions, and if you consent to marketing we can provide tailored recommendations based on your usage. If you wish to change supplier whilst on this tariff, please let us know in advance.",
+  "is_variable": false,
+  "is_green": false,
+  "is_tracker": false,
+  "is_prepay": false,
+  "is_business": false,
+  "is_restricted": false,
+  "term": 12,
+  "available_from": "2026-12-01T00:00:00Z",
+  "available_to": null,
+  "tariffs_active_at": "2026-12-23T21:01:03.581906Z",
+  "single_register_electricity_tariffs": {},
+  "dual_register_electricity_tariffs": {},
+  "four_rate_ev_electricity_tariffs": {},
+  "single_register_gas_tariffs": {
+    "_A": {
+      "direct_debit_monthly": {
+        "code": "G-1R-NEXT_DRIVE_FIXED_GAS_V38-A",
+        "standing_charge_exc_vat": 27.887,
+        "standing_charge_inc_vat": 29.28135,
+        "online_discount_exc_vat": 0,
+        "online_discount_inc_vat": 0.0,
+        "dual_fuel_discount_exc_vat": 0,
+        "dual_fuel_discount_inc_vat": 0.0,
+        "exit_fees_exc_vat": 0,
+        "exit_fees_inc_vat": 0,
+        "exit_fees_type": "NONE",
+        "links": [
+          {
+            "href": "https://api.eonnext-kraken.energy/v1/products/NEXT_DRIVE_FIXED_GAS_V38/gas-tariffs/G-1R-NEXT_DRIVE_FIXED_GAS_V38-A/standing-charges/",
+            "method": "GET",
+            "rel": "standing_charges"
+          },
+          {
+            "href": "https://api.eonnext-kraken.energy/v1/products/NEXT_DRIVE_FIXED_GAS_V38/gas-tariffs/G-1R-NEXT_DRIVE_FIXED_GAS_V38-A/standard-unit-rates/",
+            "method": "GET",
+            "rel": "standard_unit_rates"
+          }
+        ],
+        "standard_unit_rate_exc_vat": 8.983,
+        "standard_unit_rate_inc_vat": 9.43215
+      }
+    },
+    "_C": {
+      "direct_debit_monthly": {
+        "code": "G-1R-NEXT_DRIVE_FIXED_GAS_V38-C",
+        "standing_charge_exc_vat": 28.747,
+        "standing_charge_inc_vat": 30.18435,
+        "online_discount_exc_vat": 0,
+        "online_discount_inc_vat": 0.0,
+        "dual_fuel_discount_exc_vat": 0,
+        "dual_fuel_discount_inc_vat": 0.0,
+        "exit_fees_exc_vat": 0,
+        "exit_fees_inc_vat": 0,
+        "exit_fees_type": "NONE",
+        "links": [
+          {
+            "href": "https://api.eonnext-kraken.energy/v1/products/NEXT_DRIVE_FIXED_GAS_V38/gas-tariffs/G-1R-NEXT_DRIVE_FIXED_GAS_V38-C/standing-charges/",
+            "method": "GET",
+            "rel": "standing_charges"
+          },
+          {
+            "href": "https://api.eonnext-kraken.energy/v1/products/NEXT_DRIVE_FIXED_GAS_V38/gas-tariffs/G-1R-NEXT_DRIVE_FIXED_GAS_V38-C/standard-unit-rates/",
+            "method": "GET",
+            "rel": "standard_unit_rates"
+          }
+        ],
+        "standard_unit_rate_exc_vat": 9.207,
+        "standard_unit_rate_inc_vat": 9.66735
+      }
+    }
+  },
+  "links": [
+    {
+      "href": "https://api.eonnext-kraken.energy/v1/products/NEXT_DRIVE_FIXED_GAS_V38/",
+      "method": "GET",
+      "rel": "self"
+    }
+  ],
+  "brand": "EON_NEXT"
+}

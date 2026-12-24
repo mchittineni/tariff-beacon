@@ -1,0 +1,56 @@
+{
+  "count": 7,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "value_exc_vat": 14.1216,
+      "value_inc_vat": 14.1216,
+      "valid_from": "2026-12-24T22:00:00Z",
+      "valid_to": "2026-12-25T00:00:00Z",
+      "payment_method": null
+    },
+    {
+      "value_exc_vat": 28.796,
+      "value_inc_vat": 28.796,
+      "valid_from": "2026-12-24T19:00:00Z",
+      "valid_to": "2026-12-24T22:00:00Z",
+      "payment_method": null
+    },
+    {
+      "value_exc_vat": 43.194,
+      "value_inc_vat": 43.194,
+      "valid_from": "2026-12-24T16:00:00Z",
+      "valid_to": "2026-12-24T19:00:00Z",
+      "payment_method": null
+    },
+    {
+      "value_exc_vat": 14.1216,
+      "value_inc_vat": 14.1216,
+      "valid_from": "2026-12-24T13:00:00Z",
+      "valid_to": "2026-12-24T16:00:00Z",
+      "payment_method": null
+    },
+    {
+      "value_exc_vat": 28.796,
+      "value_inc_vat": 28.796,
+      "valid_from": "2026-12-24T07:00:00Z",
+      "valid_to": "2026-12-24T13:00:00Z",
+      "payment_method": null
+    },
+    {
+      "value_exc_vat": 14.1216,
+      "value_inc_vat": 14.1216,
+      "valid_from": "2026-12-24T04:00:00Z",
+      "valid_to": "2026-12-24T07:00:00Z",
+      "payment_method": null
+    },
+    {
+      "value_exc_vat": 28.796,
+      "value_inc_vat": 28.796,
+      "valid_from": "2026-12-24T00:00:00Z",
+      "valid_to": "2026-12-24T04:00:00Z",
+      "payment_method": null
+    }
+  ]
+}

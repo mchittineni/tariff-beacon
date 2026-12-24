@@ -1,0 +1,213 @@
+{
+  "code": "EDF_SIMPLY_FIXED_JAN2028_V2",
+  "full_name": "Simply Fixed Jan28v2",
+  "display_name": "Simply Fixed Jan28v2",
+  "description": "<li>Lock in your standing charge and unit rates for the duration of your tariff</li><li>Price certainty until 31 January 2028</li><li>£50 Exit fee per fuel apply</li>",
+  "is_variable": false,
+  "is_green": false,
+  "is_tracker": false,
+  "is_prepay": false,
+  "is_business": false,
+  "is_restricted": false,
+  "term": null,
+  "available_from": "2026-12-11T13:00:00Z",
+  "available_to": "2027-02-01T00:00:00Z",
+  "tariffs_active_at": "2026-12-24T13:13:43.205897Z",
+  "single_register_electricity_tariffs": {
+    "_A": {
+      "varying": {
+        "code": "E-1R-EDF_SIMPLY_FIXED_JAN2028_V2-A",
+        "standing_charge_exc_vat": 51.756,
+        "standing_charge_inc_vat": 51.756,
+        "online_discount_exc_vat": 0,
+        "online_discount_inc_vat": 0.0,
+        "dual_fuel_discount_exc_vat": 0,
+        "dual_fuel_discount_inc_vat": 0.0,
+        "exit_fees_exc_vat": 5000,
+        "exit_fees_inc_vat": 5000,
+        "exit_fees_type": "FLAT",
+        "links": [
+          {
+            "href": "https://api.edfgb-kraken.energy/v1/products/EDF_SIMPLY_FIXED_JAN2028_V2/electricity-tariffs/E-1R-EDF_SIMPLY_FIXED_JAN2028_V2-A/standing-charges/",
+            "method": "GET",
+            "rel": "standing_charges"
+          },
+          {
+            "href": "https://api.edfgb-kraken.energy/v1/products/EDF_SIMPLY_FIXED_JAN2028_V2/electricity-tariffs/E-1R-EDF_SIMPLY_FIXED_JAN2028_V2-A/standard-unit-rates/",
+            "method": "GET",
+            "rel": "standard_unit_rates"
+          }
+        ],
+        "standard_unit_rate_exc_vat": 34.491,
+        "standard_unit_rate_inc_vat": 34.491
+      }
+    },
+    "_C": {
+      "varying": {
+        "code": "E-1R-EDF_SIMPLY_FIXED_JAN2028_V2-C",
+        "standing_charge_exc_vat": 42.879,
+        "standing_charge_inc_vat": 42.879,
+        "online_discount_exc_vat": 0,
+        "online_discount_inc_vat": 0.0,
+        "dual_fuel_discount_exc_vat": 0,
+        "dual_fuel_discount_inc_vat": 0.0,
+        "exit_fees_exc_vat": 5000,
+        "exit_fees_inc_vat": 5000,
+        "exit_fees_type": "FLAT",
+        "links": [
+          {
+            "href": "https://api.edfgb-kraken.energy/v1/products/EDF_SIMPLY_FIXED_JAN2028_V2/electricity-tariffs/E-1R-EDF_SIMPLY_FIXED_JAN2028_V2-C/standing-charges/",
+            "method": "GET",
+            "rel": "standing_charges"
+          },
+          {
+            "href": "https://api.edfgb-kraken.energy/v1/products/EDF_SIMPLY_FIXED_JAN2028_V2/electricity-tariffs/E-1R-EDF_SIMPLY_FIXED_JAN2028_V2-C/standard-unit-rates/",
+            "method": "GET",
+            "rel": "standard_unit_rates"
+          }
+        ],
+        "standard_unit_rate_exc_vat": 34.517,
+        "standard_unit_rate_inc_vat": 34.517
+      }
+    }
+  },
+  "dual_register_electricity_tariffs": {
+    "_A": {
+      "varying": {
+        "code": "E-2R-EDF_SIMPLY_FIXED_JAN2028_V2-A",
+        "standing_charge_exc_vat": 51.86,
+        "standing_charge_inc_vat": 51.86,
+        "online_discount_exc_vat": 0,
+        "online_discount_inc_vat": 0.0,
+        "dual_fuel_discount_exc_vat": 0,
+        "dual_fuel_discount_inc_vat": 0.0,
+        "exit_fees_exc_vat": 5000,
+        "exit_fees_inc_vat": 5000,
+        "exit_fees_type": "FLAT",
+        "links": [
+          {
+            "href": "https://api.edfgb-kraken.energy/v1/products/EDF_SIMPLY_FIXED_JAN2028_V2/electricity-tariffs/E-2R-EDF_SIMPLY_FIXED_JAN2028_V2-A/standing-charges/",
+            "method": "GET",
+            "rel": "standing_charges"
+          },
+          {
+            "href": "https://api.edfgb-kraken.energy/v1/products/EDF_SIMPLY_FIXED_JAN2028_V2/electricity-tariffs/E-2R-EDF_SIMPLY_FIXED_JAN2028_V2-A/day-unit-rates/",
+            "method": "GET",
+            "rel": "day_unit_rates"
+          },
+          {
+            "href": "https://api.edfgb-kraken.energy/v1/products/EDF_SIMPLY_FIXED_JAN2028_V2/electricity-tariffs/E-2R-EDF_SIMPLY_FIXED_JAN2028_V2-A/night-unit-rates/",
+            "method": "GET",
+            "rel": "night_unit_rates"
+          }
+        ],
+        "day_unit_rate_exc_vat": 40.019,
+        "day_unit_rate_inc_vat": 40.019,
+        "night_unit_rate_exc_vat": 17.89,
+        "night_unit_rate_inc_vat": 17.89
+      }
+    },
+    "_C": {
+      "varying": {
+        "code": "E-2R-EDF_SIMPLY_FIXED_JAN2028_V2-C",
+        "standing_charge_exc_vat": 42.512,
+        "standing_charge_inc_vat": 42.512,
+        "online_discount_exc_vat": 0,
+        "online_discount_inc_vat": 0.0,
+        "dual_fuel_discount_exc_vat": 0,
+        "dual_fuel_discount_inc_vat": 0.0,
+        "exit_fees_exc_vat": 5000,
+        "exit_fees_inc_vat": 5000,
+        "exit_fees_type": "FLAT",
+        "links": [
+          {
+            "href": "https://api.edfgb-kraken.energy/v1/products/EDF_SIMPLY_FIXED_JAN2028_V2/electricity-tariffs/E-2R-EDF_SIMPLY_FIXED_JAN2028_V2-C/standing-charges/",
+            "method": "GET",
+            "rel": "standing_charges"
+          },
+          {
+            "href": "https://api.edfgb-kraken.energy/v1/products/EDF_SIMPLY_FIXED_JAN2028_V2/electricity-tariffs/E-2R-EDF_SIMPLY_FIXED_JAN2028_V2-C/day-unit-rates/",
+            "method": "GET",
+            "rel": "day_unit_rates"
+          },
+          {
+            "href": "https://api.edfgb-kraken.energy/v1/products/EDF_SIMPLY_FIXED_JAN2028_V2/electricity-tariffs/E-2R-EDF_SIMPLY_FIXED_JAN2028_V2-C/night-unit-rates/",
+            "method": "GET",
+            "rel": "night_unit_rates"
+          }
+        ],
+        "day_unit_rate_exc_vat": 38.66,
+        "day_unit_rate_inc_vat": 38.66,
+        "night_unit_rate_exc_vat": 17.832,
+        "night_unit_rate_inc_vat": 17.832
+      }
+    }
+  },
+  "four_rate_ev_electricity_tariffs": {},
+  "single_register_gas_tariffs": {
+    "_A": {
+      "varying": {
+        "code": "G-1R-EDF_SIMPLY_FIXED_JAN2028_V2-A",
+        "standing_charge_exc_vat": 27.887,
+        "standing_charge_inc_vat": 29.28135,
+        "online_discount_exc_vat": 0,
+        "online_discount_inc_vat": 0.0,
+        "dual_fuel_discount_exc_vat": 0,
+        "dual_fuel_discount_inc_vat": 0.0,
+        "exit_fees_exc_vat": 4761,
+        "exit_fees_inc_vat": 5000,
+        "exit_fees_type": "FLAT",
+        "links": [
+          {
+            "href": "https://api.edfgb-kraken.energy/v1/products/EDF_SIMPLY_FIXED_JAN2028_V2/gas-tariffs/G-1R-EDF_SIMPLY_FIXED_JAN2028_V2-A/standing-charges/",
+            "method": "GET",
+            "rel": "standing_charges"
+          },
+          {
+            "href": "https://api.edfgb-kraken.energy/v1/products/EDF_SIMPLY_FIXED_JAN2028_V2/gas-tariffs/G-1R-EDF_SIMPLY_FIXED_JAN2028_V2-A/standard-unit-rates/",
+            "method": "GET",
+            "rel": "standard_unit_rates"
+          }
+        ],
+        "standard_unit_rate_exc_vat": 9.862,
+        "standard_unit_rate_inc_vat": 10.3551
+      }
+    },
+    "_C": {
+      "varying": {
+        "code": "G-1R-EDF_SIMPLY_FIXED_JAN2028_V2-C",
+        "standing_charge_exc_vat": 28.747,
+        "standing_charge_inc_vat": 30.18435,
+        "online_discount_exc_vat": 0,
+        "online_discount_inc_vat": 0.0,
+        "dual_fuel_discount_exc_vat": 0,
+        "dual_fuel_discount_inc_vat": 0.0,
+        "exit_fees_exc_vat": 4761,
+        "exit_fees_inc_vat": 5000,
+        "exit_fees_type": "FLAT",
+        "links": [
+          {
+            "href": "https://api.edfgb-kraken.energy/v1/products/EDF_SIMPLY_FIXED_JAN2028_V2/gas-tariffs/G-1R-EDF_SIMPLY_FIXED_JAN2028_V2-C/standing-charges/",
+            "method": "GET",
+            "rel": "standing_charges"
+          },
+          {
+            "href": "https://api.edfgb-kraken.energy/v1/products/EDF_SIMPLY_FIXED_JAN2028_V2/gas-tariffs/G-1R-EDF_SIMPLY_FIXED_JAN2028_V2-C/standard-unit-rates/",
+            "method": "GET",
+            "rel": "standard_unit_rates"
+          }
+        ],
+        "standard_unit_rate_exc_vat": 9.897,
+        "standard_unit_rate_inc_vat": 10.39185
+      }
+    }
+  },
+  "links": [
+    {
+      "href": "https://api.edfgb-kraken.energy/v1/products/EDF_SIMPLY_FIXED_JAN2028_V2/",
+      "method": "GET",
+      "rel": "self"
+    }
+  ],
+  "brand": "EDF"
+}
