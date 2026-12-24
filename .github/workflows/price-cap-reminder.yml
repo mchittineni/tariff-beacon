@@ -1,0 +1,49 @@
+name: Price cap reminder
+
+# Opens an issue when Ofgem should have published the next price cap but it is not loaded yet.
+on:
+  schedule:
+    - cron: "23 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: price-cap-reminder
+
+jobs:
+  remind:
+    name: remind
+    # A copy of the repository does not need its own reminders.
+    if: github.repository == 'mchittineni/tariff-beacon'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Open an issue if a cap is due
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          due="$(node packages/price-cap/src/reminder-cli.ts)"
+          if [ -z "$due" ]; then
+            echo "No cap is due."
+            exit 0
+          fi
+          title="Load the price cap that starts on $due"
+          # Closed issues count too, so closing one stops the reminder for that cap.
+          found="$(gh issue list --state all --limit 1000 --json title --jq '.[].title')"
+          if grep -Fxq "$title" <<< "$found"; then
+            echo "There is already an issue: $title"
+            exit 0
+          fi
+          gh issue create --title "$title" --label data --label P1 --body "Ofgem should have published this cap by now. Follow the steps in [the price cap README](https://github.com/$GH_REPO/blob/main/packages/price-cap/README.md#load-a-new-cap)."
