@@ -24,6 +24,21 @@ export function toSegments(rates: readonly KrakenRate[]): Segment<Price>[] {
   return segments;
 }
 
+/**
+ * Ends each rate when the next one starts, if the source lists a later end. EDF has done this with
+ * standing charges. Do not use it for unit rates, where an overlap can mean two different prices.
+ */
+export function closeOverlaps(rates: readonly KrakenRate[]): KrakenRate[] {
+  const start = ({ from }: KrakenRate) => (from === null ? -Infinity : Date.parse(from));
+  return rates.map((rate) => {
+    const next = rates
+      .filter((other) => other.paymentMethod === rate.paymentMethod && start(other) > start(rate))
+      .sort((a, b) => start(a) - start(b))[0];
+    const end = rate.to === null ? Infinity : Date.parse(rate.to);
+    return next && start(next) < end ? { ...rate, to: next.from } : rate;
+  });
+}
+
 /** Splits two timelines wherever either one changes. */
 export function combine<A, B, C>(
   first: readonly Segment<A>[],

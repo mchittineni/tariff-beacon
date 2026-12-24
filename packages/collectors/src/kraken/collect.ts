@@ -1,8 +1,10 @@
 import type { Tariff } from "@tariff-beacon/schema";
 import type { CollectorResult } from "../collector.ts";
 import { createKrakenClient, type KrakenClient } from "./client.ts";
-import { convertProduct } from "./convert.ts";
+import { convertProduct, type ProductDetails } from "./convert.ts";
 import type { KrakenProduct } from "./responses.ts";
+
+export type { ProductDetails };
 
 export interface KrakenSource {
   readonly host: string;
@@ -11,6 +13,7 @@ export interface KrakenSource {
   readonly brands: Readonly<Record<string, Tariff["brand"]>>;
   /** Returns the reason to leave a product out, or null to keep it. */
   readonly getExclusion: (product: KrakenProduct) => string | null;
+  readonly getDetails?: (product: KrakenProduct) => ProductDetails;
 }
 
 /** Collects every product from one API. A product is either complete or listed as a failure. */
@@ -32,9 +35,10 @@ export async function collectKraken(
     included.map(async (product) => {
       const brand = source.brands[product.brand];
       if (!brand) throw new Error(`Unknown brand "${product.brand}"`);
+      const details = source.getDetails?.(product) ?? {};
       const { tariffs } = await client.getProduct(product.code);
       const url = `https://${source.host}/v1/products/${encodeURIComponent(product.code)}/`;
-      const context = { client, product, supplier: source.supplier, brand, url, now };
+      const context = { client, product, details, supplier: source.supplier, brand, url, now };
       return convertProduct(context, tariffs);
     })
   );
