@@ -1,5 +1,5 @@
 {
-  "name": "uk-energy-radar",
+  "name": "tariff-beacon",
   "version": "0.0.0",
   "private": true,
   "description": "Open-source tracker for UK energy tariffs.",
@@ -7,7 +7,7 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/mchittineni/uk-energy-radar.git"
+    "url": "git+https://github.com/mchittineni/tariff-beacon.git"
   },
   "workspaces": [
     "packages/*",
@@ -17,13 +17,13 @@
     "node": ">=26.3.0"
   },
   "scripts": {
-    "dev": "npm run dev --workspace @uk-energy-radar/web --",
-    "build": "npm run build --workspace @uk-energy-radar/web --",
-    "collect": "npm run collect --workspace @uk-energy-radar/collectors --",
+    "dev": "npm run dev --workspace @tariff-beacon/web --",
+    "build": "npm run build --workspace @tariff-beacon/web --",
+    "collect": "npm run collect --workspace @tariff-beacon/collectors --",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
-    "typecheck": "tsc --noEmit && npm run typecheck --workspace @uk-energy-radar/web",
+    "typecheck": "tsc --noEmit && npm run typecheck --workspace @tariff-beacon/web",
     "test": "vitest run",
     "check": "npm run format:check && npm run lint && npm run typecheck && npm test"
   },
