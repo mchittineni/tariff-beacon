@@ -39,25 +39,37 @@ const { details, failures } = await client.getProducts(products.map((product) =>
 
 The suppliers do not publish a limit, but Octopus Energy blocked us for a long time after a few thousand quick requests on 24 December 2026. By default, the client starts at most five requests a second, with two in progress. Do not raise this, and test with recorded data where you can.
 
-## Octopus Energy collector
-
-Covers Octopus Energy, Co-op Energy and London Power. Octopus Energy is the supplier for all three.
+## Running the collectors
 
 ```sh
 npm run collect
 npm run collect -- --output data
 ```
 
-The command lists what was left out and what failed. It exits with an error if any product failed. A full run makes about 1,400 requests and takes about five minutes.
+The command lists what was left out and what failed. It exits with an error if any product failed. Suppliers are read at the same time, and a full run takes about five minutes. Each makes about 1,500 requests.
 
 - **Records:** one for each region, payment method and price period, including price changes that are already announced.
 - **Time-of-use hours** are worked out from the unit rates. A tariff whose hours differ between days fails instead of being published with the wrong hours.
 - **Half-hourly and daily tariffs** get one record for each day.
 - **Fixed tariffs** with no listed price change are read in full for one region. The other regions use the prices in the product details.
-- **Left out:** business tariffs, and Octopus Zero Bills tariffs, which are only for registered homes.
+- **Overlapping standing charges:** the later one starts on time and ends the earlier one. Overlapping unit rates fail.
+
+### Octopus Energy
+
+- **Brands:** Octopus Energy, Co-op Energy and London Power. Octopus Energy is the supplier for all three.
+- **Left out:** business tariffs, and Zero Bills tariffs, which are only for registered homes.
 - **Fewer than 14 regions:** London Power covers four regions, and the Twin rate prepayment tariffs cover three. That is all the API offers.
 
-The API does not say when day and night rates apply, or who can join a tariff. Those are null until [#80](https://github.com/mchittineni/tariff-beacon/issues/80) adds them from checked sources.
+### EDF
+
+- **Left out:** test products.
+- **Trackers:** EDF marks them as fixed, but their prices follow the price cap, so we store them as variable.
+- **End dates:** read from descriptions such as "Price certainty until 31 January 2028".
+- **Limited tariffs:** employee, heat pump and Pod offers are listed in `src/edf.ts`. A new tariff that looks limited fails until it is added.
+
+### Not in the APIs
+
+The API does not say when day and night rates apply, or, in most cases, who can join a tariff. Those are null until [#80](https://github.com/mchittineni/tariff-beacon/issues/80) adds them from checked sources.
 
 ## Tests
 
