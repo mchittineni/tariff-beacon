@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "supplier": {
+    "id": "octopus-energy",
+    "name": "Octopus Energy"
+  },
+  "brand": {
+    "id": "octopus-energy",
+    "name": "Octopus Energy"
+  },
+  "name": "Octopus Tracker",
+  "sourceId": "SILVER-26-12-18",
+  "fuel": "electricity",
+  "direction": "import",
+  "region": "_C",
+  "paymentMethod": "direct-debit",
+  "pricing": "variable",
+  "rates": {
+    "type": "daily",
+    "startsOn": "2026-12-23",
+    "rates": [
+      {
+        "excVat": 26.98,
+        "incVat": 26.98
+      },
+      {
+        "excVat": 21.0,
+        "incVat": 21.0
+      }
+    ]
+  },
+  "standingCharge": {
+    "excVat": 41.3521,
+    "incVat": 41.3521
+  },
+  "contract": {
+    "type": "months",
+    "months": 12
+  },
+  "exitFee": {
+    "type": "none"
+  },
+  "eligibility": {
+    "requires": ["smart-meter"],
+    "notes": null
+  },
+  "availability": {
+    "from": "2026-12-18T00:00:00Z",
+    "to": null
+  },
+  "provenance": {
+    "url": "https://api.octopus.energy/v1/products/SILVER-26-12-18/",
+    "fetchedAt": "2026-12-24T16:37:33Z",
+    "effective": {
+      "from": "2026-12-23T00:00:00Z",
+      "to": "2026-12-25T00:00:00Z"
+    },
+    "status": "live"
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "supplier": {
+    "id": "octopus-energy",
+    "name": "Octopus Energy"
+  },
+  "brand": {
+    "id": "octopus-energy",
+    "name": "Octopus Energy"
+  },
+  "name": "Agile Octopus",
+  "sourceId": "AGILE-24-10-01",
+  "fuel": "electricity",
+  "direction": "import",
+  "region": "_C",
+  "paymentMethod": "direct-debit",
+  "pricing": "variable",
+  "rates": {
+    "type": "half-hourly",
+    "startsAt": "2026-12-24T00:00:00Z",
+    "rates": [
+      {
+        "excVat": 0.55,
+        "incVat": 0.55
+      },
+      {
+        "excVat": 1.06,
+        "incVat": 1.06
+      },
+      {
+        "excVat": 0.59,
+        "incVat": 0.59
+      },
+      {
+        "excVat": 0.27,
+        "incVat": 0.27
+      },
+      {
+        "excVat": 0.66,
+        "incVat": 0.66
+      },
+      {
+        "excVat": 0.36,
+        "incVat": 0.36
+      },
+      {
+        "excVat": 0.54,
+        "incVat": 0.54
+      },
+      {
+        "excVat": 0.64,
+        "incVat": 0.64
+      },
+      {
+        "excVat": 0.86,
+        "incVat": 0.86
+      },
+      {
+        "excVat": 0.5,
+        "incVat": 0.5
+      },
+      {
+        "excVat": 0.9,
+        "incVat": 0.9
+      },
+      {
+        "excVat": 3.66,
+        "incVat": 3.66
+      },
+      {
+        "excVat": 3.38,
+        "incVat": 3.38
+      },
+      {
+        "excVat": 8.84,
+        "incVat": 8.84
+      },
+      {
+        "excVat": 10.47,
+        "incVat": 10.47
+      },
+      {
+        "excVat": 15.26,
+        "incVat": 15.26
+      },
+      {
+        "excVat": 15.36,
+        "incVat": 15.36
+      },
+      {
+        "excVat": 16.46,
+        "incVat": 16.46
+      },
+      {
+        "excVat": 13.16,
+        "incVat": 13.16
+      },
+      {
+        "excVat": 12.45,
+        "incVat": 12.45
+      },
+      {
+        "excVat": 13.3,
+        "incVat": 13.3
+      },
+      {
+        "excVat": 14.42,
+        "incVat": 14.42
+      },
+      {
+        "excVat": 13.32,
+        "incVat": 13.32
+      },
+      {
+        "excVat": 14.35,
+        "incVat": 14.35
+      },
+      {
+        "excVat": 14.66,
+        "incVat": 14.66
+      },
+      {
+        "excVat": 14.26,
+        "incVat": 14.26
+      },
+      {
+        "excVat": 15.6,
+        "incVat": 15.6
+      },
+      {
+        "excVat": 11.76,
+        "incVat": 11.76
+      },
+      {
+        "excVat": 17.23,
+        "incVat": 17.23
+      },
+      {
+        "excVat": 16.98,
+        "incVat": 16.98
+      },
+      {
+        "excVat": 18.92,
+        "incVat": 18.92
+      },
+      {
+        "excVat": 20.74,
+        "incVat": 20.74
+      },
+      {
+        "excVat": 31.15,
+        "incVat": 31.15
+      },
+      {
+        "excVat": 30.27,
+        "incVat": 30.27
+      },
+      {
+        "excVat": 29.11,
+        "incVat": 29.11
+      },
+      {
+        "excVat": 30.1,
+        "incVat": 30.1
+      },
+      {
+        "excVat": 29.54,
+        "incVat": 29.54
+      },
+      {
+        "excVat": 30.23,
+        "incVat": 30.23
+      },
+      {
+        "excVat": 19.03,
+        "incVat": 19.03
+      },
+      {
+        "excVat": 16.98,
+        "incVat": 16.98
+      },
+      {
+        "excVat": 17.18,
+        "incVat": 17.18
+      },
+      {
+        "excVat": 15.49,
+        "incVat": 15.49
+      },
+      {
+        "excVat": 19.31,
+        "incVat": 19.31
+      },
+      {
+        "excVat": 16.17,
+        "incVat": 16.17
+      },
+      {
+        "excVat": 18.66,
+        "incVat": 18.66
+      },
+      {
+        "excVat": 16.86,
+        "incVat": 16.86
+      },
+      {
+        "excVat": 15.82,
+        "incVat": 15.82
+      },
+      {
+        "excVat": 17.16,
+        "incVat": 17.16
+      }
+    ]
+  },
+  "standingCharge": {
+    "excVat": 37.6525,
+    "incVat": 37.6525
+  },
+  "contract": {
+    "type": "months",
+    "months": 12
+  },
+  "exitFee": {
+    "type": "none"
+  },
+  "eligibility": {
+    "requires": ["smart-meter"],
+    "notes": null
+  },
+  "availability": {
+    "from": "2024-10-01T00:00:00+01:00",
+    "to": null
+  },
+  "provenance": {
+    "url": "https://api.octopus.energy/v1/products/AGILE-24-10-01/",
+    "fetchedAt": "2026-12-24T16:37:33Z",
+    "effective": {
+      "from": "2026-12-24T00:00:00Z",
+      "to": "2026-12-25T00:00:00Z"
+    },
+    "status": "live"
+  }
+}
