@@ -1,0 +1,75 @@
+name: Refresh rates
+
+# Collects prices and publishes them on the data branch.
+on:
+  schedule:
+    # Everything, once a day.
+    - cron: "37 5 * * *"
+    # Tomorrow's prices. These times are UTC. The collector checks the UK time itself, and does
+    # nothing before 16:00 or once it has the prices, so the later runs are retries.
+    - cron: "17 15-22 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: What to collect
+        type: choice
+        options: [full, next-day]
+        default: full
+
+permissions:
+  contents: write
+  issues: write
+
+# Two runs must not publish at the same time.
+concurrency:
+  group: refresh-rates
+
+jobs:
+  refresh:
+    name: refresh
+    # A copy of the repository should not send its own requests to suppliers.
+    if: github.repository == 'mchittineni/tariff-beacon'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      MODE: ${{ inputs.mode || (github.event.schedule == '37 5 * * *' && 'full' || 'next-day') }}
+      DATA_DIR: ${{ github.workspace }}/.published
+      REPORT: ${{ github.workspace }}/.report.md
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Get the published data
+        run: bash .github/scripts/data-branch.sh get
+      - name: Collect
+        # A limit here counts as a failure, so it is reported. A limit on the job would not be.
+        timeout-minutes: 20
+        run: |
+          options=(--data "$DATA_DIR" --report "$REPORT")
+          if [ "$MODE" = next-day ]; then options+=(--next-day); fi
+          npm run collect -- "${options[@]}"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/data-branch.sh publish
+      - name: Report problems
+        # Only a full run checks everything, so only a full run can say that all is well.
+        if: env.MODE == 'full'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: bash .github/scripts/report-refresh.sh "$REPORT"
+      - name: Report a failed run
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          echo "**The run stopped before it finished.** The last good data is still published." > "$REPORT"
+          bash .github/scripts/report-refresh.sh "$REPORT"
