@@ -34,7 +34,7 @@ The fixtures are real London prices, captured from the public Octopus Energy API
 - **Money is in pence:** pence per kWh, pence per day, and pence for fees. Convert sources that use pounds.
 - **VAT is stored as given.** `excVat` or `incVat` can be null, but not both. Never work out one from the other in a collector, because the VAT rate differs by fuel and changes over time.
 - **Null means the source does not say.** It never means zero or none. A tariff known to have no exit fee uses `{ "type": "none" }`.
-- **Every record needs provenance:** source URL, fetch time, the period the prices apply to, and a status of `live`, `cap-estimate` or `community`.
+- **Every record needs provenance:** source URL, fetch time, the period the prices apply to, and a status of `live`, `cap-estimate` or `community`. In published data, `fetchedAt` is when the record was first read with its current contents.
 - **Time windows use UK local time.** Everything else uses timestamps with an offset.
 
 ## Changing the schema
