@@ -60,6 +60,7 @@ flowchart LR
 ```text
 packages/
   schema/      Tariff types and validation
+  regions/     Region names and postcode lookup
   engine/      Cost and ranking calculations, with no network or browser code
   collectors/  One module per data source
 apps/
