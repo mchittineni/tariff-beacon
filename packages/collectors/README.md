@@ -30,10 +30,34 @@ const { details, failures } = await client.getProducts(products.map((product) =>
 
 ### Failures
 
-- Temporary problems are retried up to three times, with longer waits each time. `Retry-After` is respected up to one minute.
+- Temporary problems are retried up to four times, with longer waits each time. `Retry-After` is respected up to one minute.
 - `getProducts` lists every product it could not read. If `failures` is not empty, the data is incomplete.
 - Unknown tariff types, discounts, regions and missing fields cause an error, because ignoring them could give a wrong price.
 - A unit rate that the supplier leaves blank is returned as null.
+
+### Rate limits
+
+The suppliers do not publish a limit, but Octopus Energy blocked us for a long time after a few thousand quick requests on 24 December 2026. By default, the client starts at most five requests a second, with two in progress. Do not raise this, and test with recorded data where you can.
+
+## Octopus Energy collector
+
+Covers Octopus Energy, Co-op Energy and London Power. Octopus Energy is the supplier for all three.
+
+```sh
+npm run collect
+npm run collect -- --output data
+```
+
+The command lists what was left out and what failed. It exits with an error if any product failed. A full run makes about 1,400 requests and takes about five minutes.
+
+- **Records:** one for each region, payment method and price period, including price changes that are already announced.
+- **Time-of-use hours** are worked out from the unit rates. A tariff whose hours differ between days fails instead of being published with the wrong hours.
+- **Half-hourly and daily tariffs** get one record for each day.
+- **Fixed tariffs** with no listed price change are read in full for one region. The other regions use the prices in the product details.
+- **Left out:** business tariffs, and Octopus Zero Bills tariffs, which are only for registered homes.
+- **Fewer than 14 regions:** London Power covers four regions, and the Twin rate prepayment tariffs cover three. That is all the API offers.
+
+The API does not say when day and night rates apply, or who can join a tariff. Those are null until [#80](https://github.com/mchittineni/tariff-beacon/issues/80) adds them from checked sources.
 
 ## Tests
 
