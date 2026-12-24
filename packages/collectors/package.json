@@ -10,6 +10,7 @@
     "collect": "node src/cli.ts"
   },
   "dependencies": {
-    "@tariff-beacon/schema": "^0.0.0"
+    "@tariff-beacon/schema": "^0.0.0",
+    "zod": "^4.6.7"
   }
 }
