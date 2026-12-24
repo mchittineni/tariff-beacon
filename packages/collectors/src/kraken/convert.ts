@@ -25,7 +25,12 @@ const PAYMENT_METHODS: Readonly<Record<string, readonly [PaymentMethod, PaymentC
 };
 
 /** Facts the API gets wrong or only mentions in the description. They replace its fields. */
-export type ProductDetails = Partial<Pick<Tariff, "pricing" | "contract" | "eligibility">>;
+export type ProductDetails = Partial<
+  Pick<Tariff, "pricing" | "contract" | "eligibility" | "offerId">
+> & {
+  /** The API can list other payment methods that customers cannot choose. */
+  readonly isDirectDebitOnly?: boolean;
+};
 
 export interface ConvertContext {
   readonly client: KrakenClient;
@@ -168,12 +173,14 @@ async function convertTariff(
   history: PriceHistory
 ): Promise<Tariff[]> {
   const { product } = context;
+  const { isDirectDebitOnly, ...details } = context.details;
   const now = context.now.getTime();
   const methods = PAYMENT_METHODS[tariff.paymentMethod];
   if (!methods) throw new Error(`Unknown payment method "${tariff.paymentMethod}"`);
 
   const records = await Promise.all(
     methods.map(async ([paymentMethod, code]) => {
+      if (isDirectDebitOnly && paymentMethod !== "direct-debit") return [];
       const rates = await toRates(context, tariff, history, code);
       // Time-of-use prices are only published a day or two ahead. A later change to the standing
       // charge ends the current record, but does not tell us the unit rates that come next.
@@ -210,7 +217,7 @@ async function convertTariff(
           exitFee: tariff.exitFee,
           eligibility: null,
           availability: { from: product.availableFrom, to: product.availableTo },
-          ...context.details,
+          ...details,
           provenance: {
             url: context.url,
             fetchedAt: context.now.toISOString(),
