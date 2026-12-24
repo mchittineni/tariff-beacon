@@ -14,6 +14,8 @@ A record is the price of one tariff for one fuel, region and payment method, ove
 
 `sourceId` is shared by all regions of a tariff, so identify a record by `sourceId`, `fuel`, `direction`, `region`, `paymentMethod`, `rates.type` and `provenance.effective.from` and `supplier.id` together. Supplier and brand IDs are permanent. Their names can change.
 
+Electricity and gas from one offer usually share a `sourceId`. Some sources, such as E.ON Next, can give them different codes. Their records have an `offerId`, which is the same for both fuels.
+
 ## Rate shapes
 
 | `rates.type`  | Use it for                                    | Example                                                                |

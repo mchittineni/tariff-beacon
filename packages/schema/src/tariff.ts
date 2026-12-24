@@ -83,6 +83,11 @@ export const tariffSchema = z
     sourceId: text.describe(
       "The product code or ID used by the source. It is shared by every region of a tariff."
     ),
+    offerId: text
+      .optional()
+      .describe(
+        "Shared by the electricity and gas records of one offer, for sources that can give them different product codes. Without it, they share a sourceId."
+      ),
     fuel: fuelSchema,
     direction: z.enum(["import", "export"]),
     region: regionCodeSchema,

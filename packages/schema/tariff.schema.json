@@ -23,6 +23,11 @@
       "minLength": 1,
       "description": "The product code or ID used by the source. It is shared by every region of a tariff."
     },
+    "offerId": {
+      "description": "Shared by the electricity and gas records of one offer, for sources that can give them different product codes. Without it, they share a sourceId.",
+      "type": "string",
+      "minLength": 1
+    },
     "fuel": {
       "type": "string",
       "enum": ["electricity", "gas"]
