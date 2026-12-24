@@ -1,4 +1,4 @@
-# UK Energy Radar
+# Tariff Beacon
 
 Open-source tracker for UK energy tariffs: up-to-date rates across suppliers and switching recommendations based on your needs.
 
@@ -6,20 +6,20 @@ Open-source tracker for UK energy tariffs: up-to-date rates across suppliers and
 
 - [Roadmap](ROADMAP.md)
 - [Architecture decisions](docs/adr/README.md)
-- [Open issues](https://github.com/mchittineni/uk-energy-radar/issues)
+- [Open issues](https://github.com/mchittineni/tariff-beacon/issues)
 
 ## Run it locally
 
 You need [Node.js](https://nodejs.org/) 26.3 or later. If you use nvm, run `nvm install` in the project folder to get it.
 
 ```sh
-git clone https://github.com/mchittineni/uk-energy-radar.git
-cd uk-energy-radar
+git clone https://github.com/mchittineni/tariff-beacon.git
+cd tariff-beacon
 npm install
 npm run dev
 ```
 
-Then open <http://localhost:4321/uk-energy-radar>.
+Then open <http://localhost:4321/tariff-beacon>.
 
 ## Commands
 
