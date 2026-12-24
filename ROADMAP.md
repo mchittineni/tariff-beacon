@@ -42,34 +42,44 @@ flowchart LR
 - The cost engine ([#25](https://github.com/mchittineni/uk-energy-radar/issues/25)) depends only on the schema, so it can also start early.
 - Other milestones have an order, not dates.
 
-## What is missing today
+## What other sites offer
 
-Based on a review of the public pages of [Octotrack](https://octotrack.co.uk/), [OctoPrice](https://www.octopriceuk.app/) and [Octopus Hub](https://octopushub.co.uk/) on 24 December 2026. All three are useful and focus on Octopus Energy. Some of their pages load data dynamically, so this may not be complete.
+Based on a review of public pages on 24 December 2026: [Octotrack](https://octotrack.co.uk/), [OctoPrice](https://www.octopriceuk.app/), [Octopus Hub](https://octopushub.co.uk/), [AgileBuddy](https://agilebuddy.uk/), [Energy Stats UK](https://energy-stats.uk/), [Switch to Octopus](https://switchtooctopus.co.uk/), [Energy Made Easy](https://energymadeeasy.co.uk/), [PowerGuardian](https://powerguardian.co.uk/). We did not read every page, and some content loads dynamically or needs a login, so this may not be complete. None of them compares live rates across the whole market.
 
-| Need | Octotrack | OctoPrice | Octopus Hub | This project |
-| --- | --- | --- | --- | --- |
-| Regional rates and price trends | Yes | Yes | Agile and Tracker | [#18](https://github.com/mchittineni/uk-energy-radar/issues/18), [#19](https://github.com/mchittineni/uk-energy-radar/issues/19), [#22](https://github.com/mchittineni/uk-energy-radar/issues/22) |
-| Comparison using your own usage | Not found | Octopus customers | Not found | [#40](https://github.com/mchittineni/uk-energy-radar/issues/40), [#41](https://github.com/mchittineni/uk-energy-radar/issues/41) |
-| Load shifting, tariff hopping, year in review | Not found | Yes | Not found | [#44](https://github.com/mchittineni/uk-energy-radar/issues/44), [#45](https://github.com/mchittineni/uk-energy-radar/issues/45), [#47](https://github.com/mchittineni/uk-energy-radar/issues/47) |
-| Suppliers other than Octopus | Not found | Not found | One EDF guide | [#10](https://github.com/mchittineni/uk-energy-radar/issues/10), [#11](https://github.com/mchittineni/uk-energy-radar/issues/11), [#33](https://github.com/mchittineni/uk-energy-radar/issues/33), [#36](https://github.com/mchittineni/uk-energy-radar/issues/36) |
-| Recommendation from household needs, no account | Not found | Not found | Written guides | [#27](https://github.com/mchittineni/uk-energy-radar/issues/27), [#28](https://github.com/mchittineni/uk-energy-radar/issues/28), [#29](https://github.com/mchittineni/uk-energy-radar/issues/29) |
-| Usage upload for customers of any supplier | Not found | Not found | Not found | [#40](https://github.com/mchittineni/uk-energy-radar/issues/40) |
-| Best time to switch, including exit fees | Not found | Not found | Not found | [#62](https://github.com/mchittineni/uk-energy-radar/issues/62) |
-| Separate suppliers for each fuel | Not found | Not found | Not found | [#59](https://github.com/mchittineni/uk-energy-radar/issues/59) |
-| Supplier service quality | Not found | Not found | Not found | [#63](https://github.com/mchittineni/uk-energy-radar/issues/63) |
-| Price and deal alerts | Not found | Not found | Not found | [#48](https://github.com/mchittineni/uk-energy-radar/issues/48) |
-| Bill checking | Not found | Not found | Not found | [#64](https://github.com/mchittineni/uk-energy-radar/issues/64) |
-| Published recommendation accuracy | Not found | Not found | Not found | [#65](https://github.com/mchittineni/uk-energy-radar/issues/65) |
-| EV, heat pump and solar payback planning | Tariff pages only | Solar and battery simulation | Guides and simple calculators | [#69](https://github.com/mchittineni/uk-energy-radar/issues/69), [#70](https://github.com/mchittineni/uk-energy-radar/issues/70), [#71](https://github.com/mchittineni/uk-energy-radar/issues/71) |
-| Financial support | Not found | Not found | Not found | [#73](https://github.com/mchittineni/uk-energy-radar/issues/73) |
-| Carbon intensity | Not found | Not found | Not found | [#51](https://github.com/mchittineni/uk-energy-radar/issues/51) |
-| Public API and Home Assistant | Not found | Not found | Not found | [#50](https://github.com/mchittineni/uk-energy-radar/issues/50), [#74](https://github.com/mchittineni/uk-energy-radar/issues/74) |
-| Direct Debit and balance forecast | Not found | Not found | Yes, with rates typed in | [#84](https://github.com/mchittineni/uk-energy-radar/issues/84) |
-| Continuous history across tariff versions | Not checked | Not checked | Yes | [#79](https://github.com/mchittineni/uk-energy-radar/issues/79) |
-| Smart-charging allowances and tariff rules | Not found | Not found | Written guides | [#81](https://github.com/mchittineni/uk-energy-radar/issues/81), [#80](https://github.com/mchittineni/uk-energy-radar/issues/80) |
-| Time-of-use break-even | Not found | Not found | Octopus Go, with example rates | [#82](https://github.com/mchittineni/uk-energy-radar/issues/82) |
-| Head-to-head comparison across suppliers | Not found | Not found | One hand-written guide | [#83](https://github.com/mchittineni/uk-energy-radar/issues/83) |
-| Free electricity and reward schemes | Not found | Not found | Written guides | [#68](https://github.com/mchittineni/uk-energy-radar/issues/68) |
+| Need | Already offered by | Our plan |
+| --- | --- | --- |
+| Regional rates and price trends | Octotrack, OctoPrice, Octopus Hub, AgileBuddy, Energy Stats UK | [#18](https://github.com/mchittineni/uk-energy-radar/issues/18), [#19](https://github.com/mchittineni/uk-energy-radar/issues/19), [#22](https://github.com/mchittineni/uk-energy-radar/issues/22) |
+| Price patterns and negative-price history | AgileBuddy, Energy Stats UK | [#90](https://github.com/mchittineni/uk-energy-radar/issues/90) |
+| Joined-up history across tariff versions | Octopus Hub | [#79](https://github.com/mchittineni/uk-energy-radar/issues/79) |
+| Suppliers other than Octopus | AgileBuddy and Energy Stats UK (EDF FreePhase); others in written guides | [#10](https://github.com/mchittineni/uk-energy-radar/issues/10), [#11](https://github.com/mchittineni/uk-energy-radar/issues/11), [#33](https://github.com/mchittineni/uk-energy-radar/issues/33), [#36](https://github.com/mchittineni/uk-energy-radar/issues/36) |
+| Recommendation from household needs | Switch to Octopus (quiz, Octopus tariffs only) | [#27](https://github.com/mchittineni/uk-energy-radar/issues/27), [#28](https://github.com/mchittineni/uk-energy-radar/issues/28), [#29](https://github.com/mchittineni/uk-energy-radar/issues/29) |
+| Fair comparison of dynamic and fixed rates | AgileBuddy | [#89](https://github.com/mchittineni/uk-energy-radar/issues/89) |
+| Head-to-head comparison across suppliers | Written guides on Octopus Hub, Switch to Octopus and Energy Made Easy | [#83](https://github.com/mchittineni/uk-energy-radar/issues/83) |
+| Time-of-use break-even | Octopus Hub (example rates), PowerGuardian (Economy 7) | [#82](https://github.com/mchittineni/uk-energy-radar/issues/82) |
+| Smart-charging allowances and tariff rules | Written guides on Octopus Hub and Switch to Octopus | [#81](https://github.com/mchittineni/uk-energy-radar/issues/81), [#80](https://github.com/mchittineni/uk-energy-radar/issues/80) |
+| Separate suppliers for each fuel | Written guide on Switch to Octopus | [#59](https://github.com/mchittineni/uk-energy-radar/issues/59) |
+| Comparison using your own usage | OctoPrice, AgileBuddy (Octopus customers) | [#40](https://github.com/mchittineni/uk-energy-radar/issues/40), [#41](https://github.com/mchittineni/uk-energy-radar/issues/41) |
+| Usage upload for customers of any supplier | None found | [#40](https://github.com/mchittineni/uk-energy-radar/issues/40) |
+| Missing meter data | OctoPrice, AgileBuddy | [#46](https://github.com/mchittineni/uk-energy-radar/issues/46) |
+| Load shifting, tariff hopping, year in review | OctoPrice | [#44](https://github.com/mchittineni/uk-energy-radar/issues/44), [#45](https://github.com/mchittineni/uk-energy-radar/issues/45), [#47](https://github.com/mchittineni/uk-energy-radar/issues/47) |
+| Best time to switch, including exit fees | Written guides | [#62](https://github.com/mchittineni/uk-energy-radar/issues/62) |
+| Moving home | Written guides on Switch to Octopus and Energy Made Easy | [#94](https://github.com/mchittineni/uk-energy-radar/issues/94) |
+| Direct Debit check and forecast | Octopus Hub, PowerGuardian | [#84](https://github.com/mchittineni/uk-energy-radar/issues/84) |
+| Checking a bill line by line | Written guides on PowerGuardian | [#64](https://github.com/mchittineni/uk-energy-radar/issues/64) |
+| Effect of ending gas standing charges | Energy Made Easy | [#95](https://github.com/mchittineni/uk-energy-radar/issues/95) |
+| Supplier service quality | Energy Made Easy, PowerGuardian | [#63](https://github.com/mchittineni/uk-energy-radar/issues/63) |
+| Price and deal alerts | PowerGuardian (weekly email) | [#48](https://github.com/mchittineni/uk-energy-radar/issues/48) |
+| Published recommendation accuracy | None found | [#65](https://github.com/mchittineni/uk-energy-radar/issues/65) |
+| Appliance planner | AgileBuddy | [#92](https://github.com/mchittineni/uk-energy-radar/issues/92) |
+| EV, heat pump, solar and battery calculators | Energy Stats UK, PowerGuardian, Switch to Octopus (EV), OctoPrice (solar and battery) | [#69](https://github.com/mchittineni/uk-energy-radar/issues/69), [#70](https://github.com/mchittineni/uk-energy-radar/issues/70), [#71](https://github.com/mchittineni/uk-energy-radar/issues/71) |
+| Installer quote checks | Energy Made Easy (heat pumps), PowerGuardian (solar and batteries) | [#93](https://github.com/mchittineni/uk-energy-radar/issues/93) |
+| Financial support | PowerGuardian (one grant checker), written guides elsewhere | [#73](https://github.com/mchittineni/uk-energy-radar/issues/73) |
+| Free electricity and reward schemes | Written guides on Octopus Hub and Switch to Octopus | [#68](https://github.com/mchittineni/uk-energy-radar/issues/68) |
+| Generation mix and carbon intensity | AgileBuddy | [#51](https://github.com/mchittineni/uk-energy-radar/issues/51) |
+| Wholesale prices explained | Energy Stats UK | [#96](https://github.com/mchittineni/uk-energy-radar/issues/96) |
+| Price history downloads | AgileBuddy, Energy Stats UK | [#50](https://github.com/mchittineni/uk-energy-radar/issues/50) |
+| Public API and Home Assistant | None found | [#50](https://github.com/mchittineni/uk-energy-radar/issues/50), [#74](https://github.com/mchittineni/uk-energy-radar/issues/74) |
+| Business tariffs | Energy Made Easy (Octopus only) | [#78](https://github.com/mchittineni/uk-energy-radar/issues/78) |
 
 ## Milestones
 
@@ -125,6 +135,8 @@ Region-first dashboard for every tracked supplier: today, tomorrow, trends and t
 | [#22](https://github.com/mchittineni/uk-energy-radar/issues/22) Add price trend charts | P2 | #15, #18 |
 | [#23](https://github.com/mchittineni/uk-energy-radar/issues/23) Show export tariffs | P2 | #19 |
 | [#24](https://github.com/mchittineni/uk-energy-radar/issues/24) Add a price cap page | P2 | #12, #17 |
+| [#90](https://github.com/mchittineni/uk-energy-radar/issues/90) Add price patterns and negative-price history | P2 | #15, #21 |
+| [#91](https://github.com/mchittineni/uk-energy-radar/issues/91) Compare rates across all 14 regions | P3 | #19, #24 |
 
 ### [v0.4 Compare and recommend](https://github.com/mchittineni/uk-energy-radar/milestone/4)
 
@@ -147,6 +159,8 @@ Annual cost engine and requirement-based recommendations across suppliers. The c
 | [#81](https://github.com/mchittineni/uk-energy-radar/issues/81) Model smart-charging allowances and separate EV rates | P1 | #25, #80 |
 | [#82](https://github.com/mchittineni/uk-energy-radar/issues/82) Add a time-of-use break-even calculator | P2 | #25, #19 |
 | [#83](https://github.com/mchittineni/uk-energy-radar/issues/83) Add head-to-head tariff comparisons across suppliers | P2 | #20, #80, #29 |
+| [#88](https://github.com/mchittineni/uk-energy-radar/issues/88) Keep every assumption in one sourced, dated register | P1 | #4 |
+| [#89](https://github.com/mchittineni/uk-energy-radar/issues/89) Add a demand-weighted rate for dynamic tariffs | P1 | #25, #26, #21 |
 
 ### [v0.5 Whole-market coverage](https://github.com/mchittineni/uk-energy-radar/milestone/5)
 
@@ -219,6 +233,9 @@ Go beyond unit rates: service quality, timing, bill checking and proof that reco
 | [#68](https://github.com/mchittineni/uk-energy-radar/issues/68) Track free and discounted electricity events | P3 | #20 |
 | [#84](https://github.com/mchittineni/uk-energy-radar/issues/84) Add a Direct Debit and balance forecast calculator | P1 | #25, #26 |
 | [#85](https://github.com/mchittineni/uk-energy-radar/issues/85) Track joining offers separately from tariff prices | P3 | #29, #7 |
+| [#94](https://github.com/mchittineni/uk-energy-radar/issues/94) Add a moving home planner | P2 | #29, #80 |
+| [#95](https://github.com/mchittineni/uk-energy-radar/issues/95) Show the effect of ending gas standing charges | P2 | #25, #88 |
+| [#96](https://github.com/mchittineni/uk-energy-radar/issues/96) Show wholesale prices and how dynamic rates are built | P3 | #15, #80 |
 
 ### [v1.2 Home energy planning](https://github.com/mchittineni/uk-energy-radar/milestone/9)
 
@@ -233,6 +250,8 @@ Help households decide on EV charging, heating, solar and batteries, and find fi
 | [#71](https://github.com/mchittineni/uk-energy-radar/issues/71) Add a solar and battery payback calculator | P2 | #44, #23 |
 | [#72](https://github.com/mchittineni/uk-energy-radar/issues/72) Add an appliance running cost calculator | P3 | #21 |
 | [#73](https://github.com/mchittineni/uk-energy-radar/issues/73) Add a financial support finder | P1 | #27 |
+| [#92](https://github.com/mchittineni/uk-energy-radar/issues/92) Add a saved appliance planner | P2 | #21 |
+| [#93](https://github.com/mchittineni/uk-energy-radar/issues/93) Add a quote checker for heat pumps, solar and batteries | P2 | #71, #70 |
 
 ### [v2.0 Connected energy](https://github.com/mchittineni/uk-energy-radar/milestone/10)
 
