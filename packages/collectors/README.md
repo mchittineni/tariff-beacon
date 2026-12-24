@@ -56,6 +56,29 @@ The command lists what was left out and what failed. It exits with an error if a
 - **Fixed tariffs** with no listed price change are read in full for one region. The other regions use the prices in the product details.
 - **Overlapping standing charges:** the later one starts on time and ends the earlier one. Overlapping unit rates fail.
 
+### Quality checks
+
+Every run checks the data before saving it. Give it the last published data, so that it can compare:
+
+```sh
+npm run collect -- --previous published --output new
+```
+
+| Check             | Holds data back if                                                                                                                |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| `price-range`     | A unit rate, standing charge or exit fee is too high or too low to be right. Half-hourly prices can be negative                   |
+| `price-move`      | A price changes by more than 50% from the one before it. Half-hourly and daily unit rates are left out, as they follow the market |
+| `missing-regions` | A tariff has no current price in one of the 14 regions, or loses a whole set of prices, such as gas                               |
+| `product-count`   | A source lists over 25% fewer products than before, or none                                                                       |
+
+The first three hold back one product. `product-count` holds back the whole source. Anything held, or that could not be collected, keeps its last published data. `held.json` lists what was held and why, and the command exits with an error.
+
+Small mistakes can still get through, such as a price that is 10% wrong.
+
+#### Approve held data
+
+If the data is right, add an entry to [`data/approvals.json`](data/approvals.json) and say how you checked it. For a one-off change, set `until` to a day or two ahead. For a tariff that is not sold everywhere, list the `regions` that must still have a price.
+
 ### Octopus Energy
 
 - **Brands:** Octopus Energy, Co-op Energy and London Power. Octopus Energy is the supplier for all three.
