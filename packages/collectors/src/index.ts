@@ -1,11 +1,11 @@
-import type { Fuel } from "@tariff-beacon/schema";
+import type { Fuel, Tariff } from "@tariff-beacon/schema";
 
 /** One data source. Each supplier API gets its own collector. */
 export interface Collector {
   readonly id: string;
   readonly name: string;
   readonly fuels: readonly Fuel[];
-  collect(): Promise<unknown>;
+  collect(): Promise<readonly Tariff[]>;
 }
 
 export const collectors: readonly Collector[] = [];
