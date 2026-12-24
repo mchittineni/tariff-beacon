@@ -27,15 +27,15 @@ Then open <http://localhost:4321/tariff-beacon>.
 
 ## Commands
 
-| Command           | What it does                                     |
-| ----------------- | ------------------------------------------------ |
-| `npm install`     | Installs everything                              |
-| `npm run dev`     | Runs the website locally                         |
-| `npm test`        | Runs the unit tests                              |
-| `npm run check`   | Checks formatting, linting and types, then tests |
-| `npm run format`  | Fixes formatting                                 |
-| `npm run build`   | Builds the website into `apps/web/dist`          |
-| `npm run collect` | Collects rates from Octopus Energy and EDF       |
+| Command           | What it does                                          |
+| ----------------- | ----------------------------------------------------- |
+| `npm install`     | Installs everything                                   |
+| `npm run dev`     | Runs the website locally                              |
+| `npm test`        | Runs the unit tests                                   |
+| `npm run check`   | Checks formatting, linting and types, then tests      |
+| `npm run format`  | Fixes formatting                                      |
+| `npm run build`   | Builds the website into `apps/web/dist`               |
+| `npm run collect` | Collects rates from Octopus Energy, EDF and E.ON Next |
 
 ## Project layout
 
