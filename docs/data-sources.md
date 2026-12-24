@@ -57,6 +57,8 @@ Ofgem [allows reuse](https://www.ofgem.gov.uk/copyright) of its Crown copyright 
 
 Attribution: "Contains public sector information licensed under the Open Government Licence v3.0."
 
+We load the regional caps from its PDF and check them against its web page. See the [price cap package](../packages/price-cap/README.md).
+
 ## Retail Energy Code
 
 - **Access:** [Schedule 35](https://retailenergycode.co.uk/tariff-interoperability-arrangements-published/) defines a user as "any individual or organisation which wishes to access the Tariff Pricing Data". The register of supplier addresses is described as publicly available.
