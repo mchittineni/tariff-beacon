@@ -8,6 +8,8 @@ Open-source tracker for UK energy tariffs: up-to-date rates across suppliers and
 
 - [Roadmap](ROADMAP.md)
 - [Architecture decisions](docs/adr/README.md)
+- [Data sources and their terms](docs/data-sources.md)
+- [Ranking and independence policy](docs/ranking-policy.md)
 - [Open issues](https://github.com/mchittineni/tariff-beacon/issues)
 
 ## Run it locally
@@ -48,8 +50,10 @@ Then open <http://localhost:4321/tariff-beacon>.
 
 ## Support the project
 
-The project is free and open source. If it helps you, you can support it through [GitHub Sponsors](https://github.com/sponsors/mchittineni) or [Buy Me a Coffee](https://buymeacoffee.com/mchittineni). Support never affects how tariffs are ranked.
+The project is free and open source. If it helps you, you can support it through [GitHub Sponsors](https://github.com/sponsors/mchittineni) or [Buy Me a Coffee](https://buymeacoffee.com/mchittineni). Support never affects [how tariffs are ranked](docs/ranking-policy.md).
 
 ## Licence
 
-[MIT](LICENSE)
+The code is under the [MIT licence](LICENSE). Data has [separate terms](DATA_LICENSE.md).
+
+Tariff Beacon is independent. It is not accredited by Ofgem or connected to any energy supplier.
