@@ -48,6 +48,10 @@ Then open <http://localhost:4321/tariff-beacon>.
 | `apps/web`            | The website                                                    |
 | `docs/adr`            | Architecture decisions                                         |
 
+## Contribute
+
+You can help without writing code by [reporting a wrong or missing rate](https://github.com/mchittineni/tariff-beacon/issues/new?template=wrong_rate.yml). See the [contributing guide](CONTRIBUTING.md) for other ways to help.
+
 ## Support the project
 
 The project is free and open source. If it helps you, you can support it through [GitHub Sponsors](https://github.com/sponsors/mchittineni) or [Buy Me a Coffee](https://buymeacoffee.com/mchittineni). Support never affects [how tariffs are ranked](docs/ranking-policy.md).
