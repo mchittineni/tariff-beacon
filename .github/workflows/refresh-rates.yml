@@ -46,7 +46,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Get the published data
-        run: bash .github/scripts/data-branch.sh get
+        run: bash scripts/data-branch.sh get
       - name: Collect
         # A limit here counts as a failure, so it is reported. A limit on the job would not be.
         timeout-minutes: 20
@@ -57,14 +57,14 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash .github/scripts/data-branch.sh publish
+        run: bash scripts/data-branch.sh publish
       - name: Report problems
         # Only a full run checks everything, so only a full run can say that all is well.
         if: env.MODE == 'full'
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: bash .github/scripts/report-refresh.sh "$REPORT"
+        run: bash scripts/report-refresh.sh "$REPORT"
       - name: Report a failed run
         if: failure()
         env:
@@ -72,4 +72,4 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           echo "**The run stopped before it finished.** The last good data is still published." > "$REPORT"
-          bash .github/scripts/report-refresh.sh "$REPORT"
+          bash scripts/report-refresh.sh "$REPORT"
