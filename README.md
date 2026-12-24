@@ -44,6 +44,7 @@ Then open <http://localhost:4321/tariff-beacon>.
 | `packages/schema`     | Tariff types and validation                                    |
 | `packages/regions`    | Region names and postcode lookup                               |
 | `packages/engine`     | Cost and ranking calculations, with no network or browser code |
+| `packages/price-cap`  | Ofgem price cap by region                                      |
 | `packages/collectors` | One module per data source                                     |
 | `apps/web`            | The website                                                    |
 | `docs/adr`            | Architecture decisions                                         |
