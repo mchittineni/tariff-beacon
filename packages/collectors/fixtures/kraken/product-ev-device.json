@@ -1,0 +1,127 @@
+{
+  "code": "IOG-SMB-VAR-26-11-04",
+  "full_name": "Intelligent Octopus Go",
+  "display_name": "Intelligent Octopus Go",
+  "description": "With Intelligent Octopus Go EV tariff, you have access to a super low electricity rate between 23:30 - 05:30 every night, plus it smart-charges your car at the cheapest and greenest times.",
+  "is_variable": true,
+  "is_green": false,
+  "is_tracker": false,
+  "is_prepay": false,
+  "is_business": false,
+  "is_restricted": false,
+  "term": null,
+  "available_from": "2026-11-05T00:00:00Z",
+  "available_to": null,
+  "tariffs_active_at": "2026-12-24T06:50:48.877741Z",
+  "single_register_electricity_tariffs": {},
+  "dual_register_electricity_tariffs": {},
+  "four_rate_ev_electricity_tariffs": {
+    "_A": {
+      "direct_debit_monthly": {
+        "code": "E-1R-IOG-SMB-VAR-26-11-04-A",
+        "standing_charge_exc_vat": 51.94,
+        "standing_charge_inc_vat": 51.94,
+        "online_discount_exc_vat": 0,
+        "online_discount_inc_vat": 0.0,
+        "dual_fuel_discount_exc_vat": 0,
+        "dual_fuel_discount_inc_vat": 0.0,
+        "exit_fees_exc_vat": 0,
+        "exit_fees_inc_vat": 0,
+        "exit_fees_type": "NONE",
+        "links": [
+          {
+            "href": "https://api.oegb-kraken.energy/v1/products/IOG-SMB-VAR-26-11-04/electricity-tariffs/E-1R-IOG-SMB-VAR-26-11-04-A/standing-charges/",
+            "method": "GET",
+            "rel": "standing_charges"
+          },
+          {
+            "href": "https://api.oegb-kraken.energy/v1/products/IOG-SMB-VAR-26-11-04/electricity-tariffs/E-1R-IOG-SMB-VAR-26-11-04-A/day-unit-rates/",
+            "method": "GET",
+            "rel": "day_unit_rates"
+          },
+          {
+            "href": "https://api.oegb-kraken.energy/v1/products/IOG-SMB-VAR-26-11-04/electricity-tariffs/E-1R-IOG-SMB-VAR-26-11-04-A/night-unit-rates/",
+            "method": "GET",
+            "rel": "night_unit_rates"
+          },
+          {
+            "href": "https://api.oegb-kraken.energy/v1/products/IOG-SMB-VAR-26-11-04/electricity-tariffs/E-1R-IOG-SMB-VAR-26-11-04-A/ev-device-peak-unit-rates/",
+            "method": "GET",
+            "rel": "ev_device_peak_unit_rates"
+          },
+          {
+            "href": "https://api.oegb-kraken.energy/v1/products/IOG-SMB-VAR-26-11-04/electricity-tariffs/E-1R-IOG-SMB-VAR-26-11-04-A/ev-device-off-peak-unit-rates/",
+            "method": "GET",
+            "rel": "ev_device_off_peak_unit_rates"
+          }
+        ],
+        "day_unit_rate_exc_vat": 34.4638,
+        "day_unit_rate_inc_vat": 34.4638,
+        "night_unit_rate_exc_vat": 9.9,
+        "night_unit_rate_inc_vat": 9.9,
+        "ev_device_peak_unit_rate_exc_vat": 34.4638,
+        "ev_device_peak_unit_rate_inc_vat": 34.4638,
+        "ev_device_off_peak_unit_rate_exc_vat": 9.9,
+        "ev_device_off_peak_unit_rate_inc_vat": 9.9
+      }
+    },
+    "_C": {
+      "direct_debit_monthly": {
+        "code": "E-1R-IOG-SMB-VAR-26-11-04-C",
+        "standing_charge_exc_vat": 42.56,
+        "standing_charge_inc_vat": 42.56,
+        "online_discount_exc_vat": 0,
+        "online_discount_inc_vat": 0.0,
+        "dual_fuel_discount_exc_vat": 0,
+        "dual_fuel_discount_inc_vat": 0.0,
+        "exit_fees_exc_vat": 0,
+        "exit_fees_inc_vat": 0,
+        "exit_fees_type": "NONE",
+        "links": [
+          {
+            "href": "https://api.oegb-kraken.energy/v1/products/IOG-SMB-VAR-26-11-04/electricity-tariffs/E-1R-IOG-SMB-VAR-26-11-04-C/standing-charges/",
+            "method": "GET",
+            "rel": "standing_charges"
+          },
+          {
+            "href": "https://api.oegb-kraken.energy/v1/products/IOG-SMB-VAR-26-11-04/electricity-tariffs/E-1R-IOG-SMB-VAR-26-11-04-C/day-unit-rates/",
+            "method": "GET",
+            "rel": "day_unit_rates"
+          },
+          {
+            "href": "https://api.oegb-kraken.energy/v1/products/IOG-SMB-VAR-26-11-04/electricity-tariffs/E-1R-IOG-SMB-VAR-26-11-04-C/night-unit-rates/",
+            "method": "GET",
+            "rel": "night_unit_rates"
+          },
+          {
+            "href": "https://api.oegb-kraken.energy/v1/products/IOG-SMB-VAR-26-11-04/electricity-tariffs/E-1R-IOG-SMB-VAR-26-11-04-C/ev-device-peak-unit-rates/",
+            "method": "GET",
+            "rel": "ev_device_peak_unit_rates"
+          },
+          {
+            "href": "https://api.oegb-kraken.energy/v1/products/IOG-SMB-VAR-26-11-04/electricity-tariffs/E-1R-IOG-SMB-VAR-26-11-04-C/ev-device-off-peak-unit-rates/",
+            "method": "GET",
+            "rel": "ev_device_off_peak_unit_rates"
+          }
+        ],
+        "day_unit_rate_exc_vat": 34.1553,
+        "day_unit_rate_inc_vat": 34.1553,
+        "night_unit_rate_exc_vat": 9.9,
+        "night_unit_rate_inc_vat": 9.9,
+        "ev_device_peak_unit_rate_exc_vat": 34.1553,
+        "ev_device_peak_unit_rate_inc_vat": 34.1553,
+        "ev_device_off_peak_unit_rate_exc_vat": 9.9,
+        "ev_device_off_peak_unit_rate_inc_vat": 9.9
+      }
+    }
+  },
+  "single_register_gas_tariffs": {},
+  "links": [
+    {
+      "href": "https://api.oegb-kraken.energy/v1/products/IOG-SMB-VAR-26-11-04/",
+      "method": "GET",
+      "rel": "self"
+    }
+  ],
+  "brand": "OCTOPUS_ENERGY"
+}

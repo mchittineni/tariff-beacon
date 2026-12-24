@@ -1,0 +1,14 @@
+{
+  "count": 1,
+  "next": null,
+  "previous": null,
+  "results": [
+    {
+      "value_exc_vat": 9.207,
+      "value_inc_vat": 9.66735,
+      "valid_from": null,
+      "valid_to": null,
+      "payment_method": null
+    }
+  ]
+}
