@@ -12,5 +12,6 @@ export interface CollectorResult {
 export interface Collector {
   readonly id: string;
   readonly name: string;
-  collect(): Promise<CollectorResult>;
+  /** Collects everything, or only the products with these codes. */
+  collect(products?: ReadonlySet<string>): Promise<CollectorResult>;
 }

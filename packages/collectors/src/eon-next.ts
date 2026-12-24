@@ -79,5 +79,5 @@ export const eonNextSource: KrakenSource = {
 export const eonNext: Collector = {
   id: "eon-next",
   name: "E.ON Next and Sainsbury's Energy",
-  collect: () => collectKraken(eonNextSource)
+  collect: (products) => collectKraken(eonNextSource, { products })
 };
