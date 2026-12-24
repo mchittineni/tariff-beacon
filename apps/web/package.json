@@ -1,8 +1,8 @@
 {
-  "name": "@uk-energy-radar/web",
+  "name": "@tariff-beacon/web",
   "version": "0.0.0",
   "private": true,
-  "description": "UK Energy Radar website.",
+  "description": "Tariff Beacon website.",
   "license": "MIT",
   "type": "module",
   "scripts": {
