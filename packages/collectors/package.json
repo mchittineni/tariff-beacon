@@ -1,5 +1,5 @@
 {
-  "name": "@uk-energy-radar/collectors",
+  "name": "@tariff-beacon/collectors",
   "version": "0.0.0",
   "private": true,
   "description": "Reads tariff data from suppliers and other sources.",
@@ -10,6 +10,6 @@
     "collect": "node src/cli.ts"
   },
   "dependencies": {
-    "@uk-energy-radar/schema": "^0.0.0"
+    "@tariff-beacon/schema": "^0.0.0"
   }
 }

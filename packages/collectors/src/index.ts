@@ -1,4 +1,4 @@
-import type { Fuel } from "@uk-energy-radar/schema";
+import type { Fuel } from "@tariff-beacon/schema";
 
 /** One data source. Each supplier API gets its own collector. */
 export interface Collector {
