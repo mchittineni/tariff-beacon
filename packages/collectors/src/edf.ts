@@ -1,6 +1,6 @@
-import type { Tariff } from "@tariff-beacon/schema";
 import type { Collector } from "./collector.ts";
 import { collectKraken, type KrakenSource, type ProductDetails } from "./kraken/collect.ts";
+import { findEligibility, type EligibilityRules } from "./kraken/eligibility.ts";
 
 const supplier = { id: "edf", name: "EDF" };
 
@@ -19,8 +19,7 @@ const MONTHS = [
   "December"
 ];
 
-/** Tariffs that EDF limits to certain customers, by the start of their product code. */
-const RESTRICTED: readonly (readonly [string, NonNullable<Tariff["eligibility"]>])[] = [
+const ELIGIBILITY: EligibilityRules = [
   ["EDF_ENGAGE_EV_", { requires: ["electric-vehicle"], notes: "Employee offer" }],
   [
     "EDF_HEAT_PUMP_AND_SAVE_",
@@ -64,11 +63,9 @@ export const edfSource: KrakenSource = {
     if (/test|do.?not.?use/i.test(`${code} ${displayName}`)) return "Test product";
     return null;
   },
-  getDetails({ code, displayName, description }) {
-    const eligibility = RESTRICTED.find(([prefix]) => code.startsWith(prefix))?.[1] ?? null;
-    if (!eligibility && /exclusive|employee/i.test(`${displayName} ${description}`)) {
-      throw new Error("This tariff looks limited to certain customers. Add it to RESTRICTED.");
-    }
+  getDetails(product) {
+    const { displayName, description } = product;
+    const eligibility = findEligibility(product, ELIGIBILITY, /exclusive|employee/i);
     const endsOn = findEndDate(description);
     const details: ProductDetails = {
       eligibility,

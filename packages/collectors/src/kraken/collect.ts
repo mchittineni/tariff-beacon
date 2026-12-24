@@ -13,6 +13,11 @@ export interface KrakenSource {
   readonly brands: Readonly<Record<string, Tariff["brand"]>>;
   /** Returns the reason to leave a product out, or null to keep it. */
   readonly getExclusion: (product: KrakenProduct) => string | null;
+  /** Returns the reason to leave out each old version of a product, by product code. */
+  readonly findReplaced?: (
+    products: readonly KrakenProduct[],
+    now: Date
+  ) => ReadonlyMap<string, string>;
   readonly getDetails?: (product: KrakenProduct) => ProductDetails;
 }
 
@@ -25,8 +30,10 @@ export async function collectKraken(
   const excluded: { code: string; reason: string }[] = [];
   const failures: { code: string; error: Error }[] = [];
   const included: KrakenProduct[] = [];
-  for (const product of await client.listProducts()) {
-    const reason = source.getExclusion(product);
+  const products = await client.listProducts();
+  const replaced = source.findReplaced?.(products, now);
+  for (const product of products) {
+    const reason = source.getExclusion(product) ?? replaced?.get(product.code);
     if (reason) excluded.push({ code: product.code, reason });
     else included.push(product);
   }
