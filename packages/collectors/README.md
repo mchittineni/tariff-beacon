@@ -37,6 +37,8 @@ const { details, failures } = await client.getProducts(products.map((product) =>
 
 ### Rate limits
 
+Every request sends the project name and URL, so that suppliers can contact us before blocking us.
+
 The suppliers do not publish a limit, but Octopus Energy blocked us for a long time after a few thousand quick requests on 24 December 2026. By default, the client starts at most five requests a second, with two in progress. Do not raise this, and test with recorded data where you can.
 
 ## Running the collectors
@@ -66,6 +68,15 @@ The command lists what was left out and what failed. It exits with an error if a
 - **Trackers:** EDF marks them as fixed, but their prices follow the price cap, so we store them as variable.
 - **End dates:** read from descriptions such as "Price certainty until 31 January 2028".
 - **Limited tariffs:** employee, heat pump and Pod offers are listed in `src/edf.ts`. A new tariff that looks limited fails until it is added.
+
+### E.ON Next
+
+- **Brands:** E.ON Next and Sainsbury's Energy. E.ON Next is the supplier for both.
+- **Current versions:** the API keeps listing old versions, such as `NEXT_DRIVE_SMART_V8_0`. Codes that are the same apart from the version at the end are one tariff. We keep the highest version that is on sale now and leave out the others.
+- **Gas pairs:** some gas products have their own code, such as `NEXT_DRIVE_FIXED_GAS_V38`. The electricity and gas records share an `offerId`.
+- **Direct Debit only:** the API gives some of these tariffs pay-on-receipt prices too. We leave those out if the description says Direct Debit is required.
+- **Left out:** the `SMART_NEW_CONNECTIONS` product, which E.ON Next uses to move customers between systems.
+- **Limited tariffs:** listed in `src/eon-next.ts`. A new one fails until it is added. Some limits are only on the [tariff search](https://www.eonnext.com/tariff-search), so check there too.
 
 ### Not in the APIs
 
