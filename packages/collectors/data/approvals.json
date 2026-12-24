@@ -1,0 +1,42 @@
+[
+  {
+    "source": "octopus",
+    "product": "LP-SEG-EO-FIX-12M-24-04-05",
+    "check": "missing-regions",
+    "regions": ["_A", "_C", "_H", "_J"],
+    "reason": "London Power is only sold in these regions. The API listed no others on 24 December 2026.",
+    "until": null
+  },
+  {
+    "source": "octopus",
+    "product": "LP-SEG-FIX-12M-20-11-11",
+    "check": "missing-regions",
+    "regions": ["_A", "_C", "_H", "_J"],
+    "reason": "London Power is only sold in these regions. The API listed no others on 24 December 2026.",
+    "until": null
+  },
+  {
+    "source": "octopus",
+    "product": "LP-VAR-23-04-01",
+    "check": "missing-regions",
+    "regions": ["_A", "_C", "_H", "_J"],
+    "reason": "London Power is only sold in these regions. The API listed no others on 24 December 2026.",
+    "until": null
+  },
+  {
+    "source": "octopus",
+    "product": "PREPAY-TWIN2-VAR-25-07-01",
+    "check": "missing-regions",
+    "regions": ["_B", "_N", "_P"],
+    "reason": "The API listed this prepayment meter tariff only for these regions on 24 December 2026.",
+    "until": null
+  },
+  {
+    "source": "octopus",
+    "product": "PREPAY-TWIN3-VAR-25-07-01",
+    "check": "missing-regions",
+    "regions": ["_B", "_N", "_P"],
+    "reason": "The API listed this prepayment meter tariff only for these regions on 24 December 2026.",
+    "until": null
+  }
+]
