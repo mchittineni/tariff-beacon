@@ -1,0 +1,1090 @@
+[
+  {
+    "firstDay": "2026-10-01",
+    "lastDay": "2026-12-31",
+    "url": "https://www.ofgem.gov.uk/sites/default/files/2026-08/17a-PDF-Cap-Tables.pdf",
+    "vatPercent": {
+      "electricity": 0,
+      "gas": 5
+    },
+    "typicalUseKwh": {
+      "electricity": 2500,
+      "electricity-multi-rate": 3400,
+      "gas": 9500
+    },
+    "limits": {
+      "direct-debit": {
+        "electricity": {
+          "_A": {
+            "noUse": 189.2,
+            "typicalUse": 854.53
+          },
+          "_B": {
+            "noUse": 187.8,
+            "typicalUse": 821.68
+          },
+          "_C": {
+            "noUse": 156.64,
+            "typicalUse": 821.53
+          },
+          "_D": {
+            "noUse": 246.95,
+            "typicalUse": 943.5
+          },
+          "_E": {
+            "noUse": 208.89,
+            "typicalUse": 848.97
+          },
+          "_F": {
+            "noUse": 224.78,
+            "typicalUse": 861.16
+          },
+          "_G": {
+            "noUse": 166.72,
+            "typicalUse": 828.95
+          },
+          "_H": {
+            "noUse": 174.51,
+            "typicalUse": 836.17
+          },
+          "_J": {
+            "noUse": 190.96,
+            "typicalUse": 862.95
+          },
+          "_K": {
+            "noUse": 202.24,
+            "typicalUse": 866.09
+          },
+          "_L": {
+            "noUse": 202.87,
+            "typicalUse": 867.42
+          },
+          "_M": {
+            "noUse": 225.09,
+            "typicalUse": 865.16
+          },
+          "_N": {
+            "noUse": 224.14,
+            "typicalUse": 876.79
+          },
+          "_P": {
+            "noUse": 201.25,
+            "typicalUse": 859.91
+          }
+        },
+        "electricity-multi-rate": {
+          "_A": {
+            "noUse": 189.61,
+            "typicalUse": 1045.3
+          },
+          "_B": {
+            "noUse": 186.23,
+            "typicalUse": 1003.97
+          },
+          "_C": {
+            "noUse": 155.38,
+            "typicalUse": 1008.08
+          },
+          "_D": {
+            "noUse": 244.62,
+            "typicalUse": 1137.98
+          },
+          "_E": {
+            "noUse": 207.65,
+            "typicalUse": 1034.48
+          },
+          "_F": {
+            "noUse": 222.57,
+            "typicalUse": 1042.59
+          },
+          "_G": {
+            "noUse": 164.72,
+            "typicalUse": 1014.44
+          },
+          "_H": {
+            "noUse": 174.28,
+            "typicalUse": 1025.3
+          },
+          "_J": {
+            "noUse": 191.56,
+            "typicalUse": 1053.93
+          },
+          "_K": {
+            "noUse": 199.43,
+            "typicalUse": 1054.05
+          },
+          "_L": {
+            "noUse": 203.67,
+            "typicalUse": 1057.01
+          },
+          "_M": {
+            "noUse": 223.14,
+            "typicalUse": 1050.44
+          },
+          "_N": {
+            "noUse": 225.27,
+            "typicalUse": 1064.95
+          },
+          "_P": {
+            "noUse": 202.77,
+            "typicalUse": 1050.5
+          }
+        },
+        "gas": {
+          "_A": {
+            "noUse": 101.99,
+            "typicalUse": 817.79
+          },
+          "_B": {
+            "noUse": 102.25,
+            "typicalUse": 810.09
+          },
+          "_C": {
+            "noUse": 104.98,
+            "typicalUse": 842.02
+          },
+          "_D": {
+            "noUse": 104.56,
+            "typicalUse": 819.81
+          },
+          "_E": {
+            "noUse": 103.27,
+            "typicalUse": 818.19
+          },
+          "_F": {
+            "noUse": 103.57,
+            "typicalUse": 820.59
+          },
+          "_G": {
+            "noUse": 103.63,
+            "typicalUse": 815.02
+          },
+          "_H": {
+            "noUse": 101.36,
+            "typicalUse": 840.33
+          },
+          "_J": {
+            "noUse": 101.71,
+            "typicalUse": 829.71
+          },
+          "_K": {
+            "noUse": 104.14,
+            "typicalUse": 835.69
+          },
+          "_L": {
+            "noUse": 101.9,
+            "typicalUse": 836.27
+          },
+          "_M": {
+            "noUse": 103.49,
+            "typicalUse": 817.83
+          },
+          "_N": {
+            "noUse": 103.89,
+            "typicalUse": 816.07
+          },
+          "_P": {
+            "noUse": 103.85,
+            "typicalUse": 816.02
+          }
+        }
+      },
+      "standard-credit": {
+        "electricity": {
+          "_A": {
+            "noUse": 221.27,
+            "typicalUse": 924.01
+          },
+          "_B": {
+            "noUse": 219.17,
+            "typicalUse": 888.74
+          },
+          "_C": {
+            "noUse": 184.36,
+            "typicalUse": 886.6
+          },
+          "_D": {
+            "noUse": 280.04,
+            "typicalUse": 1015.77
+          },
+          "_E": {
+            "noUse": 240.88,
+            "typicalUse": 917
+          },
+          "_F": {
+            "noUse": 257.72,
+            "typicalUse": 929.98
+          },
+          "_G": {
+            "noUse": 196.12,
+            "typicalUse": 895.57
+          },
+          "_H": {
+            "noUse": 205.91,
+            "typicalUse": 904.77
+          },
+          "_J": {
+            "noUse": 223.33,
+            "typicalUse": 933.11
+          },
+          "_K": {
+            "noUse": 233.34,
+            "typicalUse": 934.55
+          },
+          "_L": {
+            "noUse": 235.62,
+            "typicalUse": 937.56
+          },
+          "_M": {
+            "noUse": 257.95,
+            "typicalUse": 934.09
+          },
+          "_N": {
+            "noUse": 256.2,
+            "typicalUse": 945.61
+          },
+          "_P": {
+            "noUse": 232.38,
+            "typicalUse": 928.12
+          }
+        },
+        "electricity-multi-rate": {
+          "_A": {
+            "noUse": 221.01,
+            "typicalUse": 1124.45
+          },
+          "_B": {
+            "noUse": 218.89,
+            "typicalUse": 1082.31
+          },
+          "_C": {
+            "noUse": 184.15,
+            "typicalUse": 1084.42
+          },
+          "_D": {
+            "noUse": 279.73,
+            "typicalUse": 1222.96
+          },
+          "_E": {
+            "noUse": 240.58,
+            "typicalUse": 1113.59
+          },
+          "_F": {
+            "noUse": 257.41,
+            "typicalUse": 1123.27
+          },
+          "_G": {
+            "noUse": 195.89,
+            "typicalUse": 1093.03
+          },
+          "_H": {
+            "noUse": 205.67,
+            "typicalUse": 1104.17
+          },
+          "_J": {
+            "noUse": 223.07,
+            "typicalUse": 1133.57
+          },
+          "_K": {
+            "noUse": 233.06,
+            "typicalUse": 1135.39
+          },
+          "_L": {
+            "noUse": 235.34,
+            "typicalUse": 1136.33
+          },
+          "_M": {
+            "noUse": 257.63,
+            "typicalUse": 1131.15
+          },
+          "_N": {
+            "noUse": 255.89,
+            "typicalUse": 1142.47
+          },
+          "_P": {
+            "noUse": 232.1,
+            "typicalUse": 1127.19
+          }
+        },
+        "gas": {
+          "_A": {
+            "noUse": 130.35,
+            "typicalUse": 884.62
+          },
+          "_B": {
+            "noUse": 130.36,
+            "typicalUse": 876.24
+          },
+          "_C": {
+            "noUse": 130.31,
+            "typicalUse": 906.96
+          },
+          "_D": {
+            "noUse": 130.35,
+            "typicalUse": 884.03
+          },
+          "_E": {
+            "noUse": 130.35,
+            "typicalUse": 883.68
+          },
+          "_F": {
+            "noUse": 130.34,
+            "typicalUse": 885.89
+          },
+          "_G": {
+            "noUse": 130.36,
+            "typicalUse": 879.97
+          },
+          "_H": {
+            "noUse": 130.3,
+            "typicalUse": 909
+          },
+          "_J": {
+            "noUse": 130.32,
+            "typicalUse": 897.45
+          },
+          "_K": {
+            "noUse": 130.32,
+            "typicalUse": 901.18
+          },
+          "_L": {
+            "noUse": 130.31,
+            "typicalUse": 904.16
+          },
+          "_M": {
+            "noUse": 130.35,
+            "typicalUse": 883.08
+          },
+          "_N": {
+            "noUse": 130.35,
+            "typicalUse": 880.79
+          },
+          "_P": {
+            "noUse": 130.35,
+            "typicalUse": 880.79
+          }
+        }
+      },
+      "prepayment": {
+        "electricity": {
+          "_A": {
+            "noUse": 189.2,
+            "typicalUse": 834.22
+          },
+          "_B": {
+            "noUse": 187.8,
+            "typicalUse": 802.32
+          },
+          "_C": {
+            "noUse": 156.64,
+            "typicalUse": 801.23
+          },
+          "_D": {
+            "noUse": 246.95,
+            "typicalUse": 922.26
+          },
+          "_E": {
+            "noUse": 208.89,
+            "typicalUse": 829.42
+          },
+          "_F": {
+            "noUse": 224.78,
+            "typicalUse": 841.73
+          },
+          "_G": {
+            "noUse": 166.72,
+            "typicalUse": 808.73
+          },
+          "_H": {
+            "noUse": 174.51,
+            "typicalUse": 815.97
+          },
+          "_J": {
+            "noUse": 190.96,
+            "typicalUse": 842.45
+          },
+          "_K": {
+            "noUse": 202.24,
+            "typicalUse": 845.83
+          },
+          "_L": {
+            "noUse": 202.87,
+            "typicalUse": 847.13
+          },
+          "_M": {
+            "noUse": 225.09,
+            "typicalUse": 845.63
+          },
+          "_N": {
+            "noUse": 224.14,
+            "typicalUse": 856.88
+          },
+          "_P": {
+            "noUse": 201.25,
+            "typicalUse": 839.8
+          }
+        },
+        "electricity-multi-rate": {
+          "_A": {
+            "noUse": 189.61,
+            "typicalUse": 1019.26
+          },
+          "_B": {
+            "noUse": 186.23,
+            "typicalUse": 979.07
+          },
+          "_C": {
+            "noUse": 155.38,
+            "typicalUse": 982.12
+          },
+          "_D": {
+            "noUse": 244.62,
+            "typicalUse": 1110.81
+          },
+          "_E": {
+            "noUse": 207.65,
+            "typicalUse": 1009.32
+          },
+          "_F": {
+            "noUse": 222.57,
+            "typicalUse": 1017.64
+          },
+          "_G": {
+            "noUse": 164.72,
+            "typicalUse": 988.57
+          },
+          "_H": {
+            "noUse": 174.28,
+            "typicalUse": 999.39
+          },
+          "_J": {
+            "noUse": 191.56,
+            "typicalUse": 1027.69
+          },
+          "_K": {
+            "noUse": 199.43,
+            "typicalUse": 1028.04
+          },
+          "_L": {
+            "noUse": 203.67,
+            "typicalUse": 1031.04
+          },
+          "_M": {
+            "noUse": 223.14,
+            "typicalUse": 1025.27
+          },
+          "_N": {
+            "noUse": 225.27,
+            "typicalUse": 1039.4
+          },
+          "_P": {
+            "noUse": 202.77,
+            "typicalUse": 1024.69
+          }
+        },
+        "gas": {
+          "_A": {
+            "noUse": 101.99,
+            "typicalUse": 796.76
+          },
+          "_B": {
+            "noUse": 102.25,
+            "typicalUse": 784.29
+          },
+          "_C": {
+            "noUse": 104.98,
+            "typicalUse": 819.74
+          },
+          "_D": {
+            "noUse": 104.56,
+            "typicalUse": 794.09
+          },
+          "_E": {
+            "noUse": 103.27,
+            "typicalUse": 794.38
+          },
+          "_F": {
+            "noUse": 103.57,
+            "typicalUse": 796.89
+          },
+          "_G": {
+            "noUse": 103.63,
+            "typicalUse": 789.49
+          },
+          "_H": {
+            "noUse": 101.36,
+            "typicalUse": 819.73
+          },
+          "_J": {
+            "noUse": 101.71,
+            "typicalUse": 805.98
+          },
+          "_K": {
+            "noUse": 104.14,
+            "typicalUse": 809.58
+          },
+          "_L": {
+            "noUse": 101.9,
+            "typicalUse": 815.62
+          },
+          "_M": {
+            "noUse": 103.49,
+            "typicalUse": 792.27
+          },
+          "_N": {
+            "noUse": 103.89,
+            "typicalUse": 789.13
+          },
+          "_P": {
+            "noUse": 103.85,
+            "typicalUse": 789.07
+          }
+        }
+      }
+    }
+  },
+  {
+    "firstDay": "2027-01-01",
+    "lastDay": "2027-03-31",
+    "url": "https://www.ofgem.gov.uk/sites/default/files/2026-11/energy-price-cap-levels-1-January-to-31-March-2027.pdf",
+    "vatPercent": {
+      "electricity": 0,
+      "gas": 5
+    },
+    "typicalUseKwh": {
+      "electricity": 2500,
+      "electricity-multi-rate": 3400,
+      "gas": 9500
+    },
+    "limits": {
+      "direct-debit": {
+        "electricity": {
+          "_A": {
+            "noUse": 188.91,
+            "typicalUse": 1015.21
+          },
+          "_B": {
+            "noUse": 187.54,
+            "typicalUse": 978.87
+          },
+          "_C": {
+            "noUse": 156.51,
+            "typicalUse": 983.47
+          },
+          "_D": {
+            "noUse": 246.72,
+            "typicalUse": 1107.64
+          },
+          "_E": {
+            "noUse": 208.63,
+            "typicalUse": 1008.52
+          },
+          "_F": {
+            "noUse": 224.52,
+            "typicalUse": 1016.72
+          },
+          "_G": {
+            "noUse": 166.53,
+            "typicalUse": 987.75
+          },
+          "_H": {
+            "noUse": 174.24,
+            "typicalUse": 993.66
+          },
+          "_J": {
+            "noUse": 190.7,
+            "typicalUse": 1022.91
+          },
+          "_K": {
+            "noUse": 202.01,
+            "typicalUse": 1024.96
+          },
+          "_L": {
+            "noUse": 202.61,
+            "typicalUse": 1024.06
+          },
+          "_M": {
+            "noUse": 224.79,
+            "typicalUse": 1027.5
+          },
+          "_N": {
+            "noUse": 223.87,
+            "typicalUse": 1038.02
+          },
+          "_P": {
+            "noUse": 201.01,
+            "typicalUse": 1010.96
+          }
+        },
+        "electricity-multi-rate": {
+          "_A": {
+            "noUse": 189.29,
+            "typicalUse": 1266.35
+          },
+          "_B": {
+            "noUse": 185.88,
+            "typicalUse": 1220.53
+          },
+          "_C": {
+            "noUse": 155.17,
+            "typicalUse": 1230.66
+          },
+          "_D": {
+            "noUse": 244.13,
+            "typicalUse": 1363.17
+          },
+          "_E": {
+            "noUse": 207.22,
+            "typicalUse": 1254.17
+          },
+          "_F": {
+            "noUse": 222.1,
+            "typicalUse": 1256.59
+          },
+          "_G": {
+            "noUse": 164.34,
+            "typicalUse": 1232.84
+          },
+          "_H": {
+            "noUse": 173.89,
+            "typicalUse": 1242.67
+          },
+          "_J": {
+            "noUse": 191.3,
+            "typicalUse": 1274.06
+          },
+          "_K": {
+            "noUse": 199.01,
+            "typicalUse": 1272.95
+          },
+          "_L": {
+            "noUse": 203.35,
+            "typicalUse": 1273.03
+          },
+          "_M": {
+            "noUse": 222.62,
+            "typicalUse": 1273.33
+          },
+          "_N": {
+            "noUse": 224.71,
+            "typicalUse": 1286.19
+          },
+          "_P": {
+            "noUse": 202.31,
+            "typicalUse": 1258.7
+          }
+        },
+        "gas": {
+          "_A": {
+            "noUse": 101.79,
+            "typicalUse": 1088.24
+          },
+          "_B": {
+            "noUse": 102.08,
+            "typicalUse": 1080.57
+          },
+          "_C": {
+            "noUse": 104.93,
+            "typicalUse": 1112.6
+          },
+          "_D": {
+            "noUse": 104.48,
+            "typicalUse": 1090.38
+          },
+          "_E": {
+            "noUse": 103.16,
+            "typicalUse": 1088.73
+          },
+          "_F": {
+            "noUse": 103.49,
+            "typicalUse": 1091.15
+          },
+          "_G": {
+            "noUse": 103.52,
+            "typicalUse": 1085.55
+          },
+          "_H": {
+            "noUse": 101.16,
+            "typicalUse": 1110.76
+          },
+          "_J": {
+            "noUse": 101.53,
+            "typicalUse": 1100.17
+          },
+          "_K": {
+            "noUse": 104.06,
+            "typicalUse": 1106.24
+          },
+          "_L": {
+            "noUse": 101.73,
+            "typicalUse": 1106.73
+          },
+          "_M": {
+            "noUse": 103.36,
+            "typicalUse": 1088.35
+          },
+          "_N": {
+            "noUse": 103.79,
+            "typicalUse": 1086.61
+          },
+          "_P": {
+            "noUse": 103.74,
+            "typicalUse": 1086.55
+          }
+        }
+      },
+      "standard-credit": {
+        "electricity": {
+          "_A": {
+            "noUse": 220.84,
+            "typicalUse": 1093.29
+          },
+          "_B": {
+            "noUse": 218.72,
+            "typicalUse": 1054.29
+          },
+          "_C": {
+            "noUse": 183.97,
+            "typicalUse": 1057.08
+          },
+          "_D": {
+            "noUse": 279.58,
+            "typicalUse": 1188.6
+          },
+          "_E": {
+            "noUse": 240.41,
+            "typicalUse": 1085.02
+          },
+          "_F": {
+            "noUse": 257.24,
+            "typicalUse": 1093.78
+          },
+          "_G": {
+            "noUse": 195.72,
+            "typicalUse": 1062.8
+          },
+          "_H": {
+            "noUse": 205.5,
+            "typicalUse": 1070.69
+          },
+          "_J": {
+            "noUse": 222.9,
+            "typicalUse": 1101.6
+          },
+          "_K": {
+            "noUse": 232.9,
+            "typicalUse": 1101.83
+          },
+          "_L": {
+            "noUse": 235.18,
+            "typicalUse": 1102.54
+          },
+          "_M": {
+            "noUse": 257.46,
+            "typicalUse": 1105.05
+          },
+          "_N": {
+            "noUse": 255.72,
+            "typicalUse": 1115.39
+          },
+          "_P": {
+            "noUse": 231.95,
+            "typicalUse": 1087.2
+          }
+        },
+        "electricity-multi-rate": {
+          "_A": {
+            "noUse": 220.62,
+            "typicalUse": 1357.46
+          },
+          "_B": {
+            "noUse": 218.49,
+            "typicalUse": 1310.58
+          },
+          "_C": {
+            "noUse": 183.81,
+            "typicalUse": 1318.96
+          },
+          "_D": {
+            "noUse": 279.3,
+            "typicalUse": 1460.47
+          },
+          "_E": {
+            "noUse": 240.15,
+            "typicalUse": 1345.24
+          },
+          "_F": {
+            "noUse": 256.96,
+            "typicalUse": 1348.94
+          },
+          "_G": {
+            "noUse": 195.53,
+            "typicalUse": 1323.33
+          },
+          "_H": {
+            "noUse": 205.3,
+            "typicalUse": 1333.39
+          },
+          "_J": {
+            "noUse": 222.69,
+            "typicalUse": 1365.54
+          },
+          "_K": {
+            "noUse": 232.66,
+            "typicalUse": 1366.22
+          },
+          "_L": {
+            "noUse": 234.95,
+            "typicalUse": 1364.03
+          },
+          "_M": {
+            "noUse": 257.18,
+            "typicalUse": 1366.23
+          },
+          "_N": {
+            "noUse": 255.45,
+            "typicalUse": 1375.88
+          },
+          "_P": {
+            "noUse": 231.71,
+            "typicalUse": 1346.79
+          }
+        },
+        "gas": {
+          "_A": {
+            "noUse": 129.94,
+            "typicalUse": 1169.35
+          },
+          "_B": {
+            "noUse": 129.95,
+            "typicalUse": 1160.96
+          },
+          "_C": {
+            "noUse": 129.91,
+            "typicalUse": 1191.69
+          },
+          "_D": {
+            "noUse": 129.94,
+            "typicalUse": 1168.76
+          },
+          "_E": {
+            "noUse": 129.94,
+            "typicalUse": 1168.41
+          },
+          "_F": {
+            "noUse": 129.94,
+            "typicalUse": 1170.62
+          },
+          "_G": {
+            "noUse": 129.94,
+            "typicalUse": 1164.7
+          },
+          "_H": {
+            "noUse": 129.91,
+            "typicalUse": 1193.72
+          },
+          "_J": {
+            "noUse": 129.92,
+            "typicalUse": 1182.18
+          },
+          "_K": {
+            "noUse": 129.92,
+            "typicalUse": 1185.91
+          },
+          "_L": {
+            "noUse": 129.92,
+            "typicalUse": 1188.89
+          },
+          "_M": {
+            "noUse": 129.94,
+            "typicalUse": 1167.81
+          },
+          "_N": {
+            "noUse": 129.94,
+            "typicalUse": 1165.52
+          },
+          "_P": {
+            "noUse": 129.94,
+            "typicalUse": 1165.51
+          }
+        }
+      },
+      "prepayment": {
+        "electricity": {
+          "_A": {
+            "noUse": 188.91,
+            "typicalUse": 990.08
+          },
+          "_B": {
+            "noUse": 187.54,
+            "typicalUse": 954.79
+          },
+          "_C": {
+            "noUse": 156.51,
+            "typicalUse": 958.3
+          },
+          "_D": {
+            "noUse": 246.72,
+            "typicalUse": 1081.48
+          },
+          "_E": {
+            "noUse": 208.63,
+            "typicalUse": 984.2
+          },
+          "_F": {
+            "noUse": 224.52,
+            "typicalUse": 992.64
+          },
+          "_G": {
+            "noUse": 166.53,
+            "typicalUse": 962.77
+          },
+          "_H": {
+            "noUse": 174.24,
+            "typicalUse": 968.73
+          },
+          "_J": {
+            "noUse": 190.7,
+            "typicalUse": 997.6
+          },
+          "_K": {
+            "noUse": 202.01,
+            "typicalUse": 999.93
+          },
+          "_L": {
+            "noUse": 202.61,
+            "typicalUse": 999.06
+          },
+          "_M": {
+            "noUse": 224.79,
+            "typicalUse": 1003.09
+          },
+          "_N": {
+            "noUse": 223.87,
+            "typicalUse": 1013.27
+          },
+          "_P": {
+            "noUse": 201.01,
+            "typicalUse": 986.31
+          }
+        },
+        "electricity-multi-rate": {
+          "_A": {
+            "noUse": 189.29,
+            "typicalUse": 1233.66
+          },
+          "_B": {
+            "noUse": 185.88,
+            "typicalUse": 1189.11
+          },
+          "_C": {
+            "noUse": 155.17,
+            "typicalUse": 1198.02
+          },
+          "_D": {
+            "noUse": 244.13,
+            "typicalUse": 1329.22
+          },
+          "_E": {
+            "noUse": 207.22,
+            "typicalUse": 1222.41
+          },
+          "_F": {
+            "noUse": 222.1,
+            "typicalUse": 1225.19
+          },
+          "_G": {
+            "noUse": 164.34,
+            "typicalUse": 1200.41
+          },
+          "_H": {
+            "noUse": 173.89,
+            "typicalUse": 1210.22
+          },
+          "_J": {
+            "noUse": 191.3,
+            "typicalUse": 1241.2
+          },
+          "_K": {
+            "noUse": 199.01,
+            "typicalUse": 1240.35
+          },
+          "_L": {
+            "noUse": 203.35,
+            "typicalUse": 1240.57
+          },
+          "_M": {
+            "noUse": 222.62,
+            "typicalUse": 1241.44
+          },
+          "_N": {
+            "noUse": 224.71,
+            "typicalUse": 1253.98
+          },
+          "_P": {
+            "noUse": 202.31,
+            "typicalUse": 1226.63
+          }
+        },
+        "gas": {
+          "_A": {
+            "noUse": 101.79,
+            "typicalUse": 1059.39
+          },
+          "_B": {
+            "noUse": 102.08,
+            "typicalUse": 1046.96
+          },
+          "_C": {
+            "noUse": 104.93,
+            "typicalUse": 1082.5
+          },
+          "_D": {
+            "noUse": 104.48,
+            "typicalUse": 1056.84
+          },
+          "_E": {
+            "noUse": 103.16,
+            "typicalUse": 1057.11
+          },
+          "_F": {
+            "noUse": 103.49,
+            "typicalUse": 1059.63
+          },
+          "_G": {
+            "noUse": 103.52,
+            "typicalUse": 1052.22
+          },
+          "_H": {
+            "noUse": 101.16,
+            "typicalUse": 1082.33
+          },
+          "_J": {
+            "noUse": 101.53,
+            "typicalUse": 1068.63
+          },
+          "_K": {
+            "noUse": 104.06,
+            "typicalUse": 1072.32
+          },
+          "_L": {
+            "noUse": 101.73,
+            "typicalUse": 1078.26
+          },
+          "_M": {
+            "noUse": 103.36,
+            "typicalUse": 1054.99
+          },
+          "_N": {
+            "noUse": 103.79,
+            "typicalUse": 1051.86
+          },
+          "_P": {
+            "noUse": 103.74,
+            "typicalUse": 1051.8
+          }
+        }
+      }
+    }
+  }
+]
