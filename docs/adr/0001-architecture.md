@@ -2,11 +2,11 @@
 
 - **Status:** Accepted
 - **Date:** 2026-12-24
-- **Issue:** [#1](https://github.com/mchittineni/uk-energy-radar/issues/1)
+- **Issue:** [#1](https://github.com/mchittineni/tariff-beacon/issues/1)
 
 ## Context
 
-UK Energy Radar collects energy tariffs from many suppliers, shows current rates by region, and recommends a tariff from a household's needs. The architecture has to suit these facts:
+Tariff Beacon collects energy tariffs from many suppliers, shows current rates by region, and recommends a tariff from a household's needs. The architecture has to suit these facts:
 
 - **Data changes at two speeds.** Most tariffs change every few weeks. Agile and Tracker prices change daily.
 - **Some sources cannot be read from a browser.** The Octopus, EDF and E.ON Next APIs allow requests from any website. The Retail Energy Code supplier register does not send the header that permits this.
@@ -84,7 +84,7 @@ GitHub Pages is enough for public tariff data. It is **not** suitable for the pe
 - We found no documented way to set security headers.
 - GitHub says Pages [should not be used for sensitive transactions](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits), such as sending passwords.
 
-**Before any feature accepts an API key ([#40](https://github.com/mchittineni/uk-energy-radar/issues/40)), the site must have its own domain and a host that supports security headers.** Cloudflare Pages is the leading option because it [supports custom headers](https://developers.cloudflare.com/pages/configuration/headers/). The site is plain files, so the move should not need a rewrite. [#39](https://github.com/mchittineni/uk-energy-radar/issues/39) makes the final choice.
+**Before any feature accepts an API key ([#40](https://github.com/mchittineni/tariff-beacon/issues/40)), the site must have its own domain and a host that supports security headers.** Cloudflare Pages is the leading option because it [supports custom headers](https://developers.cloudflare.com/pages/configuration/headers/). The site is plain files, so the move should not need a rewrite. [#39](https://github.com/mchittineni/tariff-beacon/issues/39) makes the final choice.
 
 ## Options considered
 
@@ -132,17 +132,17 @@ Compressed size of a minimal line and bar chart bundle.
 - Anyone can fork the project and run all of it for free.
 - An outage at a supplier does not take the site down.
 - There is no central store of personal data to leak.
-- The published JSON files are the start of the public API ([#50](https://github.com/mchittineni/uk-energy-radar/issues/50)).
+- The published JSON files are the start of the public API ([#50](https://github.com/mchittineni/tariff-beacon/issues/50)).
 
 ### Costs and how we handle them
 
-| Cost                                                                                                    | Response                                                                                                                                              |
-| ------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Scheduled GitHub Actions can run late or be skipped, and stop after 60 days without repository activity | Avoid the start of the hour, retry, allow manual runs, and show the age of the data ([#13](https://github.com/mchittineni/uk-energy-radar/issues/13)) |
-| Email or push alerts need a service                                                                     | Start with calendar and RSS feeds ([#48](https://github.com/mchittineni/uk-energy-radar/issues/48)) and write a new ADR if that is not enough         |
-| The `data` branch grows over time                                                                       | Report its size on each run, and archive older years when it reaches 500 MB                                                                           |
-| Canvas charts are not accessible alone                                                                  | Every chart needs a table or text summary ([#52](https://github.com/mchittineni/uk-energy-radar/issues/52))                                           |
-| uPlot is released rarely                                                                                | Keep it behind one chart component so it can be replaced                                                                                              |
+| Cost                                                                                                    | Response                                                                                                                                            |
+| ------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Scheduled GitHub Actions can run late or be skipped, and stop after 60 days without repository activity | Avoid the start of the hour, retry, allow manual runs, and show the age of the data ([#13](https://github.com/mchittineni/tariff-beacon/issues/13)) |
+| Email or push alerts need a service                                                                     | Start with calendar and RSS feeds ([#48](https://github.com/mchittineni/tariff-beacon/issues/48)) and write a new ADR if that is not enough         |
+| The `data` branch grows over time                                                                       | Report its size on each run, and archive older years when it reaches 500 MB                                                                         |
+| Canvas charts are not accessible alone                                                                  | Every chart needs a table or text summary ([#52](https://github.com/mchittineni/tariff-beacon/issues/52))                                           |
+| uPlot is released rarely                                                                                | Keep it behind one chart component so it can be replaced                                                                                            |
 
 ## When to revisit
 
