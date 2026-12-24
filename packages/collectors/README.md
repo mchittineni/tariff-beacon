@@ -1,0 +1,40 @@
+# Collectors
+
+Reads tariffs from suppliers and other sources. Before you add a source, check its terms and list it in [data sources](../../docs/data-sources.md).
+
+## Kraken client
+
+Octopus Energy, EDF and E.ON Next publish tariffs through the same public API design, so one client reads all of them.
+
+```ts
+import { createKrakenClient } from "./src/kraken/index.ts";
+
+const client = createKrakenClient("api.octopus.energy");
+const products = await client.listProducts();
+const { details, failures } = await client.getProducts(products.map((product) => product.code));
+```
+
+| Host                        | Brands                                     |
+| --------------------------- | ------------------------------------------ |
+| `api.octopus.energy`        | Octopus Energy, Co-op Energy, London Power |
+| `api.edfgb-kraken.energy`   | EDF                                        |
+| `api.eonnext-kraken.energy` | E.ON Next, Sainsbury's Energy              |
+
+### What to know about the data
+
+- **Money is in pence.** An exit fee of 5000 is £50.
+- **Product details show one moment.** A time-of-use, half-hourly or daily tariff looks like a single rate there. Use `getUnitRates` to see how its price changes.
+- **Prices can depend on the payment method.** If a tariff's payment method is `varying`, `getUnitRates` returns separate Direct Debit and non-Direct Debit prices.
+- **A fixed price can have no start date.** This is common for gas, and means it has applied since the tariff began.
+- **Test products appear in the live list.** Collectors must exclude them.
+
+### Failures
+
+- Temporary problems are retried up to three times, with longer waits each time. `Retry-After` is respected up to one minute.
+- `getProducts` lists every product it could not read. If `failures` is not empty, the data is incomplete.
+- Unknown tariff types, discounts, regions and missing fields cause an error, because ignoring them could give a wrong price.
+- A unit rate that the supplier leaves blank is returned as null.
+
+## Tests
+
+Tests use trimmed copies of real responses in [`fixtures`](fixtures), recorded on 24 December 2026. They never use the network.
