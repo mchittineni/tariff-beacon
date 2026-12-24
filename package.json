@@ -1,0 +1,42 @@
+{
+  "name": "uk-energy-radar",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Open-source tracker for UK energy tariffs.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mchittineni/uk-energy-radar.git"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=26.3.0"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace @uk-energy-radar/web --",
+    "build": "npm run build --workspace @uk-energy-radar/web --",
+    "collect": "npm run collect --workspace @uk-energy-radar/collectors --",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit && npm run typecheck --workspace @uk-energy-radar/web",
+    "test": "vitest run",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}
