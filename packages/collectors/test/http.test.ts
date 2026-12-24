@@ -99,14 +99,17 @@ test("never runs more requests at once than allowed, even after failures", async
   expect(most).toBe(3);
 });
 
-test("uses a generic name that can be changed", async () => {
+test("sends the project name and URL, which can be changed", async () => {
   fetchMock.mockImplementation(() => Promise.resolve(Response.json({})));
   await createGetJson({ intervalMs: 0 })(url);
   await createGetJson({ intervalMs: 0, userAgent: "custom" })(url);
   const agents = fetchMock.mock.calls.map(([, init]) =>
     new Headers(init?.headers).get("user-agent")
   );
-  expect(agents).toEqual(["energy-tariff-collector", "custom"]);
+  expect(agents).toEqual([
+    "TariffBeacon (+https://github.com/mchittineni/tariff-beacon)",
+    "custom"
+  ]);
 });
 
 describe("spacing", () => {

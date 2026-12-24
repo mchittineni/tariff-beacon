@@ -14,6 +14,9 @@ export interface HttpOptions {
 
 export type GetJson = (url: URL) => Promise<unknown>;
 
+/** Tells suppliers who we are, so they can contact us before blocking us. */
+const USER_AGENT = "TariffBeacon (+https://github.com/mchittineni/tariff-beacon)";
+
 const FIRST_RETRY_MS = 1000;
 /** If a source asks us to wait longer than this, give up until the next run. */
 const MAX_WAIT_MS = 60_000;
@@ -60,7 +63,7 @@ export function createGetJson(options: HttpOptions = {}): GetJson {
     intervalMs = 200,
     timeoutMs = 30_000,
     attempts = 5,
-    userAgent = "energy-tariff-collector",
+    userAgent = USER_AGENT,
     sleep = delay
   } = options;
   const limit = createLimiter(concurrency);
