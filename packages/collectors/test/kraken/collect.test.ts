@@ -143,6 +143,18 @@ describe("steady prices", () => {
     expect(list[1]?.rates).toEqual({ type: "single", rate: price(33.0783) });
   });
 
+  test("leaves out payment methods that customers cannot choose", async () => {
+    const list = await records({
+      details: { isDirectDebitOnly: true, offerId: "OFFER" },
+      tariffs: [{ ...tariff, paymentMethod: "varying" }],
+      rates
+    });
+    expect(new Set(list.map(({ paymentMethod }) => paymentMethod))).toEqual(
+      new Set(["direct-debit"])
+    );
+    expect(list[0]?.offerId).toBe("OFFER");
+  });
+
   test("starts a new record when only the standing charge changes", async () => {
     const list = await records({
       charges: [
