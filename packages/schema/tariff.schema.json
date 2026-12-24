@@ -1,0 +1,587 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "type": "number",
+      "const": 1
+    },
+    "supplier": {
+      "description": "The licensed supplier.",
+      "$ref": "#/$defs/Organisation"
+    },
+    "brand": {
+      "description": "The name customers see. Often the same as the supplier.",
+      "$ref": "#/$defs/Organisation"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sourceId": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The product code or ID used by the source. It is shared by every region of a tariff."
+    },
+    "fuel": {
+      "type": "string",
+      "enum": ["electricity", "gas"]
+    },
+    "direction": {
+      "type": "string",
+      "enum": ["import", "export"]
+    },
+    "region": {
+      "type": "string",
+      "enum": ["_A", "_B", "_C", "_D", "_E", "_F", "_G", "_H", "_J", "_K", "_L", "_M", "_N", "_P"],
+      "description": "One of the 14 electricity distribution regions of Great Britain."
+    },
+    "paymentMethod": {
+      "type": "string",
+      "enum": ["direct-debit", "standard-credit", "prepayment", "other"],
+      "description": "Standard credit means paying each bill by card, transfer, cash or cheque."
+    },
+    "pricing": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": ["fixed", "variable"]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "rates": {
+      "$ref": "#/$defs/Rates"
+    },
+    "standingCharge": {
+      "description": "Pence per day.",
+      "$ref": "#/$defs/Charge"
+    },
+    "contract": {
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "none"
+                }
+              },
+              "required": ["type"],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "months"
+                },
+                "months": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": ["type", "months"],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "end-date"
+                },
+                "endsOn": {
+                  "type": "string",
+                  "format": "date",
+                  "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+                }
+              },
+              "required": ["type", "endsOn"],
+              "additionalProperties": false
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "exitFee": {
+      "anyOf": [
+        {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "none"
+                }
+              },
+              "required": ["type"],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "fixed"
+                },
+                "amount": {
+                  "$ref": "#/$defs/Charge"
+                }
+              },
+              "required": ["type", "amount"],
+              "additionalProperties": false,
+              "description": "One amount for each fuel, in pence."
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "const": "other"
+                },
+                "description": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": ["type", "description"],
+              "additionalProperties": false
+            }
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "eligibility": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "requires": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "smart-meter",
+                  "electric-vehicle",
+                  "heat-pump",
+                  "solar",
+                  "battery",
+                  "new-customer",
+                  "existing-customer"
+                ]
+              }
+            },
+            "notes": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": ["requires", "notes"],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "availability": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Period"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "description": "When new customers can sign up."
+    },
+    "provenance": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "fetchedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+        },
+        "effective": {
+          "description": "When these prices apply. A price change creates a new record.",
+          "$ref": "#/$defs/Period"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["live", "cap-estimate", "community"]
+        }
+      },
+      "required": ["url", "fetchedAt", "effective", "status"],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "supplier",
+    "brand",
+    "name",
+    "sourceId",
+    "fuel",
+    "direction",
+    "region",
+    "paymentMethod",
+    "pricing",
+    "rates",
+    "standingCharge",
+    "contract",
+    "exitFee",
+    "eligibility",
+    "availability",
+    "provenance"
+  ],
+  "additionalProperties": false,
+  "title": "Tariff",
+  "description": "The prices of one tariff for one fuel, region and payment method over one period. Null means the source does not say. It never means zero or none.",
+  "$defs": {
+    "Organisation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": ["id", "name"],
+      "additionalProperties": false,
+      "description": "The id is permanent, for use in links and history. The name can change."
+    },
+    "Rates": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "single"
+            },
+            "rate": {
+              "$ref": "#/$defs/Price"
+            }
+          },
+          "required": ["type", "rate"],
+          "additionalProperties": false,
+          "description": "One price at all times."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "day-night"
+            },
+            "day": {
+              "$ref": "#/$defs/Price"
+            },
+            "night": {
+              "$ref": "#/$defs/Price"
+            },
+            "nightWindows": {
+              "anyOf": [
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/TimeWindow"
+                  }
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Null if the source does not state the hours. They can depend on the meter."
+            }
+          },
+          "required": ["type", "day", "night", "nightWindows"],
+          "additionalProperties": false,
+          "description": "Two-rate meters such as Economy 7."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "time-of-use"
+            },
+            "periods": {
+              "minItems": 2,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "rate": {
+                    "$ref": "#/$defs/Price"
+                  },
+                  "windows": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/TimeWindow"
+                    }
+                  }
+                },
+                "required": ["name", "rate", "windows"],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": ["type", "periods"],
+          "additionalProperties": false,
+          "description": "Set prices for set hours."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "half-hourly"
+            },
+            "startsAt": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            "rates": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Price"
+              }
+            }
+          },
+          "required": ["type", "startsAt", "rates"],
+          "additionalProperties": false,
+          "description": "Consecutive half-hour prices, starting at startsAt."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "daily"
+            },
+            "startsOn": {
+              "type": "string",
+              "format": "date",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))$"
+            },
+            "rates": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/Price"
+              }
+            }
+          },
+          "required": ["type", "startsOn", "rates"],
+          "additionalProperties": false,
+          "description": "Consecutive daily prices, starting on startsOn. Each applies to a UK calendar day."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "ev-device"
+            },
+            "household": {
+              "type": "object",
+              "properties": {
+                "day": {
+                  "$ref": "#/$defs/Price"
+                },
+                "night": {
+                  "$ref": "#/$defs/Price"
+                },
+                "nightWindows": {
+                  "anyOf": [
+                    {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/TimeWindow"
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "Null if the source does not state the hours. They can depend on the meter."
+                }
+              },
+              "required": ["day", "night", "nightWindows"],
+              "additionalProperties": false
+            },
+            "device": {
+              "type": "object",
+              "properties": {
+                "peak": {
+                  "$ref": "#/$defs/Price"
+                },
+                "offPeak": {
+                  "$ref": "#/$defs/Price"
+                }
+              },
+              "required": ["peak", "offPeak"],
+              "additionalProperties": false
+            }
+          },
+          "required": ["type", "household", "device"],
+          "additionalProperties": false,
+          "description": "The home and an EV charger are priced separately."
+        }
+      ],
+      "description": "Unit rates in pence per kWh."
+    },
+    "Price": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "excVat": {
+              "type": "number"
+            },
+            "incVat": {
+              "type": ["number", "null"]
+            }
+          },
+          "required": ["excVat", "incVat"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "excVat": {
+              "type": "null"
+            },
+            "incVat": {
+              "type": "number"
+            }
+          },
+          "required": ["excVat", "incVat"],
+          "additionalProperties": false
+        }
+      ],
+      "description": "A price in pence, as given by the source. One VAT figure can be null if the source leaves it out."
+    },
+    "TimeWindow": {
+      "type": "object",
+      "properties": {
+        "days": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+          }
+        },
+        "from": {
+          "type": "string",
+          "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+        },
+        "to": {
+          "type": "string",
+          "pattern": "^(([01]\\d|2[0-3]):[0-5]\\d|24:00)$"
+        }
+      },
+      "required": ["days", "from", "to"],
+      "additionalProperties": false,
+      "description": "A time range in UK local time, including the start but not the end. If it ends earlier than it starts, it runs past midnight and belongs to the day it starts on."
+    },
+    "Charge": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "excVat": {
+              "type": "number"
+            },
+            "incVat": {
+              "type": ["number", "null"]
+            }
+          },
+          "required": ["excVat", "incVat"],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "excVat": {
+              "type": "null"
+            },
+            "incVat": {
+              "type": "number"
+            }
+          },
+          "required": ["excVat", "incVat"],
+          "additionalProperties": false
+        }
+      ],
+      "description": "A price in pence that cannot be negative.",
+      "$ref": "#/$defs/Price"
+    },
+    "Period": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+        },
+        "to": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": ["from", "to"],
+      "additionalProperties": false,
+      "description": "A null end means that no end date has been announced."
+    }
+  }
+}
