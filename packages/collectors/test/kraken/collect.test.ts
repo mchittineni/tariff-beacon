@@ -6,7 +6,7 @@ import type {
   KrakenRate,
   KrakenTariff
 } from "../../src/kraken/index.ts";
-import { collectKraken } from "../../src/kraken/collect.ts";
+import { collectKraken, type ProductDetails } from "../../src/kraken/collect.ts";
 import { octopusSource } from "../../src/octopus.ts";
 import { addDays, startOfUkDay, toUkTime } from "../../src/uk-time.ts";
 
@@ -52,13 +52,20 @@ beforeEach(() => {
 });
 
 interface Setup {
+  details?: ProductDetails;
   product?: Partial<KrakenProduct>;
   tariffs?: readonly KrakenTariff[];
   charges?: readonly KrakenRate[];
   rates: readonly KrakenRate[] | Record<string, readonly KrakenRate[]>;
 }
 
-function collect({ product, tariffs = [tariff], charges = openCharge, rates }: Setup) {
+function collect({
+  details = {},
+  product,
+  tariffs = [tariff],
+  charges = openCharge,
+  rates
+}: Setup) {
   const select = (list: readonly KrakenRate[], from: Date, to?: Date) =>
     list.filter(
       (item) =>
@@ -81,7 +88,7 @@ function collect({ product, tariffs = [tariff], charges = openCharge, rates }: S
       return Promise.resolve(select(list, from, to));
     }
   };
-  return collectKraken(octopusSource, now, client);
+  return collectKraken({ ...octopusSource, getDetails: () => details }, now, client);
 }
 
 async function records(setup: Setup): Promise<readonly Tariff[]> {
@@ -148,6 +155,26 @@ describe("steady prices", () => {
     expect(effective(list)[0]?.from).toBe("2026-12-01T00:00:00.000Z");
   });
 
+  test("ends a standing charge when the next one starts, if the listed end is later", async () => {
+    const list = await records({
+      charges: [
+        rate(42.652, "2026-06-30T23:00:00Z", "2027-12-01T00:00:00Z"),
+        rate(42.879, "2027-01-01T00:00:00Z", null)
+      ],
+      rates: [rate(25, "2026-07-01T00:00:00Z", null)]
+    });
+    expect(list.map(({ standingCharge }) => standingCharge.incVat)).toEqual([42.652, 42.879]);
+    expect(effective(list)[0]?.to).toBe("2027-01-01T00:00:00.000Z");
+  });
+
+  test("refuses unit rates that overlap", async () => {
+    const rates = [
+      rate(25, "2026-10-01T00:00:00Z", "2027-12-01T00:00:00Z"),
+      rate(26, "2027-01-01T00:00:00Z", null)
+    ];
+    await expect(records({ rates })).rejects.toThrow("overlap");
+  });
+
   test("uses the product's start date when a price has none", async () => {
     const list = await records({ charges: [rate(40, null, null)], rates: [rate(25, null, null)] });
     expect(effective(list)).toEqual([{ from: variable.availableFrom, to: null }]);
@@ -204,6 +231,17 @@ describe("regions", () => {
       rates: { type: "single", rate: price(27) },
       provenance: { effective: { from: "2026-12-16T00:00:00.000Z", to: null } }
     });
+  });
+
+  test("a tariff the source corrects to variable is read in every region", async () => {
+    const [record] = await records({
+      details: { pricing: "variable" },
+      product: { isVariable: false },
+      tariffs: [tariff, north],
+      rates
+    });
+    expect(requests).toContain("_P standard");
+    expect(record).toMatchObject({ pricing: "variable", contract: null });
   });
 
   test("a variable tariff is read in every region", async () => {
