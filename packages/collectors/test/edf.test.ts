@@ -1,23 +1,8 @@
 import { describe, expect, test } from "vitest";
 import { edfSource } from "../src/edf.ts";
 import type { KrakenProduct } from "../src/kraken/index.ts";
+import { product } from "./product.ts";
 
-const product: KrakenProduct = {
-  code: "EDF_SIMPLY_FIXED_JAN2028_V2",
-  brand: "EDF",
-  displayName: "Simply Fixed Jan28v2",
-  fullName: "Simply Fixed Jan28v2",
-  description: "",
-  direction: "import",
-  isVariable: false,
-  isTracker: false,
-  isPrepay: false,
-  isBusiness: false,
-  isRestricted: false,
-  term: null,
-  availableFrom: "2026-12-11T00:00:00Z",
-  availableTo: null
-};
 const getDetails = (changes: Partial<KrakenProduct>) =>
   edfSource.getDetails?.({ ...product, ...changes });
 
@@ -60,6 +45,8 @@ describe("details", () => {
   });
 
   test("fails for a new tariff that looks limited but is not listed", () => {
-    expect(() => getDetails({ description: "Exclusive to our partners" })).toThrow("RESTRICTED");
+    expect(() => getDetails({ description: "Exclusive to our partners" })).toThrow(
+      "eligibility rule"
+    );
   });
 });
