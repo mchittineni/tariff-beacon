@@ -45,10 +45,10 @@ The suppliers do not publish a limit, but Octopus Energy blocked us for a long t
 
 ```sh
 npm run collect
-npm run collect -- --output data
+npm run collect -- --data "$PWD/published"
 ```
 
-The command lists what was left out and what failed. It exits with an error if any product failed. Suppliers are read at the same time, and a full run takes about five minutes. Each makes about 1,500 requests.
+Without `--data`, nothing is saved. The command lists what was left out and what was not updated. Suppliers are read at the same time, and a full run takes about five minutes. Each makes about 1,500 requests.
 
 - **Records:** one for each region, payment method and price period, including price changes that are already announced.
 - **Time-of-use hours** are worked out from the unit rates. A tariff whose hours differ between days fails instead of being published with the wrong hours.
@@ -58,11 +58,7 @@ The command lists what was left out and what failed. It exits with an error if a
 
 ### Quality checks
 
-Every run checks the data before saving it. Give it the last published data, so that it can compare:
-
-```sh
-npm run collect -- --previous published --output new
-```
+Every run checks the data before saving it, and compares it with what is already in the `--data` folder.
 
 | Check             | Holds data back if                                                                                                                |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------------- |
@@ -71,13 +67,29 @@ npm run collect -- --previous published --output new
 | `missing-regions` | A tariff has no current price in one of the 14 regions, or loses a whole set of prices, such as gas                               |
 | `product-count`   | A source lists over 25% fewer products than before, or none                                                                       |
 
-The first three hold back one product. `product-count` holds back the whole source. Anything held, or that could not be collected, keeps its last published data. `held.json` lists what was held and why, and the command exits with an error.
+The first three hold back one product. `product-count` holds back the whole source. Anything held, or that could not be collected, keeps its last published data, and is listed in `status.json`.
 
 Small mistakes can still get through, such as a price that is 10% wrong.
 
 #### Approve held data
 
 If the data is right, add an entry to [`data/approvals.json`](data/approvals.json) and say how you checked it. For a one-off change, set `until` to a day or two ahead. For a tariff that is not sold everywhere, list the `regions` that must still have a price. If a supplier drops a whole set of prices, use an empty list and set `until`.
+
+### Scheduled refreshes
+
+[`refresh-rates.yml`](../../.github/workflows/refresh-rates.yml) publishes to the `data` branch. You can also start it by hand from the Actions tab.
+
+| Run      | When                                     | Collects                                                  |
+| -------- | ---------------------------------------- | --------------------------------------------------------- |
+| Full     | Daily at 05:37 UTC                       | Everything                                                |
+| Next-day | Hourly from 16:00 UK time (`--next-day`) | Half-hourly and daily tariffs that lack tomorrow's prices |
+
+- **Late prices:** a next-day run makes no requests once it has the prices, so the later runs act as retries. The next full run reports a tariff that still has no current price.
+- **Failures:** the last good data stays. If a whole source fails, `status.json` marks it as stale. `lastSuccessAt` shows when each source last had a successful full refresh.
+- **Tracking issue:** problems from a full run, and any run that stops early, open or update one issue called "Rate refresh needs attention". It closes after a full run without problems.
+- **Small changes:** a record that did not change keeps its old `fetchedAt`, so Git stores only new prices.
+
+GitHub can start scheduled runs late or skip them.
 
 ### Octopus Energy
 
