@@ -1,5 +1,7 @@
 # Tariff Beacon
 
+[![CI](https://github.com/mchittineni/tariff-beacon/actions/workflows/ci.yml/badge.svg)](https://github.com/mchittineni/tariff-beacon/actions/workflows/ci.yml)
+
 Open-source tracker for UK energy tariffs: up-to-date rates across suppliers and switching recommendations based on your needs.
 
 > **Status:** early development. The project skeleton is in place, but it does not collect or show any rates yet.
