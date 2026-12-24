@@ -1,0 +1,12 @@
+{
+  "name": "@tariff-beacon/regions",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Region names and postcode lookup.",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@tariff-beacon/schema": "^0.0.0"
+  }
+}
