@@ -1,0 +1,61 @@
+---
+// Hidden until the script runs, because it does nothing without JavaScript.
+---
+
+<theme-picker hidden>
+  <label>
+    Theme
+    <select>
+      <option value="">Same as device</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </label>
+</theme-picker>
+
+<style>
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-s);
+  }
+
+  select {
+    min-height: 2.75rem;
+    padding-inline: var(--space-2);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+  }
+</style>
+
+<script>
+  // Layout.astro reads the same key before the page is drawn.
+  const KEY = "tariff-beacon:theme";
+
+  customElements.define(
+    "theme-picker",
+    class extends HTMLElement {
+      connectedCallback() {
+        const select = this.querySelector("select");
+        if (!select) return;
+        const root = document.documentElement;
+        select.value = root.dataset.theme ?? "";
+        select.addEventListener("change", () => {
+          if (select.value) root.dataset.theme = select.value;
+          else delete root.dataset.theme;
+          try {
+            if (select.value) localStorage.setItem(KEY, select.value);
+            else localStorage.removeItem(KEY);
+          } catch {
+            // Storage can be blocked. The choice then lasts until the page is closed.
+          }
+        });
+        this.hidden = false;
+      }
+    }
+  );
+</script>

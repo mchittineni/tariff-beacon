@@ -1,0 +1,79 @@
+---
+import type { Provenance } from "@tariff-beacon/schema";
+
+/** How far a rate can be trusted. Each label has its own shape, so colour is never the only cue. */
+interface Props {
+  status: Provenance["status"] | "stale";
+  hidden?: boolean;
+}
+
+const labels = {
+  live: "Live",
+  "cap-estimate": "Estimate",
+  community: "Community",
+  stale: "Out of date"
+} as const satisfies Record<Props["status"], string>;
+
+const { status, hidden = false } = Astro.props;
+---
+
+<span class:list={["label", status]} hidden={hidden}>
+  <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+    {status === "live" && <circle cx="6" cy="6" r="4" fill="currentColor" />}
+    {status === "cap-estimate" && (
+      <path d="M1.5 4.5q2.25-2 4.5 0t4.5 0m-9 4q2.25-2 4.5 0t4.5 0" class="line" />
+    )}
+    {status === "community" && (
+      <path d="M6 1.2 10.8 6 6 10.8 1.2 6Z" fill="none" stroke="currentColor" stroke-width="1.8" />
+    )}
+    {status === "stale" && <path d="M6 1 11.4 10.6H.6Z" fill="currentColor" />}
+  </svg>
+  {labels[status]}
+</span>
+
+<style>
+  .label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    padding: 0.1em 0.55em;
+    border-radius: 1em;
+    font-size: var(--text-s);
+    font-weight: 650;
+    white-space: nowrap;
+  }
+
+  .line {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+
+  .live {
+    color: var(--live-ink);
+    background: var(--live-fill);
+  }
+
+  .cap-estimate {
+    color: var(--estimate-ink);
+    background: var(--estimate-fill);
+  }
+
+  .community {
+    color: var(--community-ink);
+    background: var(--community-fill);
+  }
+
+  .stale {
+    color: var(--problem-ink);
+    background: var(--problem-fill);
+  }
+
+  /* Keeps the edge of the label when colours are replaced, as in Windows contrast themes. */
+  @media (forced-colors: active) {
+    .label {
+      border: 1px solid;
+    }
+  }
+</style>
