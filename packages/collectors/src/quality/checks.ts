@@ -117,7 +117,8 @@ function isBigMove(before: number, after: number, minMove: number): boolean {
 }
 
 /**
- * Compares each price with the one before it, and with the last published version of itself.
+ * Compares each price with the one before it, and with the last published version of itself. If
+ * there is nothing before it, it is compared with the first published price.
  * Half-hourly and daily unit rates follow the market, so only their standing charges are compared.
  */
 export function checkMoves(tariffs: readonly Tariff[], previous: readonly Tariff[]): Problem[] {
@@ -127,7 +128,8 @@ export function checkMoves(tariffs: readonly Tariff[], previous: readonly Tariff
     // Sorting keeps the order of records with the same start, so the published one comes first.
     const sorted = records.toSorted((a, b) => startOf(a) - startOf(b));
     return sorted.flatMap((after, index): Problem[] => {
-      const before = sorted[index - 1];
+      // A new price can start before every published one, for example after a correction.
+      const before = sorted[index - 1] ?? sorted.find((record) => !isNew.has(record));
       if (!before || !isNew.has(after)) return [];
 
       const compare = (label: string, from: number[], to: number[], minMove: number) =>
