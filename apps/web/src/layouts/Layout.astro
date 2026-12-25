@@ -1,7 +1,9 @@
 ---
 import "../styles/global.css";
+import InstallApp from "../components/InstallApp.astro";
+import OfflineBar from "../components/OfflineBar.astro";
 import ThemePicker from "../components/ThemePicker.astro";
-import { pagePath, REPO_URL, SITE_NAME } from "../lib/site.ts";
+import { BRAND_COLOUR, pagePath, REPO_URL, SITE_NAME } from "../lib/site.ts";
 
 interface Props {
   /** Leave out on the home page. */
@@ -26,6 +28,9 @@ const isCurrent = (href: string) => Astro.url.pathname.replace(/\/?$/, "/") === 
     <meta name="description" content={description} />
     {isUnlisted && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href={pagePath("favicon.svg")} />
+    <link rel="apple-touch-icon" href={pagePath("icons/apple.png")} />
+    <link rel="manifest" href={pagePath("manifest.webmanifest")} />
+    <meta name="theme-color" content={BRAND_COLOUR} />
     <title>{title ? `${title} – ${SITE_NAME}` : SITE_NAME}</title>
     <script is:inline>
       // Runs before the page is drawn, so that a saved theme does not flash.
@@ -60,6 +65,7 @@ const isCurrent = (href: string) => Astro.url.pathname.replace(/\/?$/, "/") === 
         </nav>
       </div>
     </header>
+    <OfflineBar />
     <main id="main" class="wrap" tabindex="-1">
       <slot />
     </main>
@@ -84,8 +90,18 @@ const isCurrent = (href: string) => Astro.url.pathname.replace(/\/?$/, "/") === 
           </li>
         </ul>
         <ThemePicker />
+        <InstallApp />
       </div>
     </footer>
+    <script>
+      import { pagePath } from "../lib/site.ts";
+
+      // Not in development, where saved files would hide changes.
+      if (import.meta.env.PROD && "serviceWorker" in navigator) {
+        // The site also works without it, for example if the browser blocks storage.
+        navigator.serviceWorker.register(pagePath("sw.js")).catch(() => {});
+      }
+    </script>
   </body>
 </html>
 
