@@ -341,15 +341,64 @@ describe("time-of-use prices", () => {
     ]);
   });
 
+  /** Joins lists that do not meet at midnight, by ending each price when the next one starts. */
+  const join = (...lists: KrakenRate[][]) =>
+    lists.flat().map((item, index, all) => ({ ...item, to: all[index + 1]?.from ?? item.to }));
+  const hours = (list: readonly Tariff[]) =>
+    list.map(({ rates }) => rates.type === "time-of-use" && rates.periods[0]?.windows[0]?.from);
+
+  test("uses new hours once they have been the same for a week", async () => {
+    const change = (date: string) =>
+      join(
+        everyDay("2026-10-01", addDays(date, -1), go(9.4)),
+        everyDay(date, "2026-12-25", [
+          ["00:00", 9.4],
+          ["05:30", 34.5297],
+          ["23:30", 9.4]
+        ])
+      );
+    const list = await records({ rates: change("2026-12-19") });
+    expect(hours(list)).toEqual(["23:30"]);
+    expect(effective(list)).toEqual([{ from: "2026-12-19T00:00:00.000Z", to: null }]);
+    await expect(records({ rates: change("2026-12-20") })).rejects.toThrow(
+      "not the same every day"
+    );
+  });
+
+  test("keeps the old hours in the past, and leaves out a day that fits neither", async () => {
+    const rates = join(
+      everyDay("2026-10-01", "2026-11-01", go(9.4)),
+      // The first cheap night starts in the evening, so this day has hours of its own.
+      everyDay("2026-11-02", "2026-11-02", [
+        ["05:30", 34.5297],
+        ["23:30", 9.4]
+      ]),
+      everyDay("2026-11-03", "2026-12-25", [
+        ["00:00", 9.4],
+        ["05:30", 34.5297],
+        ["23:30", 9.4]
+      ])
+    );
+    const list = await records({ since: "2026-10-05", rates });
+    expect(hours(list)).toEqual(["00:30", "23:30"]);
+    expect(effective(list)).toEqual([
+      { from: "2026-10-04T23:00:00.000Z", to: "2026-11-02T00:00:00.000Z" },
+      { from: "2026-11-03T00:00:00.000Z", to: null }
+    ]);
+  });
+
+  test("accepts a new tariff with less than a week of prices", async () => {
+    const list = await records({ rates: everyDay("2026-12-22", "2026-12-25", go(9.4)) });
+    expect(hours(list)).toEqual(["00:30"]);
+  });
+
   test("refuses hours that differ between days", async () => {
     const rates = [
       ...everyDay("2026-12-01", "2026-12-18", cosy),
       ...everyDay("2026-12-19", "2026-12-20", go(9.4)),
       ...everyDay("2026-12-21", "2026-12-25", cosy)
     ];
-    // The two patterns do not meet at midnight, so join them to make a valid list.
-    const joined = rates.map((item, index) => ({ ...item, to: rates[index + 1]?.from ?? item.to }));
-    await expect(records({ rates: joined })).rejects.toThrow("not the same every day");
+    await expect(records({ rates: join(rates) })).rejects.toThrow("not the same every day");
   });
 });
 

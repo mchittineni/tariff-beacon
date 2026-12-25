@@ -133,6 +133,28 @@ describe("saving what is published", () => {
     expect(await readAll()).toEqual(before);
   });
 
+  test("a correction that starts earlier replaces the wrong price", async () => {
+    const wrong = steady(60, "2026-11-10T00:00:00.000Z", null);
+    await history.add("test", wrong, new Date("2026-11-11T06:00:00Z"));
+    await history.add("test", steady(25, OCTOBER, null), now);
+    expect(await findRate("2026-11-20T12:00:00Z")).toBe(25);
+    expect(await findRate("2026-12-01T12:00:00Z")).toBe(25);
+  });
+
+  test("a correction also replaces a wrong price that has ended", async () => {
+    const wrong = steady(60, "2026-11-10T00:00:00.000Z", "2026-11-20T00:00:00.000Z");
+    await history.add("test", wrong, new Date("2026-11-11T06:00:00Z"));
+    await history.add("test", steady(25, OCTOBER, null), now);
+    expect(await findRate("2026-11-15T12:00:00Z")).toBe(25);
+  });
+
+  test("keeps a later price if the corrected one ended before it", async () => {
+    await history.add("test", steady(27, "2026-11-10T00:00:00.000Z", null), now);
+    await history.add("test", steady(25, OCTOBER, "2026-11-10T00:00:00.000Z"), now);
+    expect(await findRate("2026-11-09T12:00:00Z")).toBe(25);
+    expect(await findRate("2026-11-20T12:00:00Z")).toBe(27);
+  });
+
   test("a new market day leaves the files of other days alone", async () => {
     const day1 = daily("2026-12-01", "2026-12-01T00:00:00Z", "2026-12-02T00:00:00Z", 20);
     await history.add("test", day1, now);
