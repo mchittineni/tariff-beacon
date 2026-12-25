@@ -6,14 +6,16 @@ The [design system page](http://localhost:4321/tariff-beacon/design-system/) sho
 
 ## Parts
 
-| Part                                              | Use it for                                                                 |
-| ------------------------------------------------- | -------------------------------------------------------------------------- |
-| [`Layout`](src/layouts/Layout.astro)              | Every page: title, header, navigation, footer and theme                    |
-| [`Price`](src/components/Price.astro)             | One price, with its unit and VAT                                           |
-| [`RateSource`](src/components/RateSource.astro)   | The label, source and last update of a rate, or of a table from one source |
-| [`StatusLabel`](src/components/StatusLabel.astro) | Live, Estimate, Community or Out of date                                   |
-| [`Notice`](src/components/Notice.astro)           | Something is missing, out of date or broken. Say why, and what to do next  |
-| [`Loading`](src/components/Loading.astro)         | Content that is on its way                                                 |
+| Part                                                | Use it for                                                                 |
+| --------------------------------------------------- | -------------------------------------------------------------------------- |
+| [`Layout`](src/layouts/Layout.astro)                | Every page: title, header, navigation, footer and theme                    |
+| [`Price`](src/components/Price.astro)               | One price, with its unit and VAT                                           |
+| [`RateSource`](src/components/RateSource.astro)     | The label, source and last update of a rate, or of a table from one source |
+| [`StatusLabel`](src/components/StatusLabel.astro)   | Live, Estimate, Community or Out of date                                   |
+| [`Notice`](src/components/Notice.astro)             | Something is missing, out of date or broken. Say why, and what to do next  |
+| [`Loading`](src/components/Loading.astro)           | Content that is on its way                                                 |
+| [`RegionFinder`](src/components/RegionFinder.astro) | Finding a region by postcode, or from the full list                        |
+| [`SavedRegion`](src/components/SavedRegion.astro)   | A link to the region saved in this browser                                 |
 
 ## Rules
 
@@ -23,6 +25,7 @@ The [design system page](http://localhost:4321/tariff-beacon/design-system/) sho
 - **Use the tokens** in [`tokens.css`](src/styles/tokens.css) for colours and spacing. A test checks the contrast of text and controls in both themes. Add new colour pairs to it.
 - **Design for 320px first.** Nothing should scroll sideways.
 - **Build links with `pagePath`**, because the site is not at the root of its domain.
+- **Never keep a postcode.** Do not put it in an address, storage or a log. Save only the region, and only when the visitor chooses it, so that a shared link does not change it.
 - **No requests to other companies** for fonts, scripts or images.
 
 The font is [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/) from the Braille Institute, under the SIL Open Font License. It is served with the site.
