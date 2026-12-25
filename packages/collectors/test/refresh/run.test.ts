@@ -50,6 +50,20 @@ test.each(["{", '[{"schemaVersion": 0}]'])(
   }
 );
 
+test("a history file that cannot be read stops only its own source", async () => {
+  const products = join(folder, "history", "bad", "products");
+  await mkdir(products, { recursive: true });
+  await writeFile(join(products, "OLD.json"), "{");
+  await run([createCollector("bad"), createCollector("good")]);
+  const store = createStore(folder);
+  expect(await store.readTariffs("bad")).toEqual([]);
+  expect(await store.readTariffs("good")).toEqual(tariffs);
+  expect((await store.readStatus()).sources).toMatchObject({
+    good: { isStale: false },
+    bad: { isStale: true, lastSuccessAt: null }
+  });
+});
+
 test("a failed next-day request leaves the status alone", async () => {
   const collector = createCollector("good");
   const daily = loadFixture("daily").map((tariff) => ({
