@@ -6,6 +6,8 @@ export interface CollectorResult {
   readonly excluded: readonly { readonly code: string; readonly reason: string }[];
   /** Products that could not be collected. If there are any, `tariffs` is not complete. */
   readonly failures: readonly { readonly code: string; readonly error: Error }[];
+  /** Codes of old versions in `tariffs` that the source still lists. Only for a `family`. */
+  readonly replaced?: ReadonlySet<string>;
 }
 
 export interface CollectRequest {
@@ -13,6 +15,8 @@ export interface CollectRequest {
   readonly products?: ReadonlySet<string> | undefined;
   /** A UK date in the past. Also returns the prices since then, where the source has them. */
   readonly since?: string | undefined;
+  /** With `since`: collect every version of one tariff, including those no longer sold. */
+  readonly family?: string | undefined;
 }
 
 /** One data source. Each supplier API gets its own collector. */

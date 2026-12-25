@@ -12,6 +12,18 @@ export const octopusSource: KrakenSource = {
     COOP_ENERGY: { id: "co-op-energy", name: "Co-op Energy" },
     LONDON_POWER: { id: "london-power", name: "London Power" }
   },
+  // Octopus lists only the Tracker version on sale now. Each version starts when the last one ends.
+  unlistedProducts: [
+    "SILVER-23-12-06",
+    "SILVER-24-04-03",
+    "SILVER-24-07-01",
+    "SILVER-24-10-01",
+    "SILVER-24-12-31",
+    "SILVER-25-04-11",
+    "SILVER-25-04-15",
+    "SILVER-25-09-02",
+    "SILVER-26-04-01"
+  ],
   getExclusion({ code, isBusiness }) {
     if (isBusiness) return "Business tariff";
     if (code.startsWith("ZERO-")) return "Only for homes registered with Octopus Zero Bills";

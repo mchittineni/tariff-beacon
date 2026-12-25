@@ -36,11 +36,10 @@ export function mergePublished(
 /** Adds past prices without changing anything that was already stored. */
 export function mergePast(
   history: readonly HistoryRecord[],
-  past: readonly Tariff[]
+  past: readonly HistoryRecord[]
 ): HistoryRecord[] {
   const stored = new Set(history.map(({ tariff }) => getRecordKey(tariff)));
-  const added = past.filter((tariff) => !stored.has(getRecordKey(tariff)));
-  return [...history, ...added.map((tariff) => ({ unlistedOn: null, tariff }))];
+  return [...history, ...past.filter(({ tariff }) => !stored.has(getRecordKey(tariff)))];
 }
 
 export type PriceQuery = Pick<Tariff, "sourceId" | "fuel" | "region" | "paymentMethod"> & {

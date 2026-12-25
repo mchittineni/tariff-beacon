@@ -1,5 +1,6 @@
 import { createGetJson, type HttpOptions } from "../http.ts";
 import {
+  parseProduct,
   parseProductDetail,
   productPageSchema,
   ratePageSchema,
@@ -28,8 +29,12 @@ export interface ProductDetails {
 }
 
 export interface KrakenClient {
-  listProducts(): Promise<readonly KrakenProduct[]>;
-  getProduct(code: string): Promise<KrakenProductDetail>;
+  /** Products on sale now, or at a past time. */
+  listProducts(at?: Date): Promise<readonly KrakenProduct[]>;
+  /** Finds one product by its code, even if the list leaves it out. */
+  findProduct(code: string): Promise<KrakenProduct>;
+  /** The prices now, or at a past time for a product that is no longer sold. */
+  getProduct(code: string, at?: Date): Promise<KrakenProductDetail>;
   /** Reads many products and reports each failure instead of stopping at the first. */
   getProducts(codes: readonly string[]): Promise<ProductDetails>;
   /** Oldest first. Empty if the supplier has no price for the period. */
@@ -117,23 +122,28 @@ export function createKrakenClient(host: string, options?: HttpOptions): KrakenC
     return rates.sort((a, b) => startTime(a) - startTime(b));
   }
 
-  async function getProduct(code: string): Promise<KrakenProductDetail> {
-    return read(buildUrl([code]), parseProductDetail);
+  async function getProduct(code: string, at?: Date): Promise<KrakenProductDetail> {
+    const query = at ? { tariffs_active_at: at.toISOString() } : undefined;
+    return read(buildUrl([code], query), parseProductDetail);
   }
 
   return {
     getProduct,
-    listProducts: () =>
+    findProduct: (code) => read(buildUrl([code]), parseProduct),
+    listProducts: (at) =>
       readPages(
         [],
-        { page_size: String(PRODUCTS_PER_PAGE) },
+        {
+          page_size: String(PRODUCTS_PER_PAGE),
+          ...(at && { available_at: at.toISOString() })
+        },
         (body) => productPageSchema.parse(body),
         (product) => product.code
       ),
     async getProducts(codes) {
       const details: KrakenProductDetail[] = [];
       const failures: { code: string; error: Error }[] = [];
-      const results = await Promise.allSettled(codes.map(getProduct));
+      const results = await Promise.allSettled(codes.map((code) => getProduct(code)));
       for (const [index, result] of results.entries()) {
         if (result.status === "fulfilled") details.push(result.value);
         else failures.push({ code: codes[index] ?? "", error: result.reason as Error });

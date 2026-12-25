@@ -3,9 +3,11 @@ import { join } from "node:path";
 import type { Tariff } from "@tariff-beacon/schema";
 import { z } from "zod";
 import { readJson, writeLines } from "../files.ts";
-import { toUkTime } from "../uk-time.ts";
+import { addDays, toUkTime } from "../uk-time.ts";
+import { getFamilyId } from "./families.ts";
 import { findRecord, mergePast, mergePublished, type PriceQuery } from "./merge.ts";
 import { followsMarket, getRecordKey, historyRecordSchema, type HistoryRecord } from "./records.ts";
+import { joinVersions, type FamilySeries, type Period, type SeriesQuery } from "./series.ts";
 
 /**
  * The price history of each source, in two kinds of file:
@@ -62,8 +64,8 @@ export function createHistoryStore(folder: string) {
     },
 
     /** Adds past prices. Prices that are already stored stay as they are. */
-    async backfill(source: string, past: readonly Tariff[]): Promise<void> {
-      const byFile = Map.groupBy(past, (tariff) => getFile(source, tariff));
+    async backfill(source: string, past: readonly HistoryRecord[]): Promise<void> {
+      const byFile = Map.groupBy(past, ({ tariff }) => getFile(source, tariff));
       await update(byFile.keys(), (records, file) => mergePast(records, byFile.get(file) ?? []));
     },
 
@@ -75,6 +77,26 @@ export function createHistoryStore(folder: string) {
       ];
       const records = await Promise.all(files.map(read));
       return findRecord(records.flat(), query, at);
+    },
+
+    /** One price series for a tariff across all of its versions. See `getFamilyId`. */
+    async findSeries(
+      source: string,
+      family: string,
+      query: SeriesQuery,
+      period: Period
+    ): Promise<FamilySeries> {
+      const files: string[] = [];
+      if (query.rateType === "half-hourly" || query.rateType === "daily") {
+        const last = toUkTime(period.to.getTime() - 1).date;
+        for (let date = toUkTime(period.from.getTime()).date; date <= last; date = addDays(date, 1))
+          files.push(getDayFile(source, date));
+      } else {
+        files.push(...(await listProductFiles(source)));
+      }
+      const records = await Promise.all(files.map(read));
+      const members = records.flat().filter(({ tariff }) => getFamilyId(tariff) === family);
+      return joinVersions(members, query, period);
     }
   };
 }
