@@ -29,3 +29,12 @@ The [design system page](http://localhost:4321/tariff-beacon/design-system/) sho
 - **No requests to other companies** for fonts, scripts or images.
 
 The font is [Atkinson Hyperlegible Next](https://www.brailleinstitute.org/freefont/) from the Braille Institute, under the SIL Open Font License. It is served with the site.
+
+## Installed app
+
+The site can be installed on phones and computers, and works offline.
+
+- **Pages come from the network first.** A saved page is used only when there is no connection, or after 5 seconds without an answer. This means that a saved page does not hide a new price for long.
+- **What is saved:** the home page, the files that every page needs, and each page that a visitor opens. Requests to other companies, such as the postcode lookup, are never saved.
+- **Updates:** the build gives [`sw.js`](src/service-worker.js) a new version when a shared file changes. The new version replaces the old one straight away and saves the visited pages again.
+- **Development:** the service worker runs only in a build. Use `npm run build`, then `npm run preview --workspace @tariff-beacon/web`.
