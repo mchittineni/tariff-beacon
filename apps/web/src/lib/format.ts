@@ -17,7 +17,8 @@ export function formatUkTime(instant: string): string {
 
 /** Formats pence with two decimals and a real minus sign, such as "−1.20p". */
 export function formatPence(pence: number): string {
-  const text = Math.abs(pence).toFixed(2);
+  // Many decimals are stored slightly too low, so toFixed alone would round 24.615 down.
+  const text = (Math.round(Math.abs(pence) * 100 + 1e-6) / 100).toFixed(2);
   return `${pence < 0 && Number(text) !== 0 ? "−" : ""}${text}p`;
 }
 
