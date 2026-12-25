@@ -1,0 +1,33 @@
+---
+// A link to the region saved in this browser. Hidden if there is none.
+---
+
+<saved-region hidden>
+  <p>
+    Your region is <a></a>.
+  </p>
+</saved-region>
+
+<script>
+  import { readSavedRegion, regionPath } from "../lib/region.ts";
+
+  customElements.define(
+    "saved-region",
+    class extends HTMLElement {
+      connectedCallback() {
+        this.update();
+        // The Back button can show this page again without running the script.
+        addEventListener("pageshow", () => this.update());
+      }
+
+      update() {
+        const region = readSavedRegion();
+        const link = this.querySelector("a");
+        if (!region || !link) return;
+        link.href = regionPath(region);
+        link.textContent = region.name;
+        this.hidden = false;
+      }
+    }
+  );
+</script>

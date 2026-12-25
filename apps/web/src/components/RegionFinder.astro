@@ -1,0 +1,206 @@
+---
+import { regions, type RegionCode } from "@tariff-beacon/regions";
+import { regionPath } from "../lib/region.ts";
+
+/** Finds a region from a postcode, or from the full list. Use it once on a page. */
+interface Props {
+  current?: RegionCode;
+}
+
+const { current } = Astro.props;
+const sorted = regions.toSorted((a, b) => a.name.localeCompare(b.name));
+---
+
+<region-finder class="stack">
+  {/* Hidden until the script runs. The input has no name, so a postcode can never reach a URL. */}
+  <form class="stack" novalidate hidden>
+    <label for="postcode">Postcode</label>
+    <div class="row">
+      <input
+        id="postcode"
+        type="text"
+        autocomplete="postal-code"
+        autocapitalize="characters"
+        spellcheck="false"
+        maxlength="12"
+        aria-describedby="postcode-privacy postcode-message"
+      />
+      <button type="submit">Find my region</button>
+    </div>
+    <p id="postcode-privacy" class="hint">
+      We send your postcode to Octopus Energy to find your region, and do not keep it. Only the
+      region is saved, in this browser.
+    </p>
+    <div role="status">
+      <p id="postcode-message" class="message"></p>
+      <ul class="suggestions" aria-label="Suggested regions" hidden></ul>
+    </div>
+  </form>
+  <nav aria-label="All regions">
+    <p class="list-title">Choose from the list</p>
+    <ul class="regions">
+      {sorted.map((region) => (
+        <li>
+          <a
+            href={regionPath(region)}
+            data-region={region.code}
+            aria-current={region.code === current ? "page" : undefined}
+          >
+            {region.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</region-finder>
+
+<style>
+  .stack {
+    gap: var(--space-3);
+  }
+
+  label,
+  .list-title {
+    font-weight: 700;
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  input,
+  button {
+    min-height: 2.75rem;
+    padding-inline: var(--space-3);
+    border-radius: var(--radius);
+    font: inherit;
+  }
+
+  input {
+    width: 10rem;
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    color: var(--ink);
+    text-transform: uppercase;
+  }
+
+  input[aria-invalid="true"] {
+    border: 2px solid var(--problem-ink);
+  }
+
+  button {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--surface);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .hint {
+    color: var(--ink-muted);
+    font-size: var(--text-s);
+  }
+
+  .message:empty {
+    display: none;
+  }
+
+  .message {
+    font-weight: 700;
+  }
+
+  ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  .regions {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    column-gap: var(--space-4);
+  }
+
+  /* The script adds the suggested links, so they do not get this component's scope. */
+  .regions a,
+  .suggestions :global(a) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  a[aria-current] {
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+</style>
+
+<script>
+  import { getRegion, isRegionCode, lookupRegion, type Region } from "@tariff-beacon/regions";
+  import { describeLookup, regionPath, saveRegion } from "../lib/region.ts";
+
+  customElements.define(
+    "region-finder",
+    class extends HTMLElement {
+      connectedCallback() {
+        const form = this.querySelector("form");
+        const input = this.querySelector("input");
+        const message = this.querySelector(".message");
+        const list = this.querySelector<HTMLElement>(".suggestions");
+        if (!form || !input || !message || !list) return;
+
+        const suggest = (regions: readonly Region[]) => {
+          list.replaceChildren(
+            ...regions.map((region) => {
+              const link = document.createElement("a");
+              link.href = regionPath(region);
+              link.dataset.region = region.code;
+              link.textContent = region.name;
+              const item = document.createElement("li");
+              item.append(link);
+              return item;
+            })
+          );
+          list.hidden = regions.length === 0;
+        };
+
+        // Only a choice made here is saved, so a shared link does not change the saved region.
+        this.addEventListener("click", ({ target }) => {
+          const link = target instanceof Element && target.closest<HTMLElement>("[data-region]");
+          const code = link && link.dataset.region;
+          if (isRegionCode(code)) saveRegion(getRegion(code));
+        });
+
+        let isBusy = false;
+        form.addEventListener("submit", async (event) => {
+          event.preventDefault();
+          if (isBusy) return;
+          isBusy = true;
+          input.removeAttribute("aria-invalid");
+          suggest([]);
+          message.textContent = "Finding your region…";
+          const result = await lookupRegion(input.value);
+          isBusy = false;
+
+          if (result.status === "matched") {
+            // The Back button can restore this page as it was left, so do not leave a postcode in it.
+            input.value = "";
+            message.textContent = "";
+            saveRegion(result.region);
+            location.assign(regionPath(result.region));
+            return;
+          }
+          message.textContent = describeLookup(result);
+          if (result.status === "choose") suggest(result.suggestions);
+          if (result.status === "invalid") {
+            input.setAttribute("aria-invalid", "true");
+            input.focus();
+          }
+        });
+        form.hidden = false;
+      }
+    }
+  );
+</script>
