@@ -40,6 +40,8 @@ export interface ConvertContext {
   readonly brand: Tariff["brand"];
   readonly url: string;
   readonly now: Date;
+  /** A UK date in the past, to include the prices since then. Normally only current ones count. */
+  readonly since?: string | undefined;
 }
 
 /** Everything the API says about how the prices of one tariff change. */
@@ -62,13 +64,15 @@ function selectRates(rates: readonly KrakenRate[], code: PaymentCode): Segment<P
   return toSegments(selected);
 }
 
+const DETECTION_DAYS = 7;
+
+/** The first UK date to create records for. */
+const getFirstDate = ({ now, since }: ConvertContext) => since ?? toUkTime(now.getTime()).date;
+
 /** Reads the past week and everything announced since, except for tariffs known to be constant. */
-async function readHistory(
-  { client, now }: ConvertContext,
-  tariff: KrakenTariff
-): Promise<PriceHistory> {
-  const today = toUkTime(now.getTime()).date;
-  const from = new Date(startOfUkDay(addDays(today, -7)));
+async function readHistory(context: ConvertContext, tariff: KrakenTariff): Promise<PriceHistory> {
+  const { client } = context;
+  const from = new Date(startOfUkDay(addDays(getFirstDate(context), -DETECTION_DAYS)));
   const types = Object.keys(tariff.currentRates) as RateType[];
   const [charges, ...rates] = await Promise.all([
     client.getStandingCharges(tariff, { from }),
@@ -105,28 +109,37 @@ function copyDates(history: PriceHistory, tariff: KrakenTariff): PriceHistory | 
 }
 
 async function toRates(
-  { client, product, now }: ConvertContext,
+  context: ConvertContext,
   tariff: KrakenTariff,
   history: PriceHistory,
   code: PaymentCode
 ): Promise<Segment<Rates>[]> {
+  const { client, product, now, since } = context;
   const today = toUkTime(now.getTime()).date;
+  const firstDate = getFirstDate(context);
+  // Only recent prices show how the tariff behaves now.
+  const recent = startOfUkDay(addDays(today, -DETECTION_DAYS));
+  const detect = (segments: readonly Segment<Price>[], isTracker: boolean) =>
+    detectShape(
+      segments.filter(({ to }) => to > recent),
+      isTracker
+    );
   const read = (type: RateType) => selectRates(history.rates.get(type) ?? [], code);
 
   if (history.rates.has("standard")) {
     const segments = read("standard");
-    switch (detectShape(segments, product.isTracker)) {
+    switch (detect(segments, product.isTracker)) {
       case "half-hourly":
-        return toHalfHourlyRates(segments, today);
+        return toHalfHourlyRates(segments, firstDate);
       case "daily":
-        return toDailyRates(segments, today);
+        return toDailyRates(segments, firstDate);
       case "time-of-use": {
         // Look back far enough to find when the current prices began. This date stays the same for
         // a whole quarter, so unchanged prices do not look new each day.
-        const firstDate = startOfPreviousQuarter(today);
-        const from = new Date(startOfUkDay(firstDate));
+        const start = since ?? startOfPreviousQuarter(today);
+        const from = new Date(startOfUkDay(start));
         const longer = await client.getUnitRates(tariff, "standard", { from });
-        return toTimeOfUseRates(selectRates(longer, code), firstDate, today);
+        return toTimeOfUseRates(selectRates(longer, code), start, today);
       }
       case "steady":
         return segments.map((segment) => ({
@@ -138,8 +151,7 @@ async function toRates(
 
   const readSteady = (type: RateType) => {
     const segments = read(type);
-    if (detectShape(segments, false) !== "steady")
-      throw new Error(`The ${type} rate is not steady`);
+    if (detect(segments, false) !== "steady") throw new Error(`The ${type} rate is not steady`);
     return segments;
   };
   // The API does not say which hours are night hours.
@@ -166,7 +178,7 @@ async function toRates(
   }));
 }
 
-/** Creates a record for each payment method and price period, from today onwards. */
+/** Creates a record for each payment method and price period, from now or from `since`. */
 async function convertTariff(
   context: ConvertContext,
   tariff: KrakenTariff,
@@ -175,6 +187,7 @@ async function convertTariff(
   const { product } = context;
   const { isDirectDebitOnly, ...details } = context.details;
   const now = context.now.getTime();
+  const start = context.since ? startOfUkDay(context.since) : now;
   const methods = PAYMENT_METHODS[tariff.paymentMethod];
   if (!methods) throw new Error(`Unknown payment method "${tariff.paymentMethod}"`);
 
@@ -191,8 +204,8 @@ async function convertTariff(
       const segments = combine(rates, selectRates(history.charges, code), (unit, charge) => ({
         rates: unit,
         standingCharge: charge
-      })).filter(({ from, to }) => to > now && from < knownUntil);
-      if (!segments.some(({ from }) => from <= now)) {
+      })).filter(({ from, to }) => to > start && from < knownUntil);
+      if (!segments.some(({ from, to }) => from <= now && to > now)) {
         throw new Error(`No current price for ${tariff.code}`);
       }
 

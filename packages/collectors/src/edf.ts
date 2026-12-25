@@ -79,5 +79,5 @@ export const edfSource: KrakenSource = {
 export const edf: Collector = {
   id: "edf",
   name: "EDF",
-  collect: (products) => collectKraken(edfSource, { products })
+  collect: (request) => collectKraken(edfSource, request)
 };

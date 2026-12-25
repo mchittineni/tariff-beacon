@@ -1,5 +1,6 @@
 import type { Tariff } from "@tariff-beacon/schema";
 import type { Collector, CollectorResult } from "../collector.ts";
+import { followsMarket } from "../history/records.ts";
 import { reviewTariffs, type ReviewOptions } from "../quality/review.ts";
 import { addDays, startOfUkDay, toUkTime } from "../uk-time.ts";
 import type { Attention, SourceStatus } from "./status.ts";
@@ -121,10 +122,7 @@ export function findWaiting(tariffs: readonly Tariff[], now: Date): Set<string> 
   if (time < NEXT_DAY_TIME) return new Set();
   const enough = startOfUkDay(addDays(date, 1)) + HALF_DAY_MS;
 
-  const followsMarket = tariffs.filter(
-    ({ rates }) => rates.type === "half-hourly" || rates.type === "daily"
-  );
-  const series = Map.groupBy(followsMarket, ({ sourceId, fuel, region }) =>
+  const series = Map.groupBy(tariffs.filter(followsMarket), ({ sourceId, fuel, region }) =>
     [sourceId, fuel, region].join(" ")
   );
   const waiting = [...series.values()].filter((records) =>
@@ -149,7 +147,7 @@ export async function refreshNextDay(
 
   const isWaiting = ({ sourceId }: Tariff) => waiting.has(sourceId);
   const old = previous.filter(isWaiting);
-  const result = await collector.collect(waiting);
+  const result = await collector.collect({ products: waiting });
   const { tariffs, problems } = review(collector, result, old, now, {
     ...options,
     isComplete: false

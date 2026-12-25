@@ -1,5 +1,5 @@
 import type { Tariff } from "@tariff-beacon/schema";
-import type { CollectorResult } from "../collector.ts";
+import type { CollectorResult, CollectRequest } from "../collector.ts";
 import { createKrakenClient, type KrakenClient } from "./client.ts";
 import { convertProduct, type ProductDetails } from "./convert.ts";
 import type { KrakenProduct } from "./responses.ts";
@@ -21,9 +21,7 @@ export interface KrakenSource {
   readonly getDetails?: (product: KrakenProduct) => ProductDetails;
 }
 
-export interface CollectOptions {
-  /** Collect only the products with these codes. */
-  readonly products?: ReadonlySet<string> | undefined;
+export interface CollectOptions extends CollectRequest {
   readonly now?: Date;
   readonly client?: KrakenClient;
 }
@@ -33,6 +31,7 @@ export async function collectKraken(
   source: KrakenSource,
   {
     products: wanted,
+    since,
     now = new Date(),
     client = createKrakenClient(source.host)
   }: CollectOptions = {}
@@ -56,7 +55,16 @@ export async function collectKraken(
       const details = source.getDetails?.(product) ?? {};
       const { tariffs } = await client.getProduct(product.code);
       const url = `https://${source.host}/v1/products/${encodeURIComponent(product.code)}/`;
-      const context = { client, product, details, supplier: source.supplier, brand, url, now };
+      const context = {
+        client,
+        product,
+        details,
+        supplier: source.supplier,
+        brand,
+        url,
+        now,
+        since
+      };
       return convertProduct(context, tariffs);
     })
   );

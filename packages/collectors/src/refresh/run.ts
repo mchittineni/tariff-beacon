@@ -70,7 +70,17 @@ export async function runRefresh({
     }
     for (const line of describe(name, result)) log(line);
     status.sources[id] = result.status;
-    if (result.tariffs.length > 0) await store?.writeTariffs(id, result.tariffs);
+    if (!store || result.tariffs.length === 0) return;
+    try {
+      // The history comes first. If it fails, the next run still sees these prices as new.
+      await store.history.add(id, result.tariffs, now);
+    } catch (error) {
+      const message = `The history could not be updated, so nothing new was saved. ${String(error)}`;
+      status.sources[id] = createFailedStatus(name, before, message, now);
+      log(`${name}: ${message}`);
+      return;
+    }
+    await store.writeTariffs(id, result.tariffs);
   }
 
   // Each source has its own request limit, so they can run at the same time.
