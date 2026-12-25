@@ -188,7 +188,26 @@ describe("a next-day refresh", () => {
   test("changes nothing if the source fails", async () => {
     const failed = refreshNextDay(createCollector(new Error("HTTP 503")), state, EVENING, options);
     await expect(failed).rejects.toThrow("HTTP 503");
-    const empty = refreshNextDay(createCollector({}), state, EVENING, options);
-    await expect(empty).rejects.toThrow("no longer listed");
+  });
+
+  test("one failure does not lose the others' prices or hide its reason", async () => {
+    const other = { sourceId: "OTHER" };
+    const oldOther = today.map((tariff) => ({ ...tariff, ...other }));
+    const collector = createCollector({
+      tariffs: [...today, ...tomorrow],
+      failures: [{ code: "OTHER", error: new Error("HTTP 503") }]
+    });
+    const both = { tariffs: [...today, ...oldOther], status: okStatus };
+    const result = await refreshNextDay(collector, both, EVENING, options);
+    expect(result?.tariffs).toEqual([...today, ...tomorrow, ...oldOther]);
+    expect(result?.status).toMatchObject({
+      isStale: false,
+      attention: [{ product: "OTHER", messages: ["HTTP 503"] }]
+    });
+  });
+
+  test("keeps today's prices for a product that is not listed", async () => {
+    const result = await refreshNextDay(createCollector({}), state, EVENING, options);
+    expect(result?.tariffs).toEqual(state.tariffs);
   });
 });
