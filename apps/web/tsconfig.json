@@ -1,4 +1,5 @@
 {
   "extends": "astro/tsconfigs/strictest",
+  "compilerOptions": { "jsx": "react-jsx", "jsxImportSource": "preact" },
   "include": [".astro/types.d.ts", "src", "test"]
 }
