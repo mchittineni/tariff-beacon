@@ -7,6 +7,7 @@ import type {
   KrakenTariff
 } from "../../src/kraken/index.ts";
 import { collectKraken, type ProductDetails } from "../../src/kraken/collect.ts";
+import { findReplaced } from "../../src/kraken/versions.ts";
 import { octopusSource } from "../../src/octopus.ts";
 import { addDays, startOfUkDay, toUkTime } from "../../src/uk-time.ts";
 
@@ -78,6 +79,7 @@ function collect({
     );
   const client: KrakenClient = {
     listProducts: () => Promise.resolve([{ ...variable, ...product }]),
+    findProduct: () => Promise.reject(new Error("not used")),
     getProduct: (code) => Promise.resolve({ code, ratesAt: now.toISOString(), tariffs }),
     getProducts: () => Promise.reject(new Error("not used")),
     getStandingCharges: ({ region }, { from, to }) => {
@@ -394,6 +396,93 @@ describe("prices that follow the market", () => {
     const rates = everyDay("2026-12-17", "2026-12-25", halfHours).toSpliced(350, 1);
     await expect(records({ rates })).rejects.toThrow("gap");
   });
+});
+
+describe("old versions of one tariff", () => {
+  test("come from past lists and known codes, and one bad product is only a failure", async () => {
+    const lists: (string | undefined)[] = [];
+    const details: unknown[] = [];
+    const create = (code: string, displayName: string, availableTo: string | null) => ({
+      ...variable,
+      code,
+      displayName,
+      availableTo
+    });
+    const ended = "2026-12-05T00:00:00Z";
+    const client = {
+      listProducts: (at?: Date) => {
+        lists.push(at?.toISOString());
+        const current = [create("NOW", "Test v4", null), create("BAD", "Test v3", null)];
+        const old = [create("OLD", "Test v2", ended), create("OTHER", "Other v2", ended)];
+        return Promise.resolve(at && at < new Date(ended) ? old : current);
+      },
+      findProduct: (code: string) =>
+        Promise.resolve(create(code, "Test", code === "HIDDEN" ? ended : "2026-01-01T00:00:00Z")),
+      getProduct: (code: string, at?: Date) => {
+        details.push([code, at?.toISOString()]);
+        const own = { ...tariff, productCode: code };
+        return Promise.resolve({ code, ratesAt: now.toISOString(), tariffs: [own] });
+      },
+      getProducts: () => Promise.reject(new Error("not used")),
+      getStandingCharges: () => Promise.resolve(openCharge),
+      // The old versions have no price any more.
+      getUnitRates: ({ productCode }: KrakenTariff) =>
+        Promise.resolve([rate(25, "2026-01-01T00:00:00Z", productCode === "NOW" ? null : ended)])
+    } satisfies KrakenClient;
+
+    const { tariffs, failures } = await collectKraken(
+      {
+        ...octopusSource,
+        unlistedProducts: ["HIDDEN", "TOO-OLD"],
+        getDetails: ({ code }) => {
+          if (code === "BAD") throw new Error("Needs a rule");
+          return {};
+        }
+      },
+      { since: "2026-12-01", family: "test", now, client }
+    );
+    expect(new Set(tariffs.map(({ sourceId }) => sourceId))).toEqual(
+      new Set(["NOW", "OLD", "HIDDEN"])
+    );
+    expect(failures.map(({ code }) => code)).toEqual(["BAD"]);
+    expect(lists).toEqual([
+      undefined,
+      ...Array.from({ length: 24 }, (_, index) => `${addDays("2026-12-01", index)}T00:00:00.000Z`)
+    ]);
+    expect(details).toContainEqual(["NOW", undefined]);
+    expect(details).toContainEqual(["OLD", "2026-12-04T23:59:00.000Z"]);
+  });
+});
+
+test("versions replaced before the start are not read, even if they are still listed", async () => {
+  const read: string[] = [];
+  const create = (version: number, availableFrom: string) => ({
+    ...variable,
+    code: `TEST_V${version}`,
+    displayName: `Test v${version}`,
+    availableFrom
+  });
+  const products = [
+    create(1, "2026-01-01T00:00:00Z"),
+    create(2, "2026-06-01T00:00:00Z"),
+    create(3, "2026-12-10T00:00:00Z")
+  ];
+  const client: KrakenClient = {
+    listProducts: () => Promise.resolve(products),
+    findProduct: () => Promise.reject(new Error("not used")),
+    getProducts: () => Promise.reject(new Error("not used")),
+    getProduct: (code) => {
+      read.push(code);
+      return Promise.resolve({ code, ratesAt: now.toISOString(), tariffs: [tariff] });
+    },
+    getStandingCharges: () => Promise.resolve(openCharge),
+    getUnitRates: () => Promise.resolve([rate(25, "2026-01-01T00:00:00Z", null)])
+  };
+  const source = { ...octopusSource, unlistedProducts: [], findReplaced };
+  const request = { since: "2026-12-01", family: "test", now, client };
+  const { replaced } = await collectKraken(source, request);
+  expect(read).toEqual(["TEST_V2", "TEST_V3"]);
+  expect(replaced).toEqual(new Set(["TEST_V2"]));
 });
 
 describe("past prices", () => {

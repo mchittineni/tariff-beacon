@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, test } from "vitest";
 import type { Collector } from "../../src/collector.ts";
 import { runBackfill } from "../../src/history/backfill.ts";
 import { createHistoryStore, type HistoryStore } from "../../src/history/store.ts";
+import { addDays, startOfUkDay } from "../../src/uk-time.ts";
 import { loadFixture } from "../load-fixture.ts";
 
 let folder: string;
@@ -171,6 +172,120 @@ describe("saving what is published", () => {
   });
 });
 
+describe("a series across versions", () => {
+  const version = (
+    sourceId: string,
+    rate: number,
+    [soldFrom, soldTo]: [string, string | null],
+    change: Partial<Tariff> = {}
+  ) =>
+    steady(rate, soldFrom, null, {
+      sourceId,
+      name: `Fixed 12m ${sourceId}`,
+      availability: { from: soldFrom, to: soldTo },
+      ...change
+    });
+  const NOVEMBER = "2026-11-01T00:00:00.000Z";
+  const findSeries = (from: string, to: string, change = {}, family = "fixed-12m") =>
+    history.findSeries(
+      "test",
+      family,
+      {
+        fuel: "electricity",
+        direction: "import",
+        region: "_C",
+        paymentMethod: "direct-debit",
+        rateType: "single",
+        ...change
+      },
+      { from: new Date(from), to: new Date(to) }
+    );
+
+  test("changes to the new version when it goes on sale, and marks it", async () => {
+    // Version 2 already has prices in October, and version 1 still has some in December.
+    const v2 = version("V2", 27, [NOVEMBER, null]).map((tariff) => ({
+      ...tariff,
+      provenance: { ...tariff.provenance, effective: { from: OCTOBER, to: null } }
+    }));
+    const v1 = version("V1", 25, [OCTOBER, NOVEMBER]);
+    const other = steady(99, OCTOBER, null, { sourceId: "OTHER", name: "Another tariff" });
+    await history.add("test", [...v2, ...v1, ...other], new Date("2026-12-01T06:00:00Z"));
+
+    const { segments, versions } = await findSeries("2026-10-10T00:00:00Z", "2026-12-10T00:00:00Z");
+    expect(
+      segments.map(({ from, to, isVersionChange, tariff }) => [
+        from,
+        to,
+        isVersionChange,
+        tariff.sourceId
+      ])
+    ).toEqual([
+      ["2026-10-10T00:00:00.000Z", NOVEMBER, false, "V1"],
+      [NOVEMBER, "2026-12-10T00:00:00.000Z", true, "V2"]
+    ]);
+    expect(versions).toEqual([
+      { sourceId: "V1", name: "Fixed 12m V1", soldFrom: OCTOBER, soldTo: NOVEMBER },
+      { sourceId: "V2", name: "Fixed 12m V2", soldFrom: NOVEMBER, soldTo: null }
+    ]);
+    // Someone who stayed on version 1 can still find its price.
+    expect(await findRate("2026-12-05T12:00:00Z", { sourceId: "V1" })).toBe(25);
+  });
+
+  test("uses the highest version if two went on sale together", async () => {
+    const both = ["V9", "V10"].flatMap((id) => version(id, 25, [OCTOBER, null]));
+    await history.add("test", both, new Date("2026-12-01T06:00:00Z"));
+    const { segments } = await findSeries(OCTOBER, NOVEMBER);
+    expect(segments.map(({ tariff }) => tariff.sourceId)).toEqual(["V10"]);
+  });
+
+  test("joins a tracker day by day, across a version change and a clock change", async () => {
+    const days = Array.from({ length: 10 }, (_, index) => addDays("2026-10-20", index));
+    const createDays = (sourceId: string, soldFrom: string, soldTo: string | null) =>
+      days.flatMap((date) => {
+        const [from, to] = [date, addDays(date, 1)].map((day) =>
+          new Date(startOfUkDay(day)).toISOString()
+        );
+        return daily(date, from ?? "", to ?? "", 20).map((tariff) => ({
+          ...tariff,
+          sourceId,
+          name: "Tracker",
+          availability: { from: soldFrom, to: soldTo }
+        }));
+      });
+    const change = "2026-10-23T23:00:00.000Z";
+    const all = [
+      ...createDays("T1", "2026-01-01T00:00:00Z", change),
+      ...createDays("T2", change, null)
+    ];
+    await history.add("test", all, new Date("2026-10-20T06:00:00Z"));
+    const { segments } = await findSeries(
+      "2026-10-19T23:00:00Z",
+      "2026-10-30T00:00:00Z",
+      { rateType: "daily" },
+      "tracker"
+    );
+    expect(segments).toHaveLength(10);
+    for (const [index, { from }] of segments.entries()) {
+      if (index > 0) expect(from).toBe(segments[index - 1]?.to);
+    }
+    expect(segments.filter(({ isVersionChange }) => isVersionChange)).toMatchObject([
+      { from: change, tariff: { sourceId: "T2" } }
+    ]);
+  });
+
+  test("leaves a gap where no price is stored", async () => {
+    const flex = { name: "Flex", pricing: "variable", availability: null } as const;
+    const early = steady(25, OCTOBER, "2026-10-10T00:00:00.000Z", flex);
+    const late = steady(26, "2026-10-20T00:00:00.000Z", null, flex);
+    await history.add("test", [...early, ...late], new Date("2026-10-25T06:00:00Z"));
+    const { segments } = await findSeries(OCTOBER, NOVEMBER, {}, "flex");
+    expect(segments.map(({ from, to }) => [from, to])).toEqual([
+      [OCTOBER, "2026-10-10T00:00:00.000Z"],
+      ["2026-10-20T00:00:00.000Z", NOVEMBER]
+    ]);
+  });
+});
+
 describe("backfill", () => {
   const now = new Date("2026-12-01T06:00:00Z");
   const JULY = "2026-06-30T23:00:00.000Z";
@@ -197,6 +312,59 @@ describe("backfill", () => {
     // The next refresh keeps them.
     await history.add("test", steady(25, OCTOBER, null), now);
     expect(await findRate("2026-08-01T12:00:00Z")).toBe(22);
+  });
+
+  test("keeps the open-ended price of a version that is no longer sold", async () => {
+    const availability = { from: JULY, to: "2026-10-05T23:00:00Z" };
+    await run([collect("test", steady(24, JULY, null, { availability }))]);
+    expect(await find("2026-11-01T12:00:00Z")).toMatchObject({ unlistedOn: "2026-10-06" });
+    const file = await readAll();
+    await history.add("test", steady(30, OCTOBER, null, { sourceId: "OTHER" }), now);
+    expect(await readAll()).toMatchObject(file);
+  });
+
+  test("keeps an old version that the source still lists without an end", async () => {
+    const old = steady(24, JULY, null, { sourceId: "V1" });
+    const current = steady(25, JULY, null, { sourceId: "V2" });
+    const collector: Collector = {
+      id: "test",
+      name: "test",
+      collect: () =>
+        Promise.resolve({
+          tariffs: [...old, ...current],
+          excluded: [],
+          failures: [],
+          replaced: new Set(["V1"])
+        })
+    };
+    await run([collector]);
+    const at = "2026-11-01T12:00:00Z";
+    expect(await find(at, { sourceId: "V1" })).toMatchObject({ unlistedOn: "2026-12-01" });
+    expect(await find(at, { sourceId: "V2" })).toBeNull();
+  });
+
+  test("asks only the chosen source for one tariff", async () => {
+    const requests: unknown[] = [];
+    const create = (id: string): Collector => ({
+      id,
+      name: id,
+      collect: (request) => {
+        requests.push([id, request]);
+        return Promise.resolve({ tariffs: [], excluded: [], failures: [] });
+      }
+    });
+    const start = (tariff: string) =>
+      runBackfill({
+        collectors: [create("a"), create("b")],
+        history,
+        since: "2026-07-01",
+        tariff,
+        now,
+        log: () => undefined
+      });
+    await expect(start("b/flex")).rejects.toThrow("Every source failed");
+    expect(requests).toEqual([["b", { since: "2026-07-01", family: "flex" }]]);
+    await expect(start("flex")).rejects.toThrow("such as octopus/octopus-tracker");
   });
 
   test("leaves out impossible prices and sources that fail", async () => {
