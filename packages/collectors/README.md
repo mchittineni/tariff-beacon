@@ -93,6 +93,56 @@ If the data is right, add an entry to [`data/approvals.json`](data/approvals.jso
 
 GitHub can start scheduled runs late or skip them.
 
+### Price history
+
+Every refresh also adds to `history/<source>/` on the `data` branch:
+
+| File                      | Contents                                                                    |
+| ------------------------- | --------------------------------------------------------------------------- |
+| `products/<code>.json`    | Every price of one product. It changes only when a price does               |
+| `days/<year>/<date>.json` | Half-hourly and daily prices for one UK day. Old days are not written again |
+
+```ts
+import { createHistoryStore } from "./src/index.ts";
+
+const record = await createHistoryStore("published").find(
+  "octopus",
+  {
+    sourceId: "AGILE-24-10-01",
+    fuel: "electricity",
+    region: "_C",
+    paymentMethod: "direct-debit",
+    rateType: "half-hourly"
+  },
+  new Date("2026-12-24T17:30:00Z")
+);
+```
+
+The result is the record that applied at that moment, or null if none is stored. A half-hourly record has the prices for the whole day.
+
+- **Overlaps:** if two records cover the same moment, the one that started later is right.
+- **No longer listed:** `unlistedOn` is the date a source stopped listing a price that had no end. The price is kept, because existing customers may still pay it.
+- **Cancelled changes:** an announced price that is withdrawn before it starts is removed.
+- **Corrections:** if a source changes a price for the same start time, the new one replaces it. Git keeps the old version.
+
+#### Add past prices
+
+```sh
+npm run collect -- --data "$PWD/published" --backfill 2026-01-01
+```
+
+You can also choose `backfill` when you start the "Refresh rates" workflow by hand. It adds prices that have already ended, and never changes stored ones. It checks only the price range, because real past changes can be large.
+
+Only products that are listed now can be read, so older versions of a tariff are not included.
+
+#### Size and retention
+
+- **Estimate:** about 11 MB a year, from a 30-day simulation on 25 December 2026 with 4,008 real records and made-up daily price changes. Files for one year of market prices take more space when checked out, about 45 MB.
+- **Budget:** 500 MB for the repository, as set in [ADR 0001](../../docs/adr/0001-architecture.md). Each run reports the size and warns above that.
+- **Retention:** keep everything until then. After that, move the oldest years of `days/` to a release file.
+
+The estimate leaves out new products, supplier-wide price changes and new sources, so check it again when a source is added.
+
 ### Octopus Energy
 
 - **Brands:** Octopus Energy, Co-op Energy and London Power. Octopus Energy is the supplier for all three.
