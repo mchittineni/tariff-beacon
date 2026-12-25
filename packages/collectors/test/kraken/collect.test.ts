@@ -53,6 +53,7 @@ beforeEach(() => {
 
 interface Setup {
   products?: ReadonlySet<string>;
+  since?: string;
   details?: ProductDetails;
   product?: Partial<KrakenProduct>;
   tariffs?: readonly KrakenTariff[];
@@ -62,6 +63,7 @@ interface Setup {
 
 function collect({
   products,
+  since,
   details = {},
   product,
   tariffs = [tariff],
@@ -90,7 +92,10 @@ function collect({
       return Promise.resolve(select(list, from, to));
     }
   };
-  return collectKraken({ ...octopusSource, getDetails: () => details }, { products, now, client });
+  return collectKraken(
+    { ...octopusSource, getDetails: () => details },
+    { products, since, now, client }
+  );
 }
 
 async function records(setup: Setup): Promise<readonly Tariff[]> {
@@ -388,6 +393,57 @@ describe("prices that follow the market", () => {
   test("fails if a half hour is missing", async () => {
     const rates = everyDay("2026-12-17", "2026-12-25", halfHours).toSpliced(350, 1);
     await expect(records({ rates })).rejects.toThrow("gap");
+  });
+});
+
+describe("past prices", () => {
+  const since = "2026-12-01";
+  const starts = (list: readonly Tariff[]) => effective(list).map(({ from }) => from.slice(0, 10));
+
+  test("include every price since the given date", async () => {
+    const rates = [
+      rate(24, "2026-07-01T00:00:00Z", "2026-10-01T00:00:00Z"),
+      rate(25, "2026-10-01T00:00:00Z", "2026-12-10T00:00:00Z"),
+      rate(26, "2026-12-10T00:00:00Z", null)
+    ];
+    expect(starts(await records({ since, rates }))).toEqual(["2026-10-01", "2026-12-10"]);
+    expect(starts(await records({ rates }))).toEqual(["2026-12-10"]);
+  });
+
+  test("include each day of a tracker, from its first whole day", async () => {
+    const product = { isTracker: true };
+    const days = everyDay("2026-11-20", "2026-12-24", [["00:00", 20]]);
+    const all = await records({ since, product, rates: days });
+    expect(all).toHaveLength(24);
+    expect(starts(all)[0]).toBe("2026-12-01");
+
+    const newer = [
+      rate(20, "2026-12-20T09:00:00Z", "2026-12-21T00:00:00Z"),
+      ...everyDay("2026-12-21", "2026-12-24", [["00:00", 20]])
+    ];
+    expect(starts(await records({ since, product, rates: newer }))[0]).toBe("2026-12-21");
+  });
+
+  test("include each half-hourly day across a clock change", async () => {
+    const halfHours = Array.from({ length: 48 }, (_, index): readonly [string, number] => [
+      `${String(Math.floor(index / 2)).padStart(2, "0")}:${index % 2 ? "30" : "00"}`,
+      index
+    ]);
+    // On 25 October, 01:00 and 01:30 come twice.
+    const change = Array.from({ length: 50 }, (_, index) => {
+      const start = Date.parse("2026-10-24T23:00:00Z") + index * 30 * 60_000;
+      return rate(index, new Date(start).toISOString(), new Date(start + 1_800_000).toISOString());
+    });
+    const rates = [
+      ...everyDay("2026-10-10", "2026-10-24", halfHours),
+      ...change,
+      ...everyDay("2026-10-26", "2026-12-24", halfHours)
+    ];
+    const list = await records({ since: "2026-10-24", rates });
+    expect(starts(list).slice(0, 3)).toEqual(["2026-10-23", "2026-10-24", "2026-10-26"]);
+    expect(
+      list.slice(0, 3).map(({ rates }) => rates.type === "half-hourly" && rates.rates.length)
+    ).toEqual([48, 50, 48]);
   });
 });
 

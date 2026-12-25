@@ -161,7 +161,7 @@ describe("a next-day refresh", () => {
   test("collects only what is missing and leaves the rest alone", async () => {
     const collector = createCollector({ tariffs: [...today, ...tomorrow] });
     const result = await refreshNextDay(collector, state, EVENING, options);
-    expect(collector.collect).toHaveBeenCalledExactlyOnceWith(new Set(["TRACKER"]));
+    expect(collector.collect).toHaveBeenCalledExactlyOnceWith({ products: new Set(["TRACKER"]) });
     expect(result?.tariffs).toEqual([...steady, ...today, ...tomorrow]);
     expect(result?.status).toEqual({ ...state.status, lastAttemptAt: EVENING.toISOString() });
   });
