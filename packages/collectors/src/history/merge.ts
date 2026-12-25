@@ -8,6 +8,7 @@ const endOf = ({ provenance }: Tariff) => Date.parse(provenance.effective.to ?? 
 /**
  * Adds everything that is published now to the history.
  * - A published record replaces an older copy of itself, for example once it has an end date.
+ * - A published price that starts earlier and covers the start of a stored one corrects it.
  * - An announced price that was withdrawn before it started is removed, as nobody ever paid it.
  * - A price with no end that is no longer published is kept, with the date it disappeared.
  */
@@ -17,17 +18,19 @@ export function mergePublished(
   now: Date
 ): HistoryRecord[] {
   const current = new Set(published.map(getRecordKey));
-  const listed = new Set(published.map(getSeriesKey));
+  const listed = Map.groupBy(published, getSeriesKey);
   const today = toUkTime(now.getTime()).date;
 
   const older = history.flatMap((record): HistoryRecord[] => {
     const { tariff, unlistedOn } = record;
-    if (current.has(getRecordKey(tariff)) || endOf(tariff) <= now.getTime()) {
-      return current.has(getRecordKey(tariff)) ? [] : [record];
-    }
-    if (startOf(tariff) > now.getTime()) return [];
+    const start = startOf(tariff);
+    const series = listed.get(getSeriesKey(tariff));
+    if (current.has(getRecordKey(tariff))) return [];
+    if (series?.some((other) => startOf(other) < start && endOf(other) > start)) return [];
+    if (endOf(tariff) <= now.getTime()) return [record];
+    if (start > now.getTime()) return [];
     // A later record of the same series replaces this one, so it does not need a date.
-    if (listed.has(getSeriesKey(tariff)) || unlistedOn) return [record];
+    if (series || unlistedOn) return [record];
     return [{ tariff, unlistedOn: today }];
   });
   return [...older, ...published.map((tariff) => ({ unlistedOn: null, tariff }))];
