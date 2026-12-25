@@ -13,8 +13,11 @@ on:
       mode:
         description: What to collect
         type: choice
-        options: [full, next-day]
+        options: [full, next-day, backfill]
         default: full
+      since:
+        description: For a backfill, the first date to add, such as 2026-01-01
+        type: string
 
 permissions:
   contents: write
@@ -50,9 +53,14 @@ jobs:
       - name: Collect
         # A limit here counts as a failure, so it is reported. A limit on the job would not be.
         timeout-minutes: 20
+        env:
+          SINCE: ${{ inputs.since }}
         run: |
           options=(--data "$DATA_DIR" --report "$REPORT")
-          if [ "$MODE" = next-day ]; then options+=(--next-day); fi
+          case "$MODE" in
+            next-day) options+=(--next-day) ;;
+            backfill) options+=(--backfill "$SINCE") ;;
+          esac
           npm run collect -- "${options[@]}"
       - name: Publish
         id: publish
