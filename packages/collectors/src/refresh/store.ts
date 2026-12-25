@@ -71,3 +71,5 @@ export function createStore(folder: string) {
     }
   };
 }
+
+export type Store = ReturnType<typeof createStore>;

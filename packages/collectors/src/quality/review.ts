@@ -32,6 +32,8 @@ export interface ReviewOptions {
   readonly previous: readonly Tariff[];
   readonly now: Date;
   readonly approvals?: readonly Approval[];
+  /** False if only some products were asked for, so that a short list is normal. */
+  readonly isComplete?: boolean;
 }
 
 const countProducts = (tariffs: readonly Tariff[]) =>
@@ -46,7 +48,8 @@ export function reviewTariffs({
   result,
   previous,
   now,
-  approvals = savedApprovals
+  approvals = savedApprovals,
+  isComplete = true
 }: ReviewOptions): Review {
   const today = toUkTime(now.getTime()).date;
   const active = approvals.filter(
@@ -58,7 +61,8 @@ export function reviewTariffs({
         approval.check === check && "product" in approval && approval.product === product
     );
 
-  const countProblems = active.some(({ check }) => check === "product-count")
+  const skipCount = !isComplete || active.some(({ check }) => check === "product-count");
+  const countProblems = skipCount
     ? []
     : checkProductCount(countProducts(previous), countProducts(result.tariffs));
   if (countProblems.length > 0) {
