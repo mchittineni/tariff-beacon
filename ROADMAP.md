@@ -2,7 +2,7 @@
 
 Tariff Beacon will track energy tariffs across suppliers and recommend a better deal based on each household's needs.
 
-Status: planning. Nothing is built yet. Progress is tracked in [milestones](https://github.com/mchittineni/tariff-beacon/milestones) and the [live checklist](https://github.com/mchittineni/tariff-beacon/issues/58).
+Status on 25 December 2026: rates can be collected from six brands, and the website has pages for all 14 regions. No rates are published yet, because we are waiting for suppliers to confirm that we can reuse them. The site is not online yet. Progress is tracked in [milestones](https://github.com/mchittineni/tariff-beacon/milestones) and the [live checklist](https://github.com/mchittineni/tariff-beacon/issues/58).
 
 ## Principles
 
@@ -13,10 +13,10 @@ Status: planning. Nothing is built yet. Progress is tracked in [milestones](http
 
 ## Where the rates come from
 
-| Source                         | Covers                                                                  | Status on 24 December 2026                                               |
+| Source                         | Covers                                                                  | Status on 25 December 2026                                               |
 | ------------------------------ | ----------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Open supplier APIs             | Octopus, Co-op Energy, London Power, EDF, E.ON Next, Sainsbury's Energy | Available now without a key                                              |
-| Ofgem price cap                | Maximum standard variable rates in 14 regions                           | Published each quarter, needs a checked import                           |
+| Open supplier APIs             | Octopus, Co-op Energy, London Power, EDF, E.ON Next, Sainsbury's Energy | Collected without a key. Not published until suppliers confirm           |
+| Ofgem price cap                | Maximum standard variable rates in 14 regions                           | Loaded up to 31 March 2027. Each new quarter needs a checked import      |
 | Retail Energy Code tariff APIs | Electricity suppliers required to publish, with gas optional            | Go-live set for 18 February 2027; the register holds sample entries only |
 | Community submissions          | Suppliers and gas tariffs with no open source                           | Planned as a labelled stopgap                                            |
 
@@ -39,6 +39,7 @@ flowchart LR
 ```
 
 - v0.5 has the only external date. Its research and client ([#32](https://github.com/mchittineni/tariff-beacon/issues/32), [#34](https://github.com/mchittineni/tariff-beacon/issues/34)) can start early against the sample supplier, alongside v0.3 and v0.4.
+- Fix [#121](https://github.com/mchittineni/tariff-beacon/issues/121), [#122](https://github.com/mchittineni/tariff-beacon/issues/122) and [#123](https://github.com/mchittineni/tariff-beacon/issues/123) before scheduled refreshes start again, because they could publish or store a wrong price. The refreshes are off until suppliers reply.
 - The cost engine ([#25](https://github.com/mchittineni/tariff-beacon/issues/25)) depends only on the schema, so it can also start early.
 - Other milestones have an order, not dates.
 
@@ -89,15 +90,15 @@ Decisions, repo scaffolding, tariff schema and quality gates that everything els
 
 **Done when:** A documented architecture, an agreed tariff schema and a repository where every PR is checked.
 
-| Issue                                                                                                                      | Priority | Depends on |
-| -------------------------------------------------------------------------------------------------------------------------- | -------- | ---------- |
-| [#1](https://github.com/mchittineni/tariff-beacon/issues/1) Decide architecture and tech stack (ADR 0001)                  | P1       | None       |
-| [#2](https://github.com/mchittineni/tariff-beacon/issues/2) Scaffold the repository                                        | P1       | #1         |
-| [#3](https://github.com/mchittineni/tariff-beacon/issues/3) Add CI for lint, types, tests and build                        | P1       | #2         |
-| [#4](https://github.com/mchittineni/tariff-beacon/issues/4) Define the supplier-neutral tariff schema                      | P1       | #1         |
-| [#5](https://github.com/mchittineni/tariff-beacon/issues/5) Add GB region reference data and postcode lookup               | P1       | #4         |
-| [#6](https://github.com/mchittineni/tariff-beacon/issues/6) Add community health files and templates                       | P2       | None       |
-| [#7](https://github.com/mchittineni/tariff-beacon/issues/7) Review source terms, licensing and comparison-site obligations | P1       | None       |
+| Issue                                                                                                                      | Priority | Depends on | Status |
+| -------------------------------------------------------------------------------------------------------------------------- | -------- | ---------- | ------ |
+| [#1](https://github.com/mchittineni/tariff-beacon/issues/1) Decide architecture and tech stack (ADR 0001)                  | P1       | None       | Done   |
+| [#2](https://github.com/mchittineni/tariff-beacon/issues/2) Scaffold the repository                                        | P1       | #1         | Done   |
+| [#3](https://github.com/mchittineni/tariff-beacon/issues/3) Add CI for lint, types, tests and build                        | P1       | #2         | Done   |
+| [#4](https://github.com/mchittineni/tariff-beacon/issues/4) Define the supplier-neutral tariff schema                      | P1       | #1         | Done   |
+| [#5](https://github.com/mchittineni/tariff-beacon/issues/5) Add GB region reference data and postcode lookup               | P1       | #4         | Done   |
+| [#6](https://github.com/mchittineni/tariff-beacon/issues/6) Add community health files and templates                       | P2       | None       | Done   |
+| [#7](https://github.com/mchittineni/tariff-beacon/issues/7) Review source terms, licensing and comparison-site obligations | P1       | None       | Done   |
 
 ### [v0.2 Live rates pipeline](https://github.com/mchittineni/tariff-beacon/milestone/2)
 
@@ -105,18 +106,29 @@ Scheduled collection of up-to-date rates from suppliers with open APIs (Octopus,
 
 **Done when:** Rates for six brands and the price cap refresh on schedule, and bad data is held back.
 
-| Issue                                                                                                                | Priority | Depends on        |
-| -------------------------------------------------------------------------------------------------------------------- | -------- | ----------------- |
-| [#8](https://github.com/mchittineni/tariff-beacon/issues/8) Build a shared Kraken tariff API client                  | P1       | #4, #2            |
-| [#9](https://github.com/mchittineni/tariff-beacon/issues/9) Collect Octopus, Co-op Energy and London Power tariffs   | P1       | #8                |
-| [#10](https://github.com/mchittineni/tariff-beacon/issues/10) Collect EDF tariffs                                    | P1       | #8                |
-| [#11](https://github.com/mchittineni/tariff-beacon/issues/11) Collect E.ON Next and Sainsbury's Energy tariffs       | P1       | #8                |
-| [#12](https://github.com/mchittineni/tariff-beacon/issues/12) Add Ofgem price cap rates by region                    | P1       | #4                |
-| [#13](https://github.com/mchittineni/tariff-beacon/issues/13) Schedule rate refreshes                                | P1       | #9, #10, #11, #12 |
-| [#14](https://github.com/mchittineni/tariff-beacon/issues/14) Add data quality checks before publishing              | P1       | #13               |
-| [#15](https://github.com/mchittineni/tariff-beacon/issues/15) Store rate history                                     | P2       | #13               |
-| [#79](https://github.com/mchittineni/tariff-beacon/issues/79) Join tariff versions into one continuous price history | P1       | #15, #9, #11      |
-| [#80](https://github.com/mchittineni/tariff-beacon/issues/80) Record tariff rules that the price APIs leave out      | P1       | #4                |
+| Issue                                                                                                                                           | Priority | Depends on        | Status |
+| ----------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ----------------- | ------ |
+| [#8](https://github.com/mchittineni/tariff-beacon/issues/8) Build a shared Kraken tariff API client                                             | P1       | #4, #2            | Done   |
+| [#9](https://github.com/mchittineni/tariff-beacon/issues/9) Collect Octopus, Co-op Energy and London Power tariffs                              | P1       | #8                | Done   |
+| [#10](https://github.com/mchittineni/tariff-beacon/issues/10) Collect EDF tariffs                                                               | P1       | #8                | Done   |
+| [#11](https://github.com/mchittineni/tariff-beacon/issues/11) Collect E.ON Next and Sainsbury's Energy tariffs                                  | P1       | #8                | Done   |
+| [#12](https://github.com/mchittineni/tariff-beacon/issues/12) Add Ofgem price cap rates by region                                               | P1       | #4                | Done   |
+| [#13](https://github.com/mchittineni/tariff-beacon/issues/13) Schedule rate refreshes                                                           | P1       | #9, #10, #11, #12 | Done   |
+| [#14](https://github.com/mchittineni/tariff-beacon/issues/14) Add data quality checks before publishing                                         | P1       | #13               | Done   |
+| [#15](https://github.com/mchittineni/tariff-beacon/issues/15) Store rate history                                                                | P2       | #13               | Done   |
+| [#79](https://github.com/mchittineni/tariff-beacon/issues/79) Join tariff versions into one continuous price history                            | P1       | #15, #9, #11      | Done   |
+| [#80](https://github.com/mchittineni/tariff-beacon/issues/80) Record tariff rules that the price APIs leave out                                 | P1       | #4                | Done   |
+| [#121](https://github.com/mchittineni/tariff-beacon/issues/121) A change of off-peak hours blocks a tariff for months                           | P1       | None              | To do  |
+| [#122](https://github.com/mchittineni/tariff-beacon/issues/122) History keeps a wrong price after a supplier corrects it                        | P1       | None              | To do  |
+| [#123](https://github.com/mchittineni/tariff-beacon/issues/123) The price-move check misses a price with an earlier start date                  | P1       | None              | To do  |
+| [#124](https://github.com/mchittineni/tariff-beacon/issues/124) Backfill leaves a gap in the history of time-of-use tariffs                     | P2       | None              | To do  |
+| [#125](https://github.com/mchittineni/tariff-beacon/issues/125) Backfill cannot complete a half-hourly day that was saved without its last hour | P2       | None              | To do  |
+| [#126](https://github.com/mchittineni/tariff-beacon/issues/126) Backfill rejects old time-of-use tariffs whose prices have ended                | P2       | None              | To do  |
+| [#127](https://github.com/mchittineni/tariff-beacon/issues/127) A successful refresh can be reported as not published                           | P2       | None              | To do  |
+| [#128](https://github.com/mchittineni/tariff-beacon/issues/128) The end-of-sale date of a tariff can be out of date                             | P2       | None              | To do  |
+| [#129](https://github.com/mchittineni/tariff-beacon/issues/129) Approving a lower product count also accepts an empty list                      | P2       | None              | To do  |
+| [#130](https://github.com/mchittineni/tariff-beacon/issues/130) An hourly refresh can cancel a waiting manual run                               | P3       | None              | To do  |
+| [#131](https://github.com/mchittineni/tariff-beacon/issues/131) Correct how the README describes the price-move limit                           | P3       | None              | To do  |
 
 ### [v0.3 Rates dashboard](https://github.com/mchittineni/tariff-beacon/milestone/3)
 
@@ -124,19 +136,20 @@ Region-first dashboard for every tracked supplier: today, tomorrow, trends and t
 
 **Done when:** Anyone can enter a postcode and see today's rates across the tracked suppliers.
 
-| Issue                                                                                                          | Priority | Depends on |
-| -------------------------------------------------------------------------------------------------------------- | -------- | ---------- |
-| [#16](https://github.com/mchittineni/tariff-beacon/issues/16) Build the app shell and design system            | P1       | #2         |
-| [#17](https://github.com/mchittineni/tariff-beacon/issues/17) Add region finder and region switcher            | P1       | #16, #5    |
-| [#18](https://github.com/mchittineni/tariff-beacon/issues/18) Build the regional overview dashboard            | P1       | #17, #13   |
-| [#19](https://github.com/mchittineni/tariff-beacon/issues/19) Build the all-supplier rates table               | P1       | #17, #13   |
-| [#20](https://github.com/mchittineni/tariff-beacon/issues/20) Add tariff detail pages                          | P2       | #19, #15   |
-| [#21](https://github.com/mchittineni/tariff-beacon/issues/21) Add half-hourly price view with cheapest windows | P1       | #18        |
-| [#22](https://github.com/mchittineni/tariff-beacon/issues/22) Add price trend charts                           | P2       | #15, #18   |
-| [#23](https://github.com/mchittineni/tariff-beacon/issues/23) Show export tariffs                              | P2       | #19        |
-| [#24](https://github.com/mchittineni/tariff-beacon/issues/24) Add a price cap page                             | P2       | #12, #17   |
-| [#90](https://github.com/mchittineni/tariff-beacon/issues/90) Add price patterns and negative-price history    | P2       | #15, #21   |
-| [#91](https://github.com/mchittineni/tariff-beacon/issues/91) Compare rates across all 14 regions              | P3       | #19, #24   |
+| Issue                                                                                                                | Priority | Depends on | Status |
+| -------------------------------------------------------------------------------------------------------------------- | -------- | ---------- | ------ |
+| [#16](https://github.com/mchittineni/tariff-beacon/issues/16) Build the app shell and design system                  | P1       | #2         | Done   |
+| [#17](https://github.com/mchittineni/tariff-beacon/issues/17) Add region finder and region switcher                  | P1       | #16, #5    | Done   |
+| [#18](https://github.com/mchittineni/tariff-beacon/issues/18) Build the regional overview dashboard                  | P1       | #17, #13   | To do  |
+| [#19](https://github.com/mchittineni/tariff-beacon/issues/19) Build the all-supplier rates table                     | P1       | #17, #13   | To do  |
+| [#20](https://github.com/mchittineni/tariff-beacon/issues/20) Add tariff detail pages                                | P2       | #19, #15   | To do  |
+| [#21](https://github.com/mchittineni/tariff-beacon/issues/21) Add half-hourly price view with cheapest windows       | P1       | #18        | To do  |
+| [#22](https://github.com/mchittineni/tariff-beacon/issues/22) Add price trend charts                                 | P2       | #15, #18   | To do  |
+| [#23](https://github.com/mchittineni/tariff-beacon/issues/23) Show export tariffs                                    | P2       | #19        | To do  |
+| [#24](https://github.com/mchittineni/tariff-beacon/issues/24) Add a price cap page                                   | P2       | #12, #17   | To do  |
+| [#90](https://github.com/mchittineni/tariff-beacon/issues/90) Add price patterns and negative-price history          | P2       | #15, #21   | To do  |
+| [#91](https://github.com/mchittineni/tariff-beacon/issues/91) Compare rates across all 14 regions                    | P3       | #19, #24   | To do  |
+| [#118](https://github.com/mchittineni/tariff-beacon/issues/118) Prices that end in half a hundredth are rounded down | P1       | None       | To do  |
 
 ### [v0.4 Compare and recommend](https://github.com/mchittineni/tariff-beacon/milestone/4)
 
@@ -202,19 +215,20 @@ Installable app, alerts, public API, accessibility, SEO and docs.
 
 **Done when:** A stable, accessible, documented v1.0 with alerts and a public API.
 
-| Issue                                                                                                          | Priority | Depends on    |
-| -------------------------------------------------------------------------------------------------------------- | -------- | ------------- |
-| [#48](https://github.com/mchittineni/tariff-beacon/issues/48) Add price and deal alerts                        | P2       | #21, #28      |
-| [#49](https://github.com/mchittineni/tariff-beacon/issues/49) Make the app installable and usable offline      | P2       | #18           |
-| [#50](https://github.com/mchittineni/tariff-beacon/issues/50) Publish a documented public JSON API             | P2       | #4, #35       |
-| [#51](https://github.com/mchittineni/tariff-beacon/issues/51) Show carbon intensity beside half-hourly prices  | P3       | #21           |
-| [#52](https://github.com/mchittineni/tariff-beacon/issues/52) Meet WCAG 2.2 AA                                 | P1       | #29, #21      |
-| [#53](https://github.com/mchittineni/tariff-beacon/issues/53) Add end-to-end tests for key journeys            | P1       | #29, #40      |
-| [#54](https://github.com/mchittineni/tariff-beacon/issues/54) Set performance budgets                          | P2       | #18           |
-| [#55](https://github.com/mchittineni/tariff-beacon/issues/55) Add SEO, sitemap and link previews               | P2       | #20           |
-| [#56](https://github.com/mchittineni/tariff-beacon/issues/56) Write user, methodology and contributor docs     | P1       | #29, #37      |
-| [#57](https://github.com/mchittineni/tariff-beacon/issues/57) Deploy and release v1.0                          | P1       | #52, #53, #56 |
-| [#86](https://github.com/mchittineni/tariff-beacon/issues/86) Publish plain-English guides that use live rates | P2       | #20, #56      |
+| Issue                                                                                                                 | Priority | Depends on    | Status  |
+| --------------------------------------------------------------------------------------------------------------------- | -------- | ------------- | ------- |
+| [#48](https://github.com/mchittineni/tariff-beacon/issues/48) Add price and deal alerts                               | P2       | #21, #28      | To do   |
+| [#49](https://github.com/mchittineni/tariff-beacon/issues/49) Make the app installable and usable offline             | P2       | #18           | Started |
+| [#50](https://github.com/mchittineni/tariff-beacon/issues/50) Publish a documented public JSON API                    | P2       | #4, #35       | To do   |
+| [#51](https://github.com/mchittineni/tariff-beacon/issues/51) Show carbon intensity beside half-hourly prices         | P3       | #21           | To do   |
+| [#52](https://github.com/mchittineni/tariff-beacon/issues/52) Meet WCAG 2.2 AA                                        | P1       | #29, #21      | To do   |
+| [#53](https://github.com/mchittineni/tariff-beacon/issues/53) Add end-to-end tests for key journeys                   | P1       | #29, #40      | To do   |
+| [#54](https://github.com/mchittineni/tariff-beacon/issues/54) Set performance budgets                                 | P2       | #18           | To do   |
+| [#55](https://github.com/mchittineni/tariff-beacon/issues/55) Add SEO, sitemap and link previews                      | P2       | #20           | To do   |
+| [#56](https://github.com/mchittineni/tariff-beacon/issues/56) Write user, methodology and contributor docs            | P1       | #29, #37      | To do   |
+| [#57](https://github.com/mchittineni/tariff-beacon/issues/57) Deploy and release v1.0                                 | P1       | #52, #53, #56 | To do   |
+| [#86](https://github.com/mchittineni/tariff-beacon/issues/86) Publish plain-English guides that use live rates        | P2       | #20, #56      | To do   |
+| [#119](https://github.com/mchittineni/tariff-beacon/issues/119) Update domutils and css-what to clear security alerts | P2       | None          | To do   |
 
 ### [v1.1 Smarter decisions](https://github.com/mchittineni/tariff-beacon/milestone/8)
 
@@ -268,7 +282,7 @@ Smart home integrations, consented tariff access and wider audiences.
 | [#78](https://github.com/mchittineni/tariff-beacon/issues/78) Investigate small business tariffs                        | P3       | #32        |
 | [#87](https://github.com/mchittineni/tariff-beacon/issues/87) Investigate near real-time usage from home energy devices | P3       | #39, #74   |
 
-Priorities: **P1** is needed for the milestone, **P2** is important but not blocking, **P3** is nice to have.
+Priorities: **P1** is needed for the milestone, **P2** is important but not blocking, **P3** is nice to have. A milestone with no status column has not been started.
 
 ## Main risks
 
