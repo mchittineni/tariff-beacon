@@ -6,7 +6,7 @@ export const historyRecordSchema = z.strictObject({
     .date()
     .nullable()
     .describe(
-      "The UK date when the source stopped listing prices that had no end date yet. Existing customers may still pay them."
+      "The UK date from which prices with no end date were known to be withdrawn or replaced by a new version. Existing customers may still pay them."
     ),
   tariff: tariffSchema
 });

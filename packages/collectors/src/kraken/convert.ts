@@ -44,6 +44,25 @@ export interface ConvertContext {
   readonly since?: string | undefined;
 }
 
+/** The contract length, unless the details know better. */
+export function getContract(
+  product: KrakenProduct,
+  { contract }: Pick<ProductDetails, "contract">
+): Tariff["contract"] {
+  if (contract !== undefined) return contract;
+  if (product.term) return { type: "months", months: product.term };
+  return product.isVariable ? { type: "none" } : null;
+}
+
+/** Whether the price can change, unless the details know better. */
+export function getPricing(
+  product: KrakenProduct,
+  { pricing }: Pick<ProductDetails, "pricing">
+): Tariff["pricing"] {
+  if (pricing !== undefined) return pricing;
+  return product.isVariable ? "variable" : "fixed";
+}
+
 /** Everything the API says about how the prices of one tariff change. */
 interface PriceHistory {
   readonly charges: readonly KrakenRate[];
@@ -117,13 +136,15 @@ async function toRates(
   const { client, product, now, since } = context;
   const today = toUkTime(now.getTime()).date;
   const firstDate = getFirstDate(context);
-  // Only recent prices show how the tariff behaves now.
-  const recent = startOfUkDay(addDays(today, -DETECTION_DAYS));
-  const detect = (segments: readonly Segment<Price>[], isTracker: boolean) =>
-    detectShape(
-      segments.filter(({ to }) => to > recent),
+  // Only the latest week of prices shows how the tariff behaves now.
+  const detect = (segments: readonly Segment<Price>[], isTracker: boolean) => {
+    const end = Math.min(segments.at(-1)?.to ?? Infinity, now.getTime());
+    const start = end - (DETECTION_DAYS + 1) * 24 * 60 * 60 * 1000;
+    return detectShape(
+      segments.filter(({ to }) => to > start),
       isTracker
     );
+  };
   const read = (type: RateType) => selectRates(history.rates.get(type) ?? [], code);
 
   if (history.rates.has("standard")) {
@@ -205,7 +226,10 @@ async function convertTariff(
         rates: unit,
         standingCharge: charge
       })).filter(({ from, to }) => to > start && from < knownUntil);
-      if (!segments.some(({ from, to }) => from <= now && to > now)) {
+      // The prices of an old version can have ended.
+      const isSold = !product.availableTo || Date.parse(product.availableTo) > now;
+      const hasPrice = segments.some(({ from, to }) => from <= now && to > now);
+      if (segments.length === 0 || (isSold && !hasPrice)) {
         throw new Error(`No current price for ${tariff.code}`);
       }
 
@@ -220,17 +244,13 @@ async function convertTariff(
           direction: product.direction,
           region: tariff.region,
           paymentMethod,
-          pricing: product.isVariable ? "variable" : "fixed",
           ...value,
-          contract: product.term
-            ? { type: "months", months: product.term }
-            : product.isVariable
-              ? { type: "none" }
-              : null,
           exitFee: tariff.exitFee,
           eligibility: null,
           availability: { from: product.availableFrom, to: product.availableTo },
           ...details,
+          pricing: getPricing(product, details),
+          contract: getContract(product, details),
           provenance: {
             url: context.url,
             fetchedAt: context.now.toISOString(),

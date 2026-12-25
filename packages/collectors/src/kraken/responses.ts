@@ -130,6 +130,11 @@ const rateSchema = z
     };
   });
 
+/** Reads the general facts from a product detail response. Unlike the list, it has no direction. */
+export function parseProduct(body: unknown): KrakenProduct {
+  return productSchema.parse({ direction: "IMPORT", ...z.looseObject({}).parse(body) });
+}
+
 function pageSchema<T extends z.ZodType>(item: T) {
   return z.object({
     count: z.int().nonnegative(),
