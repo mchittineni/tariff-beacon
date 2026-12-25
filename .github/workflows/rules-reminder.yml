@@ -1,0 +1,51 @@
+name: Tariff rules reminder
+
+# Opens an issue when a tariff rule has not been checked against its source for 90 days.
+on:
+  schedule:
+    - cron: "41 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: rules-reminder
+
+jobs:
+  remind:
+    name: remind
+    # A copy of the repository does not need its own reminders.
+    if: github.repository == 'mchittineni/tariff-beacon'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Open an issue if rules are past review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          due="$(node packages/rules/src/review-cli.ts)"
+          if [ -z "$due" ]; then
+            echo "No rule is past review."
+            exit 0
+          fi
+          # The oldest rule is first. Checking it changes the title, so the next review gets its own issue.
+          title="Review the tariff rules last checked on ${due%% *}"
+          # Closed issues count too, so closing one stops the reminder for that date.
+          found="$(gh issue list --state all --limit 1000 --json title --jq '.[].title')"
+          if grep -Fxq "$title" <<< "$found"; then
+            echo "There is already an issue: $title"
+            exit 0
+          fi
+          printf '%s\n' "These rules are past review. Follow the steps in [the rules README](https://github.com/$GH_REPO/blob/main/packages/rules/README.md#reviews)." "" '```' "$due" '```' > body.md
+          gh issue create --title "$title" --label data --label P1 --body-file body.md
