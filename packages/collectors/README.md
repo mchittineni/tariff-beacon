@@ -86,6 +86,8 @@ If the data is right, add an entry to [`data/approvals.json`](data/approvals.jso
 
 - **Late prices:** a next-day run makes no requests once it has the prices, so the later runs act as retries. The next full run reports a tariff that still has no current price.
 - **Failures:** the last good data stays. If a whole source fails, `status.json` marks it as stale. `lastSuccessAt` shows when each source last had a successful full refresh.
+- **Blocked or slow sources:** after ten "too many requests" answers in a row, or 12 minutes in total, we stop asking that source until the next run. The others still update.
+- **Unreadable data:** if a source's file on the `data` branch cannot be read, for example after a stricter schema, that source is marked as stale and its file is not replaced. Fix or delete the file. After deleting it, the next full run starts again without the comparisons.
 - **Tracking issue:** problems from a full run, and any run that stops early, open or update one issue called "Rate refresh needs attention". It closes after a full run without problems.
 - **Small changes:** a record that did not change keeps its old `fetchedAt`, so Git stores only new prices.
 
