@@ -132,3 +132,65 @@ describe("spacing", () => {
     for (const wait of waits()) expect(wait).toBeGreaterThan(29_000);
   });
 });
+
+describe("a source that stops answering does not hold up the run", () => {
+  const readMany = (getJson: ReturnType<typeof createGetJson>, count: number) =>
+    Promise.allSettled(Array.from({ length: count }, () => getJson(url)));
+
+  test("stops after ten blocked requests in a row", async () => {
+    fetchMock.mockImplementation(() => Promise.resolve(status(429)));
+    const results = await readMany(createGetJson({ sleep, intervalMs: 0 }), 500);
+    // One more can already be on its way.
+    expect(fetchMock.mock.calls.length).toBeLessThanOrEqual(11);
+    expect(results.every((result) => result.status === "rejected")).toBe(true);
+    expect(results.at(-1)).toMatchObject({
+      reason: { status: 429, message: expect.stringContaining("is blocking us") as string }
+    });
+  });
+
+  test("waits out a limit of two minutes without losing a request", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      const end = Date.now() + 120_000;
+      sleep.mockImplementation((ms) => {
+        vi.setSystemTime(Date.now() + ms);
+        return Promise.resolve();
+      });
+      fetchMock.mockImplementation(() =>
+        Promise.resolve(Date.now() < end ? status(429) : Response.json({}))
+      );
+      const results = await readMany(createGetJson({ sleep, attempts: 10, concurrency: 1 }), 5);
+      expect(results.every((result) => result.status === "fulfilled")).toBe(true);
+    } finally {
+      sleep.mockImplementation(() => Promise.resolve());
+      vi.useRealTimers();
+    }
+  });
+
+  test("continues if some requests still succeed", async () => {
+    let calls = 0;
+    fetchMock.mockImplementation(() =>
+      Promise.resolve(++calls % 3 === 0 ? Response.json({}) : status(429))
+    );
+    const results = await readMany(createGetJson({ sleep, intervalMs: 0, concurrency: 1 }), 20);
+    expect(results.every((result) => result.status === "fulfilled")).toBe(true);
+  });
+
+  test("stops when the total time is over", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      fetchMock.mockImplementation(() => {
+        vi.setSystemTime(Date.now() + 60_000);
+        return Promise.resolve(Response.json({}));
+      });
+      const getJson = createGetJson({ sleep, intervalMs: 0, concurrency: 1, totalMs: 180_000 });
+      const results = await readMany(getJson, 10);
+      expect(fetchMock).toHaveBeenCalledTimes(3);
+      expect(results.at(-1)).toMatchObject({
+        reason: { message: expect.stringContaining("took too long") as string }
+      });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
