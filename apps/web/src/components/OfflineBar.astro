@@ -1,0 +1,39 @@
+---
+// Shown on every page while the device has no connection.
+---
+
+<offline-bar role="status">
+  <p class="wrap" hidden>
+    You are offline. This is a saved page, so prices may have changed.
+  </p>
+</offline-bar>
+
+<style>
+  p {
+    max-width: none;
+    padding-block: var(--space-2);
+    background: var(--estimate-fill);
+    color: var(--estimate-ink);
+    font-size: var(--text-s);
+    font-weight: 650;
+    text-align: center;
+  }
+</style>
+
+<script>
+  customElements.define(
+    "offline-bar",
+    class extends HTMLElement {
+      connectedCallback() {
+        const text = this.querySelector("p");
+        if (!text) return;
+        const update = () => {
+          text.hidden = navigator.onLine;
+        };
+        addEventListener("online", update);
+        addEventListener("offline", update);
+        update();
+      }
+    }
+  );
+</script>

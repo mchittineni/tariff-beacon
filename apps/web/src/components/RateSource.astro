@@ -56,6 +56,12 @@ const stale = isStale(checkedAt, new Date());
     "rate-source",
     class extends HTMLElement {
       connectedCallback() {
+        this.update();
+        // An installed app can stay open in the background for days.
+        document.addEventListener("visibilitychange", () => this.update());
+      }
+
+      update() {
         const { checkedAt } = this.dataset;
         if (!checkedAt) return;
         const stale = isStale(checkedAt, new Date());
