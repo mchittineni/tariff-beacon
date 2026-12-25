@@ -1,0 +1,54 @@
+---
+/** Explains why something is missing or may be wrong, and what to do next. */
+interface Props {
+  kind: "empty" | "stale" | "error";
+  title: string;
+  /** Use "alert" only for a problem that appears after the page has loaded. */
+  role?: "alert";
+}
+
+const { kind, title, role } = Astro.props;
+---
+
+<div class:list={["notice", kind]} role={role}>
+  <p class="title">{title}</p>
+  <slot />
+</div>
+
+<style>
+  .notice {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .title {
+    font-weight: 700;
+  }
+
+  .empty {
+    border-style: dashed;
+  }
+
+  .stale {
+    border-color: var(--estimate-ink);
+    background: var(--estimate-fill);
+  }
+
+  .stale .title {
+    color: var(--estimate-ink);
+  }
+
+  .error {
+    border-color: var(--problem-ink);
+    background: var(--problem-fill);
+  }
+
+  .error .title {
+    color: var(--problem-ink);
+  }
+</style>

@@ -1,0 +1,50 @@
+---
+/** Holds the space of content that is on its way, so that the page does not jump. */
+interface Props {
+  /** What is loading, such as "Loading today's prices". */
+  label: string;
+  lines?: number;
+}
+
+const { label, lines = 3 } = Astro.props;
+---
+
+<div class="loading" role="status">
+  <span class="text">{label}</span>
+  {Array.from({ length: lines }, () => (
+    <span class="line" aria-hidden="true" />
+  ))}
+</div>
+
+<style>
+  .loading {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .text {
+    color: var(--ink-muted);
+    font-size: var(--text-s);
+  }
+
+  .line {
+    height: 1.1rem;
+    border-radius: 0.25rem;
+    background: var(--line);
+    animation: pulse 1.4s ease-in-out infinite alternate;
+  }
+
+  .line:last-child {
+    width: 60%;
+  }
+
+  @keyframes pulse {
+    to {
+      opacity: 0.45;
+    }
+  }
+</style>
