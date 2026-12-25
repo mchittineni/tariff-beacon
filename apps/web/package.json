@@ -12,6 +12,8 @@
     "typecheck": "astro check"
   },
   "dependencies": {
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@tariff-beacon/schema": "^0.0.0",
     "astro": "^7.5.3"
   },
   "devDependencies": {
