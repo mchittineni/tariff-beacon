@@ -1,0 +1,169 @@
+---
+import "../styles/global.css";
+import ThemePicker from "../components/ThemePicker.astro";
+import { pagePath, REPO_URL, SITE_NAME } from "../lib/site.ts";
+
+interface Props {
+  /** Leave out on the home page. */
+  title?: string;
+  description: string;
+  /** For pages that search engines should skip. */
+  isUnlisted?: boolean;
+}
+
+const { title, description, isUnlisted = false } = Astro.props;
+
+// Add each page here when it exists.
+const navigation = [{ label: "Home", href: pagePath() }];
+const isCurrent = (href: string) => Astro.url.pathname.replace(/\/?$/, "/") === href;
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    {isUnlisted && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href={pagePath("favicon.svg")} />
+    <title>{title ? `${title} – ${SITE_NAME}` : SITE_NAME}</title>
+    <script is:inline>
+      // Runs before the page is drawn, so that a saved theme does not flash.
+      try {
+        const theme = localStorage.getItem("tariff-beacon:theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch {
+        // Storage can be blocked. The device's theme is used.
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip visually-hidden" href="#main">
+      Skip to main content
+    </a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href={pagePath()}>
+          <img src={pagePath("favicon.svg")} alt="" width="32" height="32" />
+          {SITE_NAME}
+        </a>
+        <nav aria-label="Main">
+          <ul>
+            {navigation.map(({ label, href }) => (
+              <li>
+                <a href={href} aria-current={isCurrent(href) ? "page" : undefined}>
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap" tabindex="-1">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap foot">
+        <p>
+          Free and open source. We earn nothing if you switch. Always check the price with the
+          supplier before you do.
+        </p>
+        <ul>
+          <li>
+            <a href={`${REPO_URL}/blob/main/docs/ranking-policy.md`}>Ranking policy</a>
+          </li>
+          <li>
+            <a href={`${REPO_URL}/blob/main/docs/data-sources.md`}>Data sources</a>
+          </li>
+          <li>
+            <a href={`${REPO_URL}/blob/main/ROADMAP.md`}>Roadmap</a>
+          </li>
+          <li>
+            <a href={REPO_URL}>Source code</a>
+          </li>
+        </ul>
+        <ThemePicker />
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip:focus {
+    position: absolute;
+    z-index: 1;
+    top: var(--space-2);
+    left: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    background: var(--surface);
+  }
+
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--space-8);
+    padding-block: var(--space-2);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    color: var(--ink);
+    font-size: 1.1875rem;
+    font-weight: 750;
+    text-decoration: none;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-6);
+    padding: 0;
+    list-style: none;
+  }
+
+  nav a,
+  footer li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+
+  nav a[aria-current] {
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: inset 0 -3px var(--accent);
+  }
+
+  main {
+    flex: 1;
+    padding-block: var(--space-8) var(--space-12);
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .foot {
+    display: grid;
+    gap: var(--space-3);
+    padding-block: var(--space-6);
+    color: var(--ink-muted);
+    font-size: var(--text-s);
+  }
+</style>
