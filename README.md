@@ -4,7 +4,7 @@
 
 Open-source tracker for UK energy tariffs: up-to-date rates across suppliers and switching recommendations based on your needs.
 
-> **Status:** early development. The project skeleton is in place, but it does not publish or show any rates yet.
+> **Status:** early development. The collectors and the website's basic layout are in place, but it does not publish or show any rates yet.
 
 - [Roadmap](ROADMAP.md)
 - [Architecture decisions](docs/adr/README.md)
@@ -47,7 +47,7 @@ Then open <http://localhost:4321/tariff-beacon>.
 | `packages/price-cap`  | Ofgem price cap by region                                      |
 | `packages/rules`      | Joining, switching and price ceiling rules, with sources       |
 | `packages/collectors` | One module per data source                                     |
-| `apps/web`            | The website                                                    |
+| `apps/web`            | The website and its [design system](apps/web/README.md)        |
 | `docs/adr`            | Architecture decisions                                         |
 
 ## Contribute

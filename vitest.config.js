@@ -2,7 +2,15 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
-    include: ["packages/*/test/**/*.test.ts"],
-    setupFiles: ["./vitest.setup.js"]
+    projects: [
+      {
+        test: {
+          name: "packages",
+          include: ["packages/*/test/**/*.test.ts"],
+          setupFiles: ["./vitest.setup.js"]
+        }
+      },
+      "apps/web"
+    ]
   }
 });
