@@ -185,6 +185,23 @@ describe("product count", () => {
   test("holds back an empty list, even on the first run", () => {
     expect(getChecks(review([]))).toEqual(["product-count"]);
   });
+
+  test("an approval allows a smaller list but never an empty one", () => {
+    const approval: Approval = {
+      source: SOURCE,
+      check: "product-count",
+      reason: "The supplier confirmed that three products were withdrawn",
+      until: null
+    };
+    const smaller = review(load("single", { sourceId: "A" }), {
+      previous: products,
+      approvals: [approval]
+    });
+    expect(smaller.held).toEqual([]);
+    const empty = review([], { previous: products, approvals: [approval] });
+    expect(getChecks(empty)).toEqual(["product-count"]);
+    expect(empty.tariffs).toEqual(products);
+  });
 });
 
 test("one bad product does not hold back the others, and a failed one keeps its old data", () => {

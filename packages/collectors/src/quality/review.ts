@@ -61,7 +61,11 @@ export function reviewTariffs({
         approval.check === check && "product" in approval && approval.product === product
     );
 
-  const skipCount = !isComplete || active.some(({ check }) => check === "product-count");
+  // An approval can allow a smaller list, but never an empty one: no products at all
+  // means the collection failed, and the old prices must not look freshly checked.
+  const skipCount =
+    result.tariffs.length > 0 &&
+    (!isComplete || active.some(({ check }) => check === "product-count"));
   const countProblems = skipCount
     ? []
     : checkProductCount(countProducts(previous), countProducts(result.tariffs));
