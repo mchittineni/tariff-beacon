@@ -1,0 +1,122 @@
+---
+import Loading from "../components/Loading.astro";
+import Notice from "../components/Notice.astro";
+import Price from "../components/Price.astro";
+import RateSource from "../components/RateSource.astro";
+import Layout from "../layouts/Layout.astro";
+
+// Made-up figures. This page is for contributors, and search engines are asked to skip it.
+const url = "https://example.com/";
+const now = new Date().toISOString();
+const old = "2026-01-05T09:30:00Z";
+const examples = [
+  { name: "Live", status: "live", price: { excVat: 23.45, incVat: 24.62 }, checkedAt: now },
+  { name: "Negative", status: "live", price: { excVat: -1.2, incVat: -1.26 }, checkedAt: now },
+  {
+    name: "Estimate",
+    status: "cap-estimate",
+    price: { excVat: null, incVat: 26.1 },
+    checkedAt: now
+  },
+  { name: "Community", status: "community", price: { excVat: 22, incVat: null }, checkedAt: now },
+  { name: "Out of date", status: "live", price: { excVat: 23.45, incVat: 24.62 }, checkedAt: old }
+] as const;
+const colours = [
+  "page",
+  "surface",
+  "ink",
+  "ink-muted",
+  "line",
+  "line-strong",
+  "accent",
+  "live-ink",
+  "estimate-ink",
+  "community-ink",
+  "problem-ink"
+];
+---
+
+<Layout title="Design system" description="Parts used to build Tariff Beacon." isUnlisted>
+  <div class="stack">
+    <h1>Design system</h1>
+    <p>Parts used to build the site. All prices on this page are made up.</p>
+  </div>
+
+  <section class="section stack">
+    <h2>Rates</h2>
+    <ul class="cards">
+      {examples.map(({ name, status, price, checkedAt }) => (
+        <li class="card">
+          <h3>{name}</h3>
+          <Price price={price} per="kWh" size="large" />
+          <RateSource
+            provenance={{ status, url }}
+            sourceName="Example Energy"
+            checkedAt={checkedAt}
+          />
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="section stack">
+    <h2>States</h2>
+    <Loading label="Loading today's prices" />
+    <Notice kind="empty" title="Tomorrow's prices are not published yet">
+      <p>They usually arrive between 4pm and 10pm.</p>
+    </Notice>
+    <Notice kind="stale" title="These prices may be out of date">
+      <p>We could not update them today. Check with the supplier before you decide.</p>
+    </Notice>
+    <Notice kind="error" title="We could not load the prices">
+      <p>Check your connection, then reload the page.</p>
+    </Notice>
+  </section>
+
+  <section class="section stack">
+    <h2>Colours</h2>
+    <ul class="swatches">
+      {colours.map((name) => (
+        <li>
+          <span class="swatch" style={`background: var(--${name})`} />
+          {name}
+        </li>
+      ))}
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  ul {
+    display: grid;
+    gap: var(--space-4);
+    padding: 0;
+    list-style: none;
+  }
+
+  .cards {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+
+  .swatches {
+    grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+    font-size: var(--text-s);
+  }
+
+  .swatch {
+    display: block;
+    height: 3rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+  }
+</style>
