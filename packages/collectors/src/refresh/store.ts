@@ -6,6 +6,8 @@ import { getRecordKey } from "../history/records.ts";
 import { createHistoryStore } from "../history/store.ts";
 import { statusSchema, type Status } from "./status.ts";
 
+export type { Status } from "./status.ts";
+
 const withoutFetchTime = (tariff: Tariff) =>
   JSON.stringify({ ...tariff, provenance: { ...tariff.provenance, fetchedAt: null } });
 

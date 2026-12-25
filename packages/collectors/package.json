@@ -5,7 +5,11 @@
   "description": "Reads tariff data from suppliers and other sources.",
   "license": "MIT",
   "type": "module",
-  "exports": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./store": "./src/refresh/store.ts",
+    "./uk-time": "./src/uk-time.ts"
+  },
   "scripts": {
     "collect": "node src/cli.ts"
   },
