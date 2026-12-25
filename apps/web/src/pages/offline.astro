@@ -1,0 +1,17 @@
+---
+import Notice from "../components/Notice.astro";
+import Layout from "../layouts/Layout.astro";
+import { pagePath } from "../lib/site.ts";
+---
+
+<Layout title="You are offline" description="This page is not saved on your device." isUnlisted>
+  <div class="stack">
+    <h1>You are offline</h1>
+    <Notice kind="empty" title="This page is not saved on your device">
+      <p>
+        Pages are saved when you visit them. Connect to the internet and reload, or{" "}
+        <a href={pagePath()}>go to the home page</a>.
+      </p>
+    </Notice>
+  </div>
+</Layout>
