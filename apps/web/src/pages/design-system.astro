@@ -1,8 +1,8 @@
 ---
 import Loading from "../components/Loading.astro";
 import Notice from "../components/Notice.astro";
-import Price from "../components/Price.astro";
-import RateSource from "../components/RateSource.astro";
+import Price from "../components/Price.tsx";
+import RateSource from "../components/RateSource.tsx";
 import Layout from "../layouts/Layout.astro";
 
 // Made-up figures. This page is for contributors, and search engines are asked to skip it.
@@ -53,6 +53,8 @@ const colours = [
             provenance={{ status, url }}
             sourceName="Example Energy"
             checkedAt={checkedAt}
+            builtAt={now}
+            client:load
           />
         </li>
       ))}

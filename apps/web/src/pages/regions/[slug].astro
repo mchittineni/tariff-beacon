@@ -4,6 +4,8 @@ import Notice from "../../components/Notice.astro";
 import RegionFinder from "../../components/RegionFinder.astro";
 import Layout from "../../layouts/Layout.astro";
 import { REPO_URL } from "../../lib/site.ts";
+import { loadOverview, readPublished } from "../../overview/load.ts";
+import Overview from "../../overview/Overview.tsx";
 
 export function getStaticPaths() {
   return regions.map((region) => ({ params: { slug: region.slug }, props: { region } }));
@@ -14,6 +16,8 @@ interface Props {
 }
 
 const { region } = Astro.props;
+const data = await loadOverview(await readPublished(), region.code, new Date());
+const hasRates = Object.keys(data.sources).length > 0;
 ---
 
 <Layout
@@ -26,12 +30,15 @@ const { region } = Astro.props;
       <summary>Change region</summary>
       <RegionFinder current={region.code} />
     </details>
-    <Notice kind="empty" title="No rates to show yet">
-      <p>
-        We have asked suppliers to confirm that we can publish their prices. You can follow progress
-        on the <a href={`${REPO_URL}/blob/main/ROADMAP.md`}>roadmap</a>.
-      </p>
-    </Notice>
+    {!hasRates && (
+      <Notice kind="empty" title="No supplier rates to show yet">
+        <p>
+          We have asked suppliers to confirm that we can publish their prices. You can follow
+          progress on the <a href={`${REPO_URL}/blob/main/ROADMAP.md`}>roadmap</a>.
+        </p>
+      </Notice>
+    )}
+    <Overview data={data} client:load />
   </div>
 </Layout>
 
