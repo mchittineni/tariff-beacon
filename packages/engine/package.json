@@ -5,5 +5,9 @@
   "description": "Cost and ranking calculations, with no network or browser code.",
   "license": "MIT",
   "type": "module",
-  "exports": "./src/index.ts"
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@tariff-beacon/rules": "^0.0.0",
+    "@tariff-beacon/schema": "^0.0.0"
+  }
 }
