@@ -1,0 +1,16 @@
+{
+  "name": "@tariff-beacon/rules",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Tariff rules that supplier price APIs leave out.",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "check-due": "node src/review-cli.ts"
+  },
+  "dependencies": {
+    "@tariff-beacon/schema": "^0.0.0",
+    "zod": "^4.6.7"
+  }
+}

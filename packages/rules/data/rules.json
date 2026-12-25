@@ -1,0 +1,907 @@
+{
+  "pages": {
+    "octopus-smart-terms": "https://octopus.energy/policies/smart-tariffs-terms-and-condition/",
+    "octopus-export-terms": "https://octopus.energy/policies/export-tariffs-terms-conditions/",
+    "octopus-agile": "https://octopus.energy/smart/agile/",
+    "octopus-go": "https://octopus.energy/smart/go/",
+    "octopus-cosy": "https://octopus.energy/smart/cosy-octopus/",
+    "octopus-flux": "https://octopus.energy/smart/flux/",
+    "octopus-intelligent-flux": "https://octopus.energy/smart/intelligent-octopus-flux/",
+    "octopus-outgoing": "https://octopus.energy/smart/outgoing/",
+    "octopus-tracker-faqs": "https://octopus.energy/tracker-faqs/",
+    "octopus-tracker-blog": "https://octopus.energy/blog/tracker-agile-the-iran-war-and-rising-wholesale-prices-what-you-need-to-know/",
+    "edf-eligibility": "https://www.edfenergy.com/eligibilityandfeatures",
+    "edf-freephase": "https://www.edfenergy.com/gas-and-electricity/freephase",
+    "eon-next-terms": "https://www.eonnext.com/policies/terms-and-conditions",
+    "eon-next-smart-saver": "https://www.eonnext.com/tariffs/next-smart-saver",
+    "eon-next-export": "https://www.eonnext.com/electricity-and-gas/smart-export-guarantee",
+    "sainsburys-ev-terms": "https://www.sainsburysenergy.com/legals/ev-tariff-terms-and-conditions"
+  },
+  "tariffs": {
+    "octopus-energy/octopus-go": ["octopus-go", "octopus-go-12m-fixed"],
+    "octopus-energy/agile-octopus": ["agile-octopus"],
+    "octopus-energy/intelligent-octopus-go": [
+      "intelligent-octopus-go",
+      "intelligent-octopus-go-12m-fixed",
+      "intelligent-octopus-go-12m-fixed-ev-saver",
+      "intelligent-octopus-go-max"
+    ],
+    "octopus-energy/intelligent-octopus-flux": ["intelligent-octopus-flux-import"],
+    "octopus-energy/cosy-octopus": ["cosy-octopus", "cosy-octopus-12m-fixed"],
+    "octopus-energy/octopus-flux": ["octopus-flux-import", "octopus-flux-export"],
+    "octopus-energy/octopus-tracker": ["octopus-tracker"],
+    "octopus-energy/snug-octopus": ["snug-octopus"],
+    "octopus-energy/octopus-scoot": ["octopus-scoot-12m-fixed"],
+    "octopus-energy/octopus-power-pack": ["octopus-power-pack"],
+    "octopus-energy/outgoing-octopus": ["outgoing-octopus"],
+    "octopus-energy/agile-outgoing-octopus": ["agile-outgoing-octopus"],
+    "octopus-energy/prime-outgoing-octopus": ["prime-outgoing-octopus-12m-fixed"],
+    "edf/goelectric": ["go-electric-12m", "go-electric-18m"],
+    "edf/pod-power": ["pod-power-12m", "pod-power-18m"],
+    "edf/pod-plug-and-power": ["pod-point-plug-power-24m"],
+    "edf/engage-ev": ["engage-ev-employee-18m"],
+    "edf/freephase-dynamic": ["freephase-dynamic-12m"],
+    "edf/freephase-static": ["freephase-static-24m"],
+    "edf/heat-pump-tracker": ["heat-pump-tracker-36m"],
+    "edf/heat-pump-and-save-tracker": ["heat-pump-save-tracker"],
+    "eon-next/next-drive": ["next-drive-fixed-12m"],
+    "eon-next/next-drive-smart": ["next-drive-smart-12m"],
+    "eon-next/next-drive-smart-non-connected": ["next-drive-smart-non-connected-12m"],
+    "eon-next/next-pumped": ["next-pumped-fixed-12m"],
+    "eon-next/next-optimise": ["next-optimise-12m"],
+    "eon-next/next-smart-saver": ["next-smart-saver-fixed-12m", "next-smart-saver-fixed-24m"],
+    "eon-next/next-battery-boost": ["next-battery-boost-fixed-12m"],
+    "eon-next/next-export-premium": ["next-export-premium-24m"],
+    "eon-next/next-export-exclusive": ["next-export-exclusive-12m"],
+    "eon-next/next-flex-export": ["next-flex-export"],
+    "sainsburys-energy/sainsburys-ev": ["sainsburys-ev-12m"]
+  },
+  "rules": [
+    {
+      "id": "octopus-go-joining",
+      "type": "joining",
+      "tariffs": ["octopus-energy/octopus-go"],
+      "requires": [["smart-meter"], ["half-hourly-readings"], ["electric-vehicle"]],
+      "conditions": ["The car is charged at home."],
+      "sources": [
+        {
+          "page": "octopus-smart-terms",
+          "section": "1.4 and 1.5"
+        },
+        {
+          "page": "octopus-smart-terms",
+          "section": "2.1.3"
+        },
+        {
+          "page": "octopus-go",
+          "section": "Want to join Octopus Go?"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "agile-octopus-joining",
+      "type": "joining",
+      "tariffs": ["octopus-energy/agile-octopus"],
+      "requires": [["smart-meter"], ["half-hourly-readings"]],
+      "conditions": [],
+      "sources": [
+        {
+          "page": "octopus-smart-terms",
+          "section": "1.4 and 1.5"
+        },
+        {
+          "page": "octopus-agile",
+          "section": "Want to join Agile Octopus?"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "intelligent-octopus-go-joining",
+      "type": "joining",
+      "tariffs": ["octopus-energy/intelligent-octopus-go"],
+      "requires": [
+        ["smart-meter"],
+        ["half-hourly-readings"],
+        ["electric-vehicle"],
+        ["online-account"]
+      ],
+      "conditions": [
+        "The car or its charger is one that Octopus supports.",
+        "The car or charger is added to the Octopus app within 7 days, and Octopus can control its charging.",
+        "The EV Saver version may have more conditions, which the terms do not describe."
+      ],
+      "sources": [
+        {
+          "page": "octopus-smart-terms",
+          "section": "1.4 and 1.5"
+        },
+        {
+          "page": "octopus-smart-terms",
+          "section": "2.3.1.3 to 2.3.1.6"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "intelligent-octopus-flux-joining",
+      "type": "joining",
+      "tariffs": ["octopus-energy/intelligent-octopus-flux"],
+      "requires": [
+        ["smart-meter"],
+        ["half-hourly-readings"],
+        ["solar"],
+        ["battery"],
+        ["export-meter"],
+        ["no-feed-in-tariff-export"]
+      ],
+      "conditions": [
+        "The battery is one that Octopus supports, and Octopus can control it.",
+        "The solar panels and battery were bought from Octopus. The sign-up page currently limits the tariff to these customers, and also says that it is unavailable."
+      ],
+      "sources": [
+        {
+          "page": "octopus-smart-terms",
+          "section": "1.4 and 1.5"
+        },
+        {
+          "page": "octopus-smart-terms",
+          "section": "2.3.2.2 to 2.3.2.7"
+        },
+        {
+          "page": "octopus-intelligent-flux",
+          "section": "Notices about availability"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "cosy-octopus-joining",
+      "type": "joining",
+      "tariffs": ["octopus-energy/cosy-octopus"],
+      "requires": [
+        ["smart-meter"],
+        ["half-hourly-readings"],
+        ["heat-pump", "electric-boiler", "electric-radiators", "storage-heaters"]
+      ],
+      "conditions": ["The electric heating is the home's main source of heating and hot water."],
+      "sources": [
+        {
+          "page": "octopus-smart-terms",
+          "section": "1.4 and 1.5"
+        },
+        {
+          "page": "octopus-smart-terms",
+          "section": "2.6.3"
+        },
+        {
+          "page": "octopus-cosy",
+          "section": "Who is eligible for Cosy Octopus?"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "octopus-flux-joining",
+      "type": "joining",
+      "tariffs": ["octopus-energy/octopus-flux"],
+      "requires": [
+        ["smart-meter"],
+        ["half-hourly-readings"],
+        ["solar"],
+        ["battery"],
+        ["export-meter"],
+        ["no-feed-in-tariff-export"]
+      ],
+      "conditions": [
+        "The household is already on an Octopus import tariff and an Octopus export tariff.",
+        "The household can provide its G98 or G99 certificate and its MCS certificate."
+      ],
+      "sources": [
+        {
+          "page": "octopus-smart-terms",
+          "section": "1.4 and 1.5"
+        },
+        {
+          "page": "octopus-smart-terms",
+          "section": "2.7.4 and 2.7.5"
+        },
+        {
+          "page": "octopus-flux",
+          "section": "Am I eligible to join Octopus Flux?"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "octopus-tracker-joining",
+      "type": "joining",
+      "tariffs": ["octopus-energy/octopus-tracker"],
+      "requires": [["smart-meter"]],
+      "conditions": [],
+      "sources": [
+        {
+          "page": "octopus-smart-terms",
+          "section": "1.4"
+        },
+        {
+          "page": "octopus-tracker-faqs",
+          "section": "How do I sign up to Tracker?"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "snug-octopus-joining",
+      "type": "joining",
+      "tariffs": ["octopus-energy/snug-octopus"],
+      "requires": [["smart-meter"], ["half-hourly-readings"], ["storage-heaters"]],
+      "conditions": [
+        "A SMETS2 meter controls the storage heaters through its load control switch.",
+        "The person joining lives in the home, and the account is in their name."
+      ],
+      "sources": [
+        {
+          "page": "octopus-smart-terms",
+          "section": "1.4 and 1.5"
+        },
+        {
+          "page": "octopus-smart-terms",
+          "section": "2.13.3 and 2.13.6"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "octopus-scoot-joining",
+      "type": "joining",
+      "tariffs": ["octopus-energy/octopus-scoot"],
+      "requires": [["smart-meter"], ["half-hourly-readings"], ["mobility-scooter-or-wheelchair"]],
+      "conditions": [
+        "Someone in the home is on the Priority Services Register for a physical impairment.",
+        "The scooter or wheelchair is charged at home."
+      ],
+      "sources": [
+        {
+          "page": "octopus-smart-terms",
+          "section": "1.4 and 1.5"
+        },
+        {
+          "page": "octopus-smart-terms",
+          "section": "2.19.3 and 2.19.4"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "octopus-power-pack-joining",
+      "type": "joining",
+      "tariffs": ["octopus-energy/octopus-power-pack"],
+      "requires": [["smart-meter"], ["electric-vehicle"], ["ev-charger"], ["export-meter"]],
+      "conditions": [
+        "The car and charger are ones that Octopus supports.",
+        "The network operator allows an export of at least 5 kW.",
+        "The car uses no more than 210 kWh a month, and is plugged in at least 20 times a month for 12 hours each time.",
+        "The household also has another Octopus import tariff, but not Agile, Tracker or an Intelligent tariff."
+      ],
+      "sources": [
+        {
+          "page": "octopus-smart-terms",
+          "section": "2.9.1 and 2.9.2"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "outgoing-octopus-joining",
+      "type": "joining",
+      "tariffs": [
+        "octopus-energy/outgoing-octopus",
+        "octopus-energy/agile-outgoing-octopus",
+        "octopus-energy/prime-outgoing-octopus"
+      ],
+      "requires": [
+        ["smart-meter"],
+        ["half-hourly-readings"],
+        ["solar", "other-generation"],
+        ["export-meter"],
+        ["no-feed-in-tariff-export"]
+      ],
+      "conditions": [
+        "The household's import tariff is one that can be combined with this export tariff.",
+        "The system has an MCS, Flexi-Orb or equivalent certificate, or Octopus accepts other evidence.",
+        "The network operator has approved the system."
+      ],
+      "sources": [
+        {
+          "page": "octopus-export-terms",
+          "section": "5.1 to 5.9"
+        },
+        {
+          "page": "octopus-outgoing",
+          "section": "Good to know"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "goelectric-joining",
+      "type": "joining",
+      "tariffs": ["edf/goelectric"],
+      "requires": [
+        ["smart-meter"],
+        ["half-hourly-readings"],
+        ["direct-debit"],
+        ["electric-vehicle"]
+      ],
+      "conditions": [
+        "EDF is the only company that provides flexibility services for the car and home."
+      ],
+      "sources": [
+        {
+          "page": "edf-eligibility",
+          "section": "GoElectric"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "pod-power-joining",
+      "type": "joining",
+      "tariffs": ["edf/pod-power"],
+      "requires": [
+        ["smart-meter"],
+        ["half-hourly-readings"],
+        ["direct-debit"],
+        ["electric-vehicle"],
+        ["ev-charger"]
+      ],
+      "conditions": ["The charger was bought from Pod Point."],
+      "sources": [
+        {
+          "page": "edf-eligibility",
+          "section": "Pod Power"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "pod-plug-and-power-joining",
+      "type": "joining",
+      "tariffs": ["edf/pod-plug-and-power"],
+      "requires": [
+        ["smart-meter"],
+        ["half-hourly-readings"],
+        ["direct-debit"],
+        ["electric-vehicle"]
+      ],
+      "conditions": [
+        "The household is buying a Pod Point charger as part of the offer.",
+        "The home has off-street parking, and Wi-Fi or a SIM router.",
+        "A tenant has the landlord's permission."
+      ],
+      "sources": [
+        {
+          "page": "edf-eligibility",
+          "section": "Pod Plug & Power"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "engage-ev-joining",
+      "type": "joining",
+      "tariffs": ["edf/engage-ev"],
+      "requires": [
+        ["smart-meter"],
+        ["half-hourly-readings"],
+        ["direct-debit"],
+        ["electric-vehicle"]
+      ],
+      "conditions": [
+        "The person joining works for EDF or one of its listed companies.",
+        "EDF is the only company that provides flexibility services for the car and home."
+      ],
+      "sources": [
+        {
+          "page": "edf-eligibility",
+          "section": "Engage EV"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "freephase-dynamic-joining",
+      "type": "joining",
+      "tariffs": ["edf/freephase-dynamic"],
+      "requires": [
+        ["smart-meter"],
+        ["half-hourly-readings"],
+        ["direct-debit"],
+        ["online-account"],
+        ["paperless-billing"]
+      ],
+      "conditions": [
+        "The meter is not a three-phase meter.",
+        "EDF can send messages about the tariff by SMS or WhatsApp."
+      ],
+      "sources": [
+        {
+          "page": "edf-eligibility",
+          "section": "FreePhase Dynamic"
+        },
+        {
+          "page": "edf-freephase",
+          "section": "Three-phase meters"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "freephase-static-joining",
+      "type": "joining",
+      "tariffs": ["edf/freephase-static"],
+      "requires": [
+        ["smart-meter"],
+        ["half-hourly-readings"],
+        ["direct-debit"],
+        ["paperless-billing"]
+      ],
+      "conditions": [
+        "The meter is not a three-phase meter.",
+        "EDF can send messages about the tariff by SMS or WhatsApp."
+      ],
+      "sources": [
+        {
+          "page": "edf-eligibility",
+          "section": "FreePhase Static"
+        },
+        {
+          "page": "edf-freephase",
+          "section": "Three-phase meters"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "heat-pump-tracker-joining",
+      "type": "joining",
+      "tariffs": ["edf/heat-pump-tracker"],
+      "requires": [["smart-meter"], ["half-hourly-readings"], ["direct-debit"], ["heat-pump"]],
+      "conditions": ["It is an air source heat pump, used to heat the home."],
+      "sources": [
+        {
+          "page": "edf-eligibility",
+          "section": "Heat Pump Tracker"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "heat-pump-and-save-tracker-joining",
+      "type": "joining",
+      "tariffs": ["edf/heat-pump-and-save-tracker"],
+      "requires": [["smart-meter"], ["half-hourly-readings"], ["direct-debit"], ["heat-pump"]],
+      "conditions": [
+        "The household agreed to buy an air source heat pump from EDF Heat Pumps, and paid a deposit, between 1 April and 30 September 2025.",
+        "The heat pump was installed by 31 December 2025."
+      ],
+      "sources": [
+        {
+          "page": "edf-eligibility",
+          "section": "Heat Pump and Save Tracker"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "next-drive-joining",
+      "type": "joining",
+      "tariffs": ["eon-next/next-drive"],
+      "requires": [
+        ["smart-meter"],
+        ["half-hourly-readings"],
+        ["direct-debit"],
+        ["online-account"],
+        ["electric-vehicle"]
+      ],
+      "conditions": ["The car is charged at home."],
+      "sources": [
+        {
+          "page": "eon-next-terms",
+          "section": "Next Drive Fixed v38, clause 3"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "next-drive-smart-joining",
+      "type": "joining",
+      "tariffs": ["eon-next/next-drive-smart"],
+      "requires": [
+        ["smart-meter"],
+        ["half-hourly-readings"],
+        ["direct-debit"],
+        ["online-account"],
+        ["electric-vehicle"],
+        ["ev-charger"]
+      ],
+      "conditions": [
+        "The car or its charger is one that E.ON Next supports.",
+        "The car or charger is connected to the E.ON Next Home app within 16 days, and smart charging stays in use."
+      ],
+      "sources": [
+        {
+          "page": "eon-next-terms",
+          "section": "Next Drive Smart from 1 December 2026, clauses 3, 6 and 7"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "next-drive-smart-non-connected-joining",
+      "type": "joining",
+      "tariffs": ["eon-next/next-drive-smart-non-connected"],
+      "requires": [],
+      "conditions": [
+        "Not open to join directly. E.ON Next moves Next Drive Smart customers to it if they do not use smart charging."
+      ],
+      "sources": [
+        {
+          "page": "eon-next-terms",
+          "section": "Next Drive Smart from 1 December 2026, clauses 6 and 7"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "next-pumped-joining",
+      "type": "joining",
+      "tariffs": ["eon-next/next-pumped"],
+      "requires": [
+        ["smart-meter"],
+        ["half-hourly-readings"],
+        ["direct-debit"],
+        ["online-account"],
+        ["heat-pump", "electric-boiler"]
+      ],
+      "conditions": [],
+      "sources": [
+        {
+          "page": "eon-next-terms",
+          "section": "Next Pumped from 1 October 2026, clause 4"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "next-optimise-joining",
+      "type": "joining",
+      "tariffs": ["eon-next/next-optimise"],
+      "requires": [
+        ["smart-meter"],
+        ["half-hourly-readings"],
+        ["direct-debit"],
+        ["online-account"],
+        ["solar"],
+        ["battery"],
+        ["export-meter"],
+        ["no-feed-in-tariff-export"]
+      ],
+      "conditions": [
+        "The meter is a SMETS2 meter.",
+        "The solar panels and battery have an MCS or equivalent certificate.",
+        "The household has a phone that can run the Next Optimise app.",
+        "No other company controls the battery."
+      ],
+      "sources": [
+        {
+          "page": "eon-next-terms",
+          "section": "Next Optimise v3, clause 3"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "next-smart-saver-joining",
+      "type": "joining",
+      "tariffs": ["eon-next/next-smart-saver"],
+      "requires": [["smart-meter"], ["half-hourly-readings"], ["direct-debit"], ["online-account"]],
+      "conditions": [
+        "The home's heating and hot water do not depend on an Economy 7 supply through a SMETS1 meter.",
+        "The household is not in another flexibility scheme."
+      ],
+      "sources": [
+        {
+          "page": "eon-next-terms",
+          "section": "Next Smart Saver from 1 October 2026, clause 3"
+        },
+        {
+          "page": "eon-next-smart-saver",
+          "section": "Frequently asked questions"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "next-battery-boost-joining",
+      "type": "joining",
+      "tariffs": ["eon-next/next-battery-boost"],
+      "requires": [
+        ["smart-meter"],
+        ["half-hourly-readings"],
+        ["direct-debit"],
+        ["online-account"],
+        ["battery"],
+        ["export-meter"]
+      ],
+      "conditions": [
+        "The battery is an E.ON Next Battery Storage System, and E.ON Next can control it.",
+        "The home is in an area that E.ON Next has chosen for the offer.",
+        "The household owns the home."
+      ],
+      "sources": [
+        {
+          "page": "eon-next-terms",
+          "section": "Next Battery Boost, clause 2"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "next-export-premium-joining",
+      "type": "joining",
+      "tariffs": ["eon-next/next-export-premium"],
+      "requires": [
+        ["smart-meter"],
+        ["half-hourly-readings"],
+        ["export-meter"],
+        ["solar", "battery"]
+      ],
+      "conditions": [
+        "E.ON Installation Services installed the solar panels or battery. Installations before 10 November 2025 may get an earlier rate.",
+        "The system is no larger than 15 kW.",
+        "The home has not had this tariff before."
+      ],
+      "sources": [
+        {
+          "page": "eon-next-export",
+          "section": "Next Export Premium v3"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "next-export-exclusive-joining",
+      "type": "joining",
+      "tariffs": ["eon-next/next-export-exclusive"],
+      "requires": [
+        ["smart-meter"],
+        ["half-hourly-readings"],
+        ["export-meter"],
+        ["solar", "other-generation"]
+      ],
+      "conditions": [
+        "E.ON Next supplies the home's electricity, and not on a time of use tariff such as Next Drive, Next Smart Saver or Next Pumped.",
+        "The system is no larger than 15 kW."
+      ],
+      "sources": [
+        {
+          "page": "eon-next-export",
+          "section": "Next Export Exclusive v3"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "next-flex-export-joining",
+      "type": "joining",
+      "tariffs": ["eon-next/next-flex-export"],
+      "requires": [
+        ["smart-meter"],
+        ["half-hourly-readings"],
+        ["export-meter"],
+        ["solar", "other-generation"]
+      ],
+      "conditions": ["The system is no larger than 5 MW."],
+      "sources": [
+        {
+          "page": "eon-next-export",
+          "section": "Next Flex Export v1"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "sainsburys-ev-joining",
+      "type": "joining",
+      "tariffs": ["sainsburys-energy/sainsburys-ev"],
+      "requires": [
+        ["smart-meter"],
+        ["half-hourly-readings"],
+        ["direct-debit"],
+        ["online-account"],
+        ["electric-vehicle", "battery"]
+      ],
+      "conditions": [],
+      "sources": [
+        {
+          "page": "sainsburys-ev-terms",
+          "section": "3, from 8 December 2025"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "agile-octopus-ceiling",
+      "type": "price-ceiling",
+      "tariffs": ["octopus-energy/agile-octopus"],
+      "ceilings": [
+        {
+          "fuel": "electricity",
+          "pencePerKwh": 100,
+          "vat": "not-stated"
+        }
+      ],
+      "sources": [
+        {
+          "page": "octopus-agile",
+          "section": "Price Cap Protect"
+        },
+        {
+          "page": "octopus-smart-terms",
+          "section": "2.2.3"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "octopus-tracker-ceiling",
+      "type": "price-ceiling",
+      "tariffs": ["octopus-energy/octopus-tracker"],
+      "ceilings": [
+        {
+          "fuel": "electricity",
+          "pencePerKwh": 100,
+          "vat": "not-stated"
+        },
+        {
+          "fuel": "gas",
+          "pencePerKwh": 30,
+          "vat": "not-stated"
+        }
+      ],
+      "sources": [
+        {
+          "page": "octopus-tracker-faqs",
+          "section": "Will I be exposed to unreasonable risks of volatile prices?"
+        },
+        {
+          "page": "octopus-smart-terms",
+          "section": "2.8.4"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "freephase-dynamic-ceiling",
+      "type": "price-ceiling",
+      "tariffs": ["edf/freephase-dynamic"],
+      "ceilings": [
+        {
+          "fuel": "electricity",
+          "pencePerKwh": 75,
+          "vat": "included"
+        }
+      ],
+      "sources": [
+        {
+          "page": "edf-eligibility",
+          "section": "FreePhase Dynamic"
+        },
+        {
+          "page": "edf-freephase",
+          "section": "Price cap"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "octopus-smart-minimum-stay",
+      "type": "minimum-stay",
+      "tariffs": [
+        "octopus-energy/octopus-go",
+        "octopus-energy/agile-octopus",
+        "octopus-energy/intelligent-octopus-go",
+        "octopus-energy/intelligent-octopus-flux",
+        "octopus-energy/cosy-octopus",
+        "octopus-energy/octopus-flux",
+        "octopus-energy/octopus-tracker",
+        "octopus-energy/snug-octopus",
+        "octopus-energy/octopus-scoot"
+      ],
+      "days": 30,
+      "sources": [
+        {
+          "page": "octopus-smart-terms",
+          "section": "1.3"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "octopus-smart-rejoin-wait",
+      "type": "rejoin-wait",
+      "tariffs": [
+        "octopus-energy/octopus-go",
+        "octopus-energy/agile-octopus",
+        "octopus-energy/intelligent-octopus-go",
+        "octopus-energy/intelligent-octopus-flux",
+        "octopus-energy/cosy-octopus",
+        "octopus-energy/octopus-flux",
+        "octopus-energy/octopus-tracker",
+        "octopus-energy/snug-octopus",
+        "octopus-energy/octopus-scoot"
+      ],
+      "wait": {
+        "days": 30
+      },
+      "blocks": "all-listed",
+      "freeDaysBeforeTermEnd": null,
+      "sources": [
+        {
+          "page": "octopus-smart-terms",
+          "section": "1.3"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "octopus-tracker-rejoin-wait",
+      "type": "rejoin-wait",
+      "tariffs": ["octopus-energy/octopus-tracker"],
+      "wait": {
+        "months": 9
+      },
+      "blocks": "same-tariff",
+      "freeDaysBeforeTermEnd": 49,
+      "sources": [
+        {
+          "page": "octopus-smart-terms",
+          "section": "2.8.6"
+        },
+        {
+          "page": "octopus-tracker-faqs",
+          "section": "Is Tracker a fixed tariff?"
+        },
+        {
+          "page": "octopus-tracker-blog",
+          "section": "Exit fees"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    },
+    {
+      "id": "freephase-dynamic-rejoin-wait",
+      "type": "rejoin-wait",
+      "tariffs": ["edf/freephase-dynamic"],
+      "wait": {
+        "months": 9
+      },
+      "blocks": "same-tariff",
+      "freeDaysBeforeTermEnd": null,
+      "sources": [
+        {
+          "page": "edf-eligibility",
+          "section": "FreePhase Dynamic"
+        },
+        {
+          "page": "edf-freephase",
+          "section": "Do I pay any exit fees if I want to leave my FreePhase tariff early?"
+        }
+      ],
+      "checkedOn": "2026-12-25"
+    }
+  ]
+}
