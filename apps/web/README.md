@@ -9,13 +9,25 @@ The [design system page](http://localhost:4321/tariff-beacon/design-system/) sho
 | Part                                                | Use it for                                                                 |
 | --------------------------------------------------- | -------------------------------------------------------------------------- |
 | [`Layout`](src/layouts/Layout.astro)                | Every page: title, header, navigation, footer and theme                    |
-| [`Price`](src/components/Price.astro)               | One price, with its unit and VAT                                           |
-| [`RateSource`](src/components/RateSource.astro)     | The label, source and last update of a rate, or of a table from one source |
-| [`StatusLabel`](src/components/StatusLabel.astro)   | Live, Estimate, Community or Out of date                                   |
+| [`Price`](src/components/Price.tsx)                 | One price, with its unit and VAT                                           |
+| [`RateSource`](src/components/RateSource.tsx)       | The label, source and last update of a rate, or of a table from one source |
+| [`StatusLabel`](src/components/StatusLabel.tsx)     | Live, Estimate, Community or Out of date                                   |
 | [`Notice`](src/components/Notice.astro)             | Something is missing, out of date or broken. Say why, and what to do next  |
 | [`Loading`](src/components/Loading.astro)           | Content that is on its way                                                 |
 | [`RegionFinder`](src/components/RegionFinder.astro) | Finding a region by postcode, or from the full list                        |
 | [`SavedRegion`](src/components/SavedRegion.astro)   | A link to the region saved in this browser                                 |
+| [`Overview`](src/overview/Overview.tsx)             | The prices on a region page                                                |
+
+Parts that change while a page is open are [Preact](https://preactjs.com/) components, in `.tsx` files. In an Astro page, give `RateSource` and `Overview` `client:load`, or they stay as they were when the site was built.
+
+## Rates
+
+The build reads rates from `published/` in the repository root, or from the folder in `DATA_DIR`. Without one, region pages show only the price cap. To fill it, run `npm run collect -- --data "$PWD/published"`. This makes thousands of requests to suppliers, so keep the result and use it again.
+
+- [`load.ts`](src/overview/load.ts) picks the rates for a region while the site is built.
+- [`view.ts`](src/overview/view.ts) works out what applies now. It also runs in the browser, so "today" stays right in a page that was built or opened earlier.
+- **The browser gets only types from the other packages.** Anything else would add the Zod library to every page.
+- **A supplier's standard variable tariff is found by name**, from the list in `load.ts`. Update it if a supplier renames the tariff.
 
 ## Rules
 
