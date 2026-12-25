@@ -53,6 +53,7 @@ Without `--data`, nothing is saved. The command lists what was left out and what
 - **Records:** one for each region, payment method and price period, including price changes that are already announced.
 - **Time-of-use hours** are worked out from the unit rates. A tariff whose hours differ between days fails instead of being published with the wrong hours.
 - **Half-hourly and daily tariffs** get one record for each day.
+- **Time-of-use hours** must be the same every day. If a supplier changes them, the tariff fails and keeps its old data until the new hours have been the same for 7 days.
 - **Fixed tariffs** with no listed price change are read in full for one region. The other regions use the prices in the product details.
 - **Overlapping standing charges:** the later one starts on time and ends the earlier one. Overlapping unit rates fail.
 
@@ -123,7 +124,7 @@ The result is the record that applied at that moment, or null if none is stored.
 - **Overlaps:** if two records cover the same moment, the one that started later is right.
 - **No longer listed:** `unlistedOn` is the date a source stopped listing a price that had no end. The price is kept, because existing customers may still pay it.
 - **Cancelled changes:** an announced price that is withdrawn before it starts is removed.
-- **Corrections:** if a source changes a price for the same start time, the new one replaces it. Git keeps the old version.
+- **Corrections:** if a source changes a price for the same start time, or replaces it with one that starts earlier and is still valid at that time, the new one replaces it. Git keeps the old version.
 
 #### Tariff versions
 
