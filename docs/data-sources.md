@@ -11,6 +11,7 @@ Where our data comes from, what each source allows, and how we use it. Reviewed 
 | [Octopus Energy API](#supplier-apis)           | Octopus, Co-op Energy and London Power rates, and postcode lookup | No API reuse terms found                   | Use prices only, and ask for confirmation |
 | [EDF API](#supplier-apis)                      | EDF rates                                                         | No API reuse terms found                   | Use prices only, and ask for confirmation |
 | [E.ON Next API](#supplier-apis)                | E.ON Next and Sainsbury's Energy rates                            | No API reuse terms found                   | Use prices only, and ask for confirmation |
+| [Supplier websites](#supplier-websites)        | Tariff rules                                                      | Reuse restricted or not stated             | Facts in our own words, with a link       |
 | [Ofgem](#ofgem)                                | Price cap                                                         | Open Government Licence                    | Use with attribution                      |
 | [Retail Energy Code APIs](#retail-energy-code) | Other suppliers, from February 2027                               | Open to anyone, but no reuse licence found | Confirm before the first collector ships  |
 | [NESO](#neso)                                  | Network boundaries, to check the postcode lookup                  | NESO Open Data Licence                     | Use with attribution                      |
@@ -50,6 +51,12 @@ A new source needs a row in this file before its collector is merged.
 | E.ON Next      | Not yet |        |
 
 The postcode lookup sends a visitor's postcode to Octopus. See the [privacy notes](../packages/regions/README.md#privacy).
+
+## Supplier websites
+
+The [tariff rules](../packages/rules/README.md) come from the suppliers' own terms and tariff pages, read on 25 December 2026. Each rule names its page and section, and the pages are listed in [`rules.json`](../packages/rules/data/rules.json).
+
+**Position:** record facts, such as "30 days", in our own words and link to the page. Never copy the terms themselves. The pages are read again at each review, and no scheduled job collects them.
 
 ## Ofgem
 
