@@ -47,6 +47,23 @@ function find(tariffs: readonly KrakenTariff[], code: string): KrakenTariff {
   return tariff;
 }
 
+describe("past products", () => {
+  test("are asked for by date, and one can be found by its code", async () => {
+    reply("#1", { ...fixture("products-page-1"), next: null, count: 2 });
+    await client.listProducts(new Date("2026-07-01T00:00:00Z")).catch(() => undefined);
+    expect(requests[0]?.searchParams.get("available_at")).toBe("2026-07-01T00:00:00.000Z");
+
+    // The detail response has the same facts as the list, apart from the direction.
+    const [listed] = fixture("products-page-2").results as Json[];
+    const detail = { ...listed, direction: undefined };
+    reply("OLD/", { ...detail, code: "OLD", tariffs_active_at: "2026-07-01T00:00:00Z" });
+    expect(await client.findProduct("OLD")).toMatchObject({ code: "OLD", direction: "import" });
+
+    await client.getProduct("OLD", new Date("2026-07-01T00:00:00Z")).catch(() => undefined);
+    expect(requests.at(-1)?.searchParams.get("tariffs_active_at")).toBe("2026-07-01T00:00:00.000Z");
+  });
+});
+
 describe("listing products", () => {
   test("reads every page from the configured host", async () => {
     reply("#1", fixture("products-page-1"));
