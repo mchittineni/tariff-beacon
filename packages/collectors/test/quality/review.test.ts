@@ -112,6 +112,15 @@ describe("price moves", () => {
     expect(getChecks(review(withRate(13), { previous: withRate(26.6) }))).toEqual(["price-move"]);
   });
 
+  test("holds back a sudden change that starts before the published price", () => {
+    const previous = startingOn(withRate(25), "2026-12-10T00:00:00Z");
+    const early = (value: number) => startingOn(withRate(value), "2026-12-05T00:00:00Z");
+    const result = review(early(90), { previous });
+    expect(getChecks(result)).toEqual(["price-move"]);
+    expect(result.held[0]?.problems[0]?.message).toContain("25p to 90p");
+    expect(review(early(26), { previous }).held).toEqual([]);
+  });
+
   test("checks a future price against the current one, even on the first run", () => {
     const tariffs = [...withRate(26.6), ...startingOn(withRate(60), "2027-01-01T00:00:00Z")];
     expect(getChecks(review(tariffs))).toEqual(["price-move"]);
