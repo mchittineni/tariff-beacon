@@ -125,6 +125,32 @@ The result is the record that applied at that moment, or null if none is stored.
 - **Cancelled changes:** an announced price that is withdrawn before it starts is removed.
 - **Corrections:** if a source changes a price for the same start time, the new one replaces it. Git keeps the old version.
 
+#### Tariff versions
+
+Suppliers often replace a tariff with a new version that has its own code. `getFamilyId` gives all versions the same ID, such as `octopus-tracker`, and `findSeries` joins them into one series:
+
+```ts
+const { segments, versions } = await createHistoryStore("published").findSeries(
+  "octopus",
+  "octopus-tracker",
+  {
+    fuel: "electricity",
+    direction: "import",
+    region: "_C",
+    paymentMethod: "direct-debit",
+    rateType: "daily"
+  },
+  { from: new Date("2025-12-25T00:00Z"), to: new Date("2026-12-25T00:00Z") }
+);
+```
+
+- **Which version counts:** the one that went on sale last. Versions overlap, because customers stay on old ones and new ones can publish prices before they go on sale.
+- **Version changes:** `isVersionChange` marks the first segment of each new version. `versions` lists every code with its dates.
+- **One exact version:** use `find` with its code.
+- **Between versions:** the last version's price continues until the next one goes on sale. Compare with `soldTo` to see if anyone could still join.
+- **Gaps:** a gap between segments means no price is stored for that time.
+- **How versions are matched:** by name, without the version number or month. Codes are less reliable, because `IOG-SMB-VAR` was used for two tariffs at once. If a supplier renames a tariff, a new series starts.
+
 #### Add past prices
 
 ```sh
@@ -133,7 +159,15 @@ npm run collect -- --data "$PWD/published" --backfill 2026-01-01
 
 You can also choose `backfill` when you start the "Refresh rates" workflow by hand. It adds prices that have already ended, and never changes stored ones. It checks only the price range, because real past changes can be large.
 
-Only products that are listed now can be read, so older versions of a tariff are not included.
+This reads only products on sale now. To include old versions, choose one tariff:
+
+```sh
+npm run collect -- --data "$PWD/published" --backfill 2025-12-25 --tariff octopus/octopus-tracker
+```
+
+The value is the source and the [family](#tariff-versions). It checks what was on sale on each day, so a year takes at least 365 requests. Octopus lists only the current Tracker version, so the older codes are in `src/octopus.ts`.
+
+Daily runs do not follow old versions. Run the backfill again to update them for customers who are still on one.
 
 #### Size and retention
 
