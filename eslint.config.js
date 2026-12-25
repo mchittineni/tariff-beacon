@@ -20,6 +20,10 @@ export default defineConfig(
     }
   },
   {
+    files: ["apps/web/src/service-worker.js"],
+    languageOptions: { globals: globals.serviceworker }
+  },
+  {
     // This package handles postcodes, which must never be logged.
     files: ["packages/regions/src/**/*.ts"],
     rules: { "no-console": "error" }
