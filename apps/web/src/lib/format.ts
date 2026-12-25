@@ -34,3 +34,28 @@ export function pickPrice(price: Price, vat: Vat): { pence: number; vat: Vat } {
   if (excVat !== null) return { pence: excVat, vat: "excluded" };
   return { pence: incVat, vat: "included" };
 }
+
+const parts = (options: Intl.DateTimeFormatOptions, locale = "en-GB") =>
+  new Intl.DateTimeFormat(locale, { timeZone: "Europe/London", ...options });
+const isoDate = parts({ year: "numeric", month: "2-digit", day: "2-digit" }, "en-CA");
+const longDate = parts({ year: "numeric", month: "long", day: "numeric" });
+const clock = parts({ hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+const pounds = new Intl.NumberFormat("en-GB", {
+  style: "currency",
+  currency: "GBP",
+  maximumFractionDigits: 0
+});
+
+/** The UK date at an instant, such as "2026-12-25". */
+export const getUkDate = (instant: Date): string => isoDate.format(instant);
+
+/** Formats a UK date or an instant, such as "25 December 2026". */
+export const formatDate = (date: string): string => longDate.format(new Date(date));
+
+/** Formats the UK time of an instant, such as "16:30". */
+export const formatClock = (instant: string): string => clock.format(new Date(instant));
+
+export const isUkMidnight = (instant: string): boolean => formatClock(instant) === "00:00";
+
+/** Formats pence as whole pounds, such as "£1,234". */
+export const formatPounds = (pence: number): string => pounds.format(pence / 100);
