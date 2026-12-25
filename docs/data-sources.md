@@ -44,11 +44,11 @@ A new source needs a row in this file before its collector is merged.
 
 **Position:** continue building with prices only. Ask each supplier to confirm before the public launch, and record the answers here.
 
-| Supplier       | Asked   | Answer |
-| -------------- | ------- | ------ |
-| Octopus Energy | Not yet |        |
-| EDF            | Not yet |        |
-| E.ON Next      | Not yet |        |
+| Supplier       | Asked            | Answer                                                              |
+| -------------- | ---------------- | ------------------------------------------------------------------- |
+| Octopus Energy | 25 December 2026 | Waiting                                                             |
+| EDF            | 25 December 2026 | Waiting. The first reply was a standard request for account details |
+| E.ON Next      | 25 December 2026 | Waiting                                                             |
 
 The postcode lookup sends a visitor's postcode to Octopus. See the [privacy notes](../packages/regions/README.md#privacy).
 
