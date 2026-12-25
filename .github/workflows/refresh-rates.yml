@@ -18,6 +18,9 @@ on:
       since:
         description: For a backfill, the first date to add, such as 2026-01-01
         type: string
+      tariff:
+        description: For a backfill, one tariff with all its old versions, such as octopus/octopus-tracker
+        type: string
 
 permissions:
   contents: write
@@ -55,11 +58,12 @@ jobs:
         timeout-minutes: 20
         env:
           SINCE: ${{ inputs.since }}
+          TARIFF: ${{ inputs.tariff }}
         run: |
           options=(--data "$DATA_DIR" --report "$REPORT")
           case "$MODE" in
             next-day) options+=(--next-day) ;;
-            backfill) options+=(--backfill "$SINCE") ;;
+            backfill) options+=(--backfill "$SINCE" --tariff "$TARIFF") ;;
           esac
           npm run collect -- "${options[@]}"
       - name: Publish
