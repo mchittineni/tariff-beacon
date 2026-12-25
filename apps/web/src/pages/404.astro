@@ -1,0 +1,16 @@
+---
+import Notice from "../components/Notice.astro";
+import Layout from "../layouts/Layout.astro";
+import { pagePath } from "../lib/site.ts";
+---
+
+<Layout title="Page not found" description="This page does not exist." isUnlisted>
+  <div class="stack">
+    <h1>Page not found</h1>
+    <Notice kind="error" title="There is no page at this address">
+      <p>
+        Check the address, or <a href={pagePath()}>go to the home page</a>.
+      </p>
+    </Notice>
+  </div>
+</Layout>

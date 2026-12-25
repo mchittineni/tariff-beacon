@@ -1,25 +1,73 @@
 ---
-const title = "Tariff Beacon";
-const description = "Open-source tracker for UK energy tariffs.";
-const repo = "https://github.com/mchittineni/tariff-beacon";
+import Notice from "../components/Notice.astro";
+import StatusLabel from "../components/StatusLabel.astro";
+import Layout from "../layouts/Layout.astro";
+import { REPO_URL } from "../lib/site.ts";
 ---
 
-<!doctype html>
-<html lang="en-GB">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
-    <title>{title}</title>
-  </head>
-  <body>
-    <main>
-      <h1>{title}</h1>
-      <p>{description}</p>
+<Layout description="Open-source tracker for UK energy tariffs, with rates from several suppliers.">
+  <div class="stack">
+    <h1>UK energy tariffs, side by side</h1>
+    <p>
+      Tariff Beacon collects gas and electricity rates from several suppliers, so that you can
+      compare them for your region and your home.
+    </p>
+    <Notice kind="empty" title="No rates to show yet">
       <p>
-        This project is at an early stage and does not show any rates yet. Follow the{" "}
-        <a href={`${repo}/blob/main/ROADMAP.md`}>roadmap</a>.
+        We have asked suppliers to confirm that we can publish their prices. You can follow progress
+        on the <a href={`${REPO_URL}/blob/main/ROADMAP.md`}>roadmap</a>.
       </p>
-    </main>
-  </body>
-</html>
+    </Notice>
+  </div>
+
+  <section class="section stack">
+    <h2>How rates will be labelled</h2>
+    <p>Every rate will show where it came from and when it was last updated.</p>
+    <dl>
+      <div>
+        <dt>
+          <StatusLabel status="live" />
+        </dt>
+        <dd>Read from the supplier's own price data.</dd>
+      </div>
+      <div>
+        <dt>
+          <StatusLabel status="cap-estimate" />
+        </dt>
+        <dd>Based on Ofgem's price cap, because the supplier's own price is not available.</dd>
+      </div>
+      <div>
+        <dt>
+          <StatusLabel status="community" />
+        </dt>
+        <dd>Sent in by a member of the public, with a link to the source.</dd>
+      </div>
+      <div>
+        <dt>
+          <StatusLabel status="stale" />
+        </dt>
+        <dd>Not updated for more than a day and a half, so the price may have changed.</dd>
+      </div>
+    </dl>
+  </section>
+</Layout>
+
+<style>
+  dl {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  dl > div {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-3);
+  }
+
+  @media (max-width: 30rem) {
+    dl > div {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
