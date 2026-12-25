@@ -1,10 +1,9 @@
 import { readdir } from "node:fs/promises";
 import { join } from "node:path";
-import type { Tariff } from "@tariff-beacon/schema";
+import { getFamilyId, type Tariff } from "@tariff-beacon/schema";
 import { z } from "zod";
 import { readJson, writeLines } from "../files.ts";
 import { addDays, toUkTime } from "../uk-time.ts";
-import { getFamilyId } from "./families.ts";
 import { findRecord, mergePast, mergePublished, type PriceQuery } from "./merge.ts";
 import { followsMarket, getRecordKey, historyRecordSchema, type HistoryRecord } from "./records.ts";
 import { joinVersions, type FamilySeries, type Period, type SeriesQuery } from "./series.ts";

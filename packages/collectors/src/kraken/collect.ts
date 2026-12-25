@@ -1,6 +1,5 @@
-import type { Tariff } from "@tariff-beacon/schema";
+import { getFamilyId, type Tariff } from "@tariff-beacon/schema";
 import type { CollectorResult, CollectRequest } from "../collector.ts";
-import { getFamilyId } from "../history/families.ts";
 import { startOfUkDay } from "../uk-time.ts";
 import { createKrakenClient, type KrakenClient } from "./client.ts";
 import { convertProduct, getContract, getPricing, type ProductDetails } from "./convert.ts";
