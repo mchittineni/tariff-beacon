@@ -4,6 +4,8 @@ import { isSamePrice, type Segment } from "./segments.ts";
 
 const HALF_HOUR_MS = 30 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
+/** Hours that stay the same for this many days in a row cannot differ at weekends. */
+const STABLE_DAYS = 7;
 const EVERY_DAY = timeWindowSchema.shape.days.element.options;
 
 export type RateShape = "steady" | "daily" | "half-hourly" | "time-of-use";
@@ -127,36 +129,53 @@ function toPeriods(windows: readonly DayWindow[]): Rates {
   };
 }
 
+/** Days in a row with the same hours. A run is a part of it with the same prices too. */
+interface Era {
+  readonly hours: string;
+  readonly runs: { from: number; key: string; windows: DayWindow[] }[];
+  days: number;
+}
+
 /**
  * Finds the hours and prices for each day and joins days that are the same.
+ *
  * Only daily patterns are supported. If hours differ between days, such as at weekends, this throws
- * instead of publishing hours that would be wrong on some days.
+ * instead of publishing hours that would be wrong on some days. New hours are used once they have
+ * been the same for a week. Earlier days that do not fit a pattern are left out.
  */
 export function toTimeOfUseRates(
   segments: readonly Segment<Price>[],
   firstDate: string,
   today: string
 ): Segment<Rates>[] {
-  const runs: { from: number; hours: string; key: string; windows: DayWindow[] }[] = [];
+  const eras: Era[] = [];
   for (let date = firstDate; ; date = addDays(date, 1)) {
     const day = getDay(segments, date);
     if (!day) {
       if (date > today) break;
-      if (runs.length > 0 || date === today) throw new Error(`Rates are missing on ${date}`);
+      if (eras.length > 0 || date === today) throw new Error(`Rates are missing on ${date}`);
       continue;
     }
     const windows = toDayWindows(day);
-    const key = JSON.stringify(windows);
-    if (runs.at(-1)?.key === key) continue;
     const hours = windows.map(({ from, to }) => `${from}-${to}`).join(" ");
-    runs.push({ from: startOfUkDay(date), hours, key, windows });
+    let era = eras.at(-1);
+    if (era?.hours !== hours) {
+      era = { hours, runs: [], days: 0 };
+      eras.push(era);
+    }
+    era.days += 1;
+    const key = JSON.stringify(windows);
+    if (era.runs.at(-1)?.key !== key) era.runs.push({ from: startOfUkDay(date), key, windows });
   }
-  if (new Set(runs.map(({ hours }) => hours)).size > 1) {
-    throw new Error("Time-of-use hours are not the same every day");
-  }
-  return runs.map(({ from, windows }, index) => ({
-    from,
-    to: runs[index + 1]?.from ?? Infinity,
-    value: toPeriods(windows)
-  }));
+
+  const isStable = ({ days }: Era) => eras.length === 1 || days >= STABLE_DAYS;
+  const latest = eras.at(-1);
+  if (latest && !isStable(latest)) throw new Error("Time-of-use hours are not the same every day");
+
+  // Find where each run ends before leaving any out, so that a gap stays a gap.
+  return eras
+    .flatMap((era) => era.runs.map((run) => ({ ...run, isStable: isStable(era) })))
+    .map((run, index, all) => ({ ...run, to: all[index + 1]?.from ?? Infinity }))
+    .filter((run) => run.isStable)
+    .map(({ from, to, windows }) => ({ from, to, value: toPeriods(windows) }));
 }
