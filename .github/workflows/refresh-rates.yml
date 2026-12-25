@@ -3,7 +3,7 @@ name: Refresh rates
 # Collects prices and publishes them on the data branch.
 on:
   schedule:
-    # Everything, once a day.
+    # Everything, once a day. Any schedule except the hourly one below is a full run.
     - cron: "37 5 * * *"
     # Tomorrow's prices. These times are UTC. The collector checks the UK time itself, and does
     # nothing before 16:00 or once it has the prices, so the later runs are retries.
@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      MODE: ${{ inputs.mode || (github.event.schedule == '37 5 * * *' && 'full' || 'next-day') }}
+      MODE: ${{ inputs.mode || (github.event.schedule == '17 15-22 * * *' && 'next-day' || 'full') }}
       DATA_DIR: ${{ github.workspace }}/.published
       REPORT: ${{ github.workspace }}/.report.md
     steps:
@@ -55,6 +55,7 @@ jobs:
           if [ "$MODE" = next-day ]; then options+=(--next-day); fi
           npm run collect -- "${options[@]}"
       - name: Publish
+        id: publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash scripts/data-branch.sh publish
@@ -64,12 +65,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-        run: bash scripts/report-refresh.sh "$REPORT"
+        run: bash scripts/report-refresh.sh report "$REPORT"
       - name: Report a failed run
         if: failure()
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
+          PUBLISHED: ${{ steps.publish.outcome == 'success' }}
         run: |
-          echo "**The run stopped before it finished.** The last good data is still published." > "$REPORT"
-          bash scripts/report-refresh.sh "$REPORT"
+          if [ "$PUBLISHED" = true ]; then
+            message="New data was published, but the problems in it could not be reported."
+          else
+            message="The run stopped before it published anything. The last good data is still published."
+          fi
+          bash scripts/report-refresh.sh failed "$message"
