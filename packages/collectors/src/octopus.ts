@@ -22,5 +22,5 @@ export const octopusSource: KrakenSource = {
 export const octopus: Collector = {
   id: "octopus",
   name: "Octopus Energy, Co-op Energy and London Power",
-  collect: (products) => collectKraken(octopusSource, { products })
+  collect: (request) => collectKraken(octopusSource, request)
 };

@@ -8,10 +8,16 @@ export interface CollectorResult {
   readonly failures: readonly { readonly code: string; readonly error: Error }[];
 }
 
+export interface CollectRequest {
+  /** Collect only the products with these codes. */
+  readonly products?: ReadonlySet<string> | undefined;
+  /** A UK date in the past. Also returns the prices since then, where the source has them. */
+  readonly since?: string | undefined;
+}
+
 /** One data source. Each supplier API gets its own collector. */
 export interface Collector {
   readonly id: string;
   readonly name: string;
-  /** Collects everything, or only the products with these codes. */
-  collect(products?: ReadonlySet<string>): Promise<CollectorResult>;
+  readonly collect: (request?: CollectRequest) => Promise<CollectorResult>;
 }

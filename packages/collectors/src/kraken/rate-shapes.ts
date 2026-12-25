@@ -19,6 +19,14 @@ export function detectShape(segments: readonly Segment<Price>[], isTracker: bool
   return isTracker || singleDays >= 3 ? "daily" : "steady";
 }
 
+/** The given date, or the first whole UK day with prices if the tariff is newer than that. */
+function getFirstDay(segments: readonly Segment<Price>[], date: string): string {
+  const start = segments[0]?.from ?? -Infinity;
+  if (start <= startOfUkDay(date)) return date;
+  const first = toUkTime(start).date;
+  return start === startOfUkDay(first) ? first : addDays(first, 1);
+}
+
 /** The rates within one UK day, or null if they do not cover all of it. */
 function getDay(segments: readonly Segment<Price>[], date: string): Segment<Price>[] | null {
   const start = startOfUkDay(date);
@@ -29,9 +37,12 @@ function getDay(segments: readonly Segment<Price>[], date: string): Segment<Pric
   return day[0]?.from === start && day.at(-1)?.to === end ? day : null;
 }
 
-export function toDailyRates(segments: readonly Segment<Price>[], today: string): Segment<Rates>[] {
+export function toDailyRates(
+  segments: readonly Segment<Price>[],
+  firstDate: string
+): Segment<Rates>[] {
   const days: Segment<Rates>[] = [];
-  for (let date = today; ; date = addDays(date, 1)) {
+  for (let date = getFirstDay(segments, firstDate); ; date = addDays(date, 1)) {
     const [first, ...others] = getDay(segments, date) ?? [];
     if (!first) return days;
     if (others.length > 0) throw new Error(`More than one price on ${date}`);
@@ -44,12 +55,13 @@ export function toDailyRates(segments: readonly Segment<Price>[], today: string)
 /** One entry for each day. The latest day is often published without its last hour. */
 export function toHalfHourlyRates(
   segments: readonly Segment<Price>[],
-  today: string
+  firstDate: string
 ): Segment<Rates>[] {
+  const firstDay = getFirstDay(segments, firstDate);
   const days = new Map<string, Segment<Price>[]>();
   for (const segment of segments) {
     const { date } = toUkTime(segment.from);
-    if (date >= today) days.set(date, [...(days.get(date) ?? []), segment]);
+    if (date >= firstDay) days.set(date, [...(days.get(date) ?? []), segment]);
   }
   return [...days].map(([date, day]) => {
     const from = startOfUkDay(date);
