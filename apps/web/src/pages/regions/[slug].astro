@@ -1,0 +1,51 @@
+---
+import { regions, type Region } from "@tariff-beacon/regions";
+import Notice from "../../components/Notice.astro";
+import RegionFinder from "../../components/RegionFinder.astro";
+import Layout from "../../layouts/Layout.astro";
+import { REPO_URL } from "../../lib/site.ts";
+
+export function getStaticPaths() {
+  return regions.map((region) => ({ params: { slug: region.slug }, props: { region } }));
+}
+
+interface Props {
+  region: Region;
+}
+
+const { region } = Astro.props;
+---
+
+<Layout
+  title={`Energy prices in ${region.name}`}
+  description={`Gas and electricity rates in the ${region.name} electricity region.`}
+>
+  <div class="stack">
+    <h1>Energy prices in {region.name}</h1>
+    <details>
+      <summary>Change region</summary>
+      <RegionFinder current={region.code} />
+    </details>
+    <Notice kind="empty" title="No rates to show yet">
+      <p>
+        We have asked suppliers to confirm that we can publish their prices. You can follow progress
+        on the <a href={`${REPO_URL}/blob/main/ROADMAP.md`}>roadmap</a>.
+      </p>
+    </Notice>
+  </div>
+</Layout>
+
+<style>
+  summary {
+    width: fit-content;
+    padding-block: var(--space-2);
+    color: var(--accent);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  details[open] {
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--line);
+  }
+</style>

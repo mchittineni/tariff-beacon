@@ -1,5 +1,7 @@
 ---
 import Notice from "../components/Notice.astro";
+import RegionFinder from "../components/RegionFinder.astro";
+import SavedRegion from "../components/SavedRegion.astro";
 import StatusLabel from "../components/StatusLabel.astro";
 import Layout from "../layouts/Layout.astro";
 import { REPO_URL } from "../lib/site.ts";
@@ -12,6 +14,7 @@ import { REPO_URL } from "../lib/site.ts";
       Tariff Beacon collects gas and electricity rates from several suppliers, so that you can
       compare them for your region and your home.
     </p>
+    <SavedRegion />
     <Notice kind="empty" title="No rates to show yet">
       <p>
         We have asked suppliers to confirm that we can publish their prices. You can follow progress
@@ -19,6 +22,12 @@ import { REPO_URL } from "../lib/site.ts";
       </p>
     </Notice>
   </div>
+
+  <section class="section stack">
+    <h2>Find your region</h2>
+    <p>Prices depend on where you live. Great Britain has 14 electricity regions.</p>
+    <RegionFinder />
+  </section>
 
   <section class="section stack">
     <h2>How rates will be labelled</h2>
