@@ -1,0 +1,44 @@
+.label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.1em 0.55em;
+  border-radius: 1em;
+  font-size: var(--text-s);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.live {
+  color: var(--live-ink);
+  background: var(--live-fill);
+}
+
+.estimate {
+  color: var(--estimate-ink);
+  background: var(--estimate-fill);
+}
+
+.community {
+  color: var(--community-ink);
+  background: var(--community-fill);
+}
+
+.stale {
+  color: var(--problem-ink);
+  background: var(--problem-fill);
+}
+
+/* Keeps the edge of the label when colours are replaced, as in Windows contrast themes. */
+@media (forced-colors: active) {
+  .label {
+    border: 1px solid;
+  }
+}
