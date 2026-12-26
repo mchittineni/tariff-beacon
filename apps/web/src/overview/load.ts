@@ -209,46 +209,52 @@ function loadFixes({ tariffs, status }: Published, region: RegionCode, today: st
     if (unit.incVat === null || standingCharge.incVat === null) return null;
     return unit.incVat * kwh + standingChargeCost(standingCharge.incVat, 365);
   };
+  const gasOffers = open.filter(({ fuel }) => fuel === "gas");
   const list = open
     .filter(({ fuel }) => fuel === "electricity")
     .flatMap((item): Fix[] => {
       const offer = item.offerId ?? item.sourceId;
-      const { from, to } = item.provenance.effective;
-      const pair = open.find(
-        (other) =>
-          other.fuel === "gas" &&
-          other.brand.id === item.brand.id &&
-          (other.offerId ?? other.sourceId) === offer &&
-          (to === null || Date.parse(other.provenance.effective.from) < Date.parse(to))
-      );
       const electricity = toRate(item);
-      const gas = pair && toRate(pair);
-      if (!electricity || !gas) return [];
-      const costs = [getCost(electricity, typicalUse.electricity), getCost(gas, typicalUse.gas)];
-      if (costs[0] == null || costs[1] == null) return [];
+      if (!electricity) return [];
+      const electricityCost = getCost(electricity, typicalUse.electricity);
+      if (electricityCost === null) return [];
 
-      const periods = [item, pair].flatMap(({ provenance, availability }) => [
-        provenance.effective,
-        ...(availability ? [availability] : [])
-      ]);
-      const ends = periods.flatMap((period) => (period.to ? [Date.parse(period.to)] : []));
-      const start = Math.max(...periods.map((period) => Date.parse(period.from)), Date.parse(from));
-      return [
-        {
-          brand: item.brand.name,
-          name: item.name,
-          source: item.source,
-          electricity,
-          gas,
-          yearlyCost: costs[0] + costs[1],
-          contract: describeContract(item),
-          exitFee: describeExitFee(item),
-          offered: {
-            from: new Date(start).toISOString(),
-            to: ends.length > 0 ? new Date(Math.min(...ends)).toISOString() : null
-          }
-        }
-      ];
+      return gasOffers
+        .filter(
+          (other) => other.brand.id === item.brand.id && (other.offerId ?? other.sourceId) === offer
+        )
+        .flatMap((pair): Fix[] => {
+          const periods = [item, pair].flatMap(({ provenance, availability }) => [
+            provenance.effective,
+            ...(availability ? [availability] : [])
+          ]);
+          const ends = periods.flatMap(({ to }) => (to ? [Date.parse(to)] : []));
+          const start = Math.max(...periods.map(({ from }) => Date.parse(from)));
+          const end = ends.length > 0 ? Math.min(...ends) : null;
+          if (end !== null && start >= end) return [];
+
+          const gas = toRate(pair);
+          if (!gas) return [];
+          const gasCost = getCost(gas, typicalUse.gas);
+          if (gasCost === null) return [];
+
+          return [
+            {
+              brand: item.brand.name,
+              name: item.name,
+              source: item.source,
+              electricity,
+              gas,
+              yearlyCost: electricityCost + gasCost,
+              contract: describeContract(item),
+              exitFee: describeExitFee(item),
+              offered: {
+                from: new Date(start).toISOString(),
+                to: end === null ? null : new Date(end).toISOString()
+              }
+            }
+          ];
+        });
     })
     .sort((a, b) => a.yearlyCost - b.yearlyCost || a.brand.localeCompare(b.brand));
   return { typicalUse, list };
