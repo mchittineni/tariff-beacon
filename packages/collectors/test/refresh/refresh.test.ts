@@ -209,5 +209,8 @@ describe("a next-day refresh", () => {
   test("keeps today's prices for a product that is not listed", async () => {
     const result = await refreshNextDay(createCollector({}), state, EVENING, options);
     expect(result?.tariffs).toEqual(state.tariffs);
+    // An empty partial result is normal here, so it must not add a whole-source
+    // (product: null) attention entry; the pre-existing BAD entry stays as it was.
+    expect(result?.status.attention).toEqual(attention);
   });
 });
