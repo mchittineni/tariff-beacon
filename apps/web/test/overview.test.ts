@@ -234,4 +234,37 @@ describe("cheapest fix", () => {
     expect(names(getOverview(data, NOW))).toEqual(["Fix B"]);
     expect(names(getOverview(data, new Date("2026-12-26T00:00:00Z")))).toEqual(["Fix A"]);
   });
+
+  test.each([
+    { change: "electricity only", electricity: 23, gas: 9 },
+    { change: "gas only", electricity: 25, gas: 8 },
+    { change: "both fuels", electricity: 23, gas: 8 }
+  ])("updates the same fixed offer after a rate change ($change)", async ({ electricity, gas }) => {
+    const start = "2026-10-01T00:00:00Z";
+    const tariffs = fix("Fix A", 25).flatMap((tariff) => {
+      const oldRate = tariff.fuel === "electricity" ? 25 : 9;
+      const newRate = tariff.fuel === "electricity" ? electricity : gas;
+      if (oldRate === newRate) return [tariff];
+      const next = { ...tariff, rates: { type: "single" as const, rate: price(newRate) } };
+      return [during(tariff, start, JANUARY), during(next, JANUARY, null)];
+    });
+    const data = await load([...tariffs, ...fix("Fallback", 26)]);
+
+    expect(getOverview(data, NOW).fixes).toMatchObject([
+      { name: "Fix A", electricity: { unit: price(25) }, gas: { unit: price(9) } }
+    ]);
+    expect(getOverview(data, new Date(JANUARY)).fixes).toMatchObject([
+      { name: "Fix A", electricity: { unit: price(electricity) }, gas: { unit: price(gas) } }
+    ]);
+    expect(data.fixes.list.filter(({ name }) => name === "Fix A")).toHaveLength(2);
+  });
+
+  test("does not pair fuels whose availability has no overlap", async () => {
+    const [electricity, gas] = fix("Fix A", 25);
+    const data = await load([
+      { ...electricity!, availability: { from: "2026-12-01T00:00:00Z", to: JANUARY } },
+      { ...gas!, availability: { from: JANUARY, to: null } }
+    ]);
+    expect(data.fixes.list).toEqual([]);
+  });
 });
