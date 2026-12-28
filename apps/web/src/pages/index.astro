@@ -61,7 +61,10 @@ const hasRates = Object.values(status.sources).some(({ lastSuccessAt }) => lastS
         <dt>
           <StatusLabel status="stale" />
         </dt>
-        <dd>Not updated for more than a day and a half, so the price may have changed.</dd>
+        <dd>
+          Not updated for more than a day and a half, or the last update failed, so the price may
+          have changed.
+        </dd>
       </div>
     </dl>
   </section>
