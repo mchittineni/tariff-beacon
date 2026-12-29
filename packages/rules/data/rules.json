@@ -10,6 +10,7 @@
     "octopus-outgoing": "https://octopus.energy/smart/outgoing/",
     "octopus-tracker-faqs": "https://octopus.energy/tracker-faqs/",
     "octopus-tracker-blog": "https://octopus.energy/blog/tracker-agile-the-iran-war-and-rising-wholesale-prices-what-you-need-to-know/",
+    "octopus-products": "https://api.octopus.energy/v1/products/",
     "edf-eligibility": "https://www.edfenergy.com/eligibilityandfeatures",
     "edf-freephase": "https://www.edfenergy.com/gas-and-electricity/freephase",
     "eon-next-terms": "https://www.eonnext.com/policies/terms-and-conditions",
@@ -741,7 +742,7 @@
         {
           "fuel": "electricity",
           "pencePerKwh": 100,
-          "vat": "not-stated"
+          "vat": "included"
         }
       ],
       "sources": [
@@ -752,9 +753,13 @@
         {
           "page": "octopus-smart-terms",
           "section": "2.2.3"
+        },
+        {
+          "page": "octopus-products",
+          "section": "Agile Octopus description"
         }
       ],
-      "checkedOn": "2026-12-25"
+      "checkedOn": "2026-12-29"
     },
     {
       "id": "octopus-tracker-ceiling",
@@ -764,12 +769,12 @@
         {
           "fuel": "electricity",
           "pencePerKwh": 100,
-          "vat": "not-stated"
+          "vat": "included"
         },
         {
           "fuel": "gas",
           "pencePerKwh": 30,
-          "vat": "not-stated"
+          "vat": "included"
         }
       ],
       "sources": [
@@ -780,9 +785,13 @@
         {
           "page": "octopus-smart-terms",
           "section": "2.8.4"
+        },
+        {
+          "page": "octopus-products",
+          "section": "Octopus Tracker description"
         }
       ],
-      "checkedOn": "2026-12-25"
+      "checkedOn": "2026-12-29"
     },
     {
       "id": "freephase-dynamic-ceiling",

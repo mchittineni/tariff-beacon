@@ -28,7 +28,7 @@ checkMove(history, agileOctopus, "2026-12-25").allowedFrom; // "2026-12-31"
 - **A rule replaces the eligibility in the price data**, because it comes from the supplier's full terms.
 - **Versions count as one tariff.** Fixed and variable Octopus Go are the same tariff in Octopus's terms, so moving between them is not a switch. Tariffs are found by their [name](../schema/src/family.ts), so a renamed tariff needs an update here.
 - **Leaving Tracker near the end of its term** has no nine-month wait. Octopus's terms and FAQs say this about the end of the term, and its blog says it covers the last 49 days. Without a term end date, the full wait is assumed.
-- **VAT on Octopus's ceilings is not stated**, so do not present them as including VAT.
+- **Octopus's ceilings include VAT**, as its product list states for Agile Octopus and Octopus Tracker.
 - **Octopus Power Pack is outside the 30-day rules.** It is added to another tariff instead of replacing it.
 - **Exit fees are not here.** They are in the price data.
 
