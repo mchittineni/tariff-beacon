@@ -39,7 +39,7 @@ const { details, failures } = await client.getProducts(products.map((product) =>
 
 Every request sends the project name and URL, so that suppliers can contact us before blocking us.
 
-The suppliers do not publish a limit, but Octopus Energy blocked us for a long time after a few thousand quick requests on 24 December 2026. By default, the client starts at most five requests a second, with two in progress. Do not raise this, and test with recorded data where you can.
+The suppliers do not publish a limit for these APIs. Octopus Energy told us that its informal safeguards typically allow a few hundred requests a minute, and it blocked us for a long time after a few thousand quick requests on 24 December 2026. By default, the client starts at most five requests a second, with two in progress. That is up to 300 a minute, so do not raise it, and test with recorded data where you can.
 
 ## Running the collectors
 
@@ -82,7 +82,7 @@ If the data is right, add an entry to [`data/approvals.json`](data/approvals.jso
 
 | Run      | When                                     | Collects                                                  |
 | -------- | ---------------------------------------- | --------------------------------------------------------- |
-| Full     | Daily at 05:37 UTC                       | Everything                                                |
+| Full     | Daily at 05:37 UTC                       | Everything from approved suppliers                        |
 | Next-day | Hourly from 16:00 UK time (`--next-day`) | Half-hourly and daily tariffs that lack tomorrow's prices |
 
 - **Late prices:** a next-day run makes no requests once it has the prices, so the later runs act as retries. The next full run reports a tariff that still has no current price.
@@ -93,6 +93,14 @@ If the data is right, add an entry to [`data/approvals.json`](data/approvals.jso
 - **Small changes:** a record that did not change keeps its old `fetchedAt`, so Git stores only new prices.
 
 GitHub can start scheduled runs late or skip them.
+
+#### Approved suppliers
+
+The `data` branch is public, so the workflow uses `--approved-only`. Every run, including a backfill, then reads only the sources in `approvedSources` in [`src/index.ts`](src/index.ts). Now that is only `octopus`.
+
+When a supplier confirms that we can publish its prices, record the answer in [data sources](../../docs/data-sources.md#supplier-apis), then add its ID to the list and to the test. Removing an ID stops new collection, but does not delete what is already on the `data` branch.
+
+Without the option, `npm run collect` reads every supplier. Do not publish that result.
 
 ### Price history
 
