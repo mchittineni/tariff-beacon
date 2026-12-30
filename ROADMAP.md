@@ -2,7 +2,7 @@
 
 Tariff Beacon will track energy tariffs across suppliers and recommend a better deal based on each household's needs.
 
-Status on 25 December 2026: rates can be collected from six brands, and the website has pages for all 14 regions. No rates are published yet, because we are waiting for suppliers to confirm that we can reuse them. The site is not online yet. Progress is tracked in [milestones](https://github.com/mchittineni/tariff-beacon/milestones) and the [live checklist](https://github.com/mchittineni/tariff-beacon/issues/58).
+Status on 30 December 2026: rates can be collected from six brands, and the website has pages for all 14 regions. Octopus Energy has confirmed that we can publish its live prices, and we are waiting for EDF and E.ON Next. No rates are published yet. The site is not online yet. Progress is tracked in [milestones](https://github.com/mchittineni/tariff-beacon/milestones) and the [live checklist](https://github.com/mchittineni/tariff-beacon/issues/58).
 
 ## Principles
 
@@ -13,12 +13,12 @@ Status on 25 December 2026: rates can be collected from six brands, and the webs
 
 ## Where the rates come from
 
-| Source                         | Covers                                                                  | Status on 25 December 2026                                               |
-| ------------------------------ | ----------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Open supplier APIs             | Octopus, Co-op Energy, London Power, EDF, E.ON Next, Sainsbury's Energy | Collected without a key. Not published until suppliers confirm           |
-| Ofgem price cap                | Maximum standard variable rates in 14 regions                           | Loaded up to 31 March 2027. Each new quarter needs a checked import      |
-| Retail Energy Code tariff APIs | Electricity suppliers required to publish, with gas optional            | Go-live set for 18 February 2027; the register holds sample entries only |
-| Community submissions          | Suppliers and gas tariffs with no open source                           | Planned as a labelled stopgap                                            |
+| Source                         | Covers                                                                  | Status on 30 December 2026                                                 |
+| ------------------------------ | ----------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| Open supplier APIs             | Octopus, Co-op Energy, London Power, EDF, E.ON Next, Sainsbury's Energy | Collected without a key. Octopus has confirmed publishing; others have not |
+| Ofgem price cap                | Maximum standard variable rates in 14 regions                           | Loaded up to 31 March 2027. Each new quarter needs a checked import        |
+| Retail Energy Code tariff APIs | Electricity suppliers required to publish, with gas optional            | Go-live set for 18 February 2027; the register holds sample entries only   |
+| Community submissions          | Suppliers and gas tariffs with no open source                           | Planned as a labelled stopgap                                              |
 
 ## Order of work
 
@@ -39,7 +39,7 @@ flowchart LR
 ```
 
 - v0.5 has the only external date. Its research and client ([#32](https://github.com/mchittineni/tariff-beacon/issues/32), [#34](https://github.com/mchittineni/tariff-beacon/issues/34)) can start early against the sample supplier, alongside v0.3 and v0.4.
-- Fix [#121](https://github.com/mchittineni/tariff-beacon/issues/121), [#122](https://github.com/mchittineni/tariff-beacon/issues/122) and [#123](https://github.com/mchittineni/tariff-beacon/issues/123) before scheduled refreshes start again, because they could publish or store a wrong price. The refreshes are off until suppliers reply.
+- Fix [#121](https://github.com/mchittineni/tariff-beacon/issues/121), [#122](https://github.com/mchittineni/tariff-beacon/issues/122) and [#123](https://github.com/mchittineni/tariff-beacon/issues/123) before scheduled refreshes start again, because they could publish or store a wrong price. The refreshes are off. When turned on, they collect only from [approved suppliers](packages/collectors/README.md#approved-suppliers), which is Octopus Energy until the others confirm.
 - The cost engine ([#25](https://github.com/mchittineni/tariff-beacon/issues/25)) depends only on the schema, so it can also start early.
 - Other milestones have an order, not dates.
 
