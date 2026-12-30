@@ -15,6 +15,12 @@ test("the next-day schedule is the same in both places of the workflow", () => {
   expect(schedules).toContain(nextDay?.[1]);
 });
 
+test("every scheduled or manual run collects only approved sources", () => {
+  const workflow = readFileSync(join(root, ".github/workflows/refresh-rates.yml"), "utf8");
+  expect(workflow).toContain("options=(--approved-only ");
+  expect(workflow.match(/npm run collect.*/g)).toEqual(['npm run collect -- "${options[@]}"']);
+});
+
 // The script runs on Linux in the workflow. Windows may not have Bash.
 describe.skipIf(process.platform === "win32")("the tracking issue", () => {
   let folder: string;
