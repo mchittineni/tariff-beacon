@@ -1,6 +1,6 @@
 # Data sources and their terms
 
-Where our data comes from, what each source allows, and how we use it. Reviewed on 24 December 2026.
+Where our data comes from, what each source allows, and how we use it. Reviewed on 24 December 2026, with supplier answers added on 30 December 2026.
 
 > This is a record of what we read and decided. It is not legal advice.
 
@@ -8,7 +8,7 @@ Where our data comes from, what each source allows, and how we use it. Reviewed 
 
 | Source                                         | Used for                                                          | Terms                                      | Position                                  |
 | ---------------------------------------------- | ----------------------------------------------------------------- | ------------------------------------------ | ----------------------------------------- |
-| [Octopus Energy API](#supplier-apis)           | Octopus, Co-op Energy and London Power rates, and postcode lookup | No API reuse terms found                   | Use prices only, and ask for confirmation |
+| [Octopus Energy API](#supplier-apis)           | Octopus, Co-op Energy and London Power rates, and postcode lookup | Publishing live prices confirmed by email  | Use prices only                           |
 | [EDF API](#supplier-apis)                      | EDF rates                                                         | No API reuse terms found                   | Use prices only, and ask for confirmation |
 | [E.ON Next API](#supplier-apis)                | E.ON Next and Sainsbury's Energy rates                            | No API reuse terms found                   | Use prices only, and ask for confirmation |
 | [Supplier websites](#supplier-websites)        | Tariff rules                                                      | Reuse restricted or not stated             | Facts in our own words, with a link       |
@@ -40,13 +40,15 @@ A new source needs a row in this file before its collector is merged.
 
 **What supports our use:** the tariff endpoints are documented and need no login. Octopus also [says](https://octopus.energy/blog/agile-smart-home-diy/) it "made Agile's API public" so customers can use its pricing data.
 
-**What is uncertain:** none of the three clearly permits republishing. Octopus's website terms say "You must not sell, licence, distribute or otherwise make available the content of our website." They do not mention the API, so it is unclear whether they are meant to cover it. A collection of prices may also be protected by [database right](https://www.gov.uk/guidance/sui-generis-database-rights), even though each price is a fact.
+**What Octopus confirmed:** it has no restrictions on publishing its live tariff prices, and encourages it so that people see up-to-date prices. Its REST API has no fixed quota, but informal safeguards typically allow a few hundred requests a minute. Its GraphQL API, which we do not use, has separate limits. The answer did not mention past prices, or Co-op Energy and London Power by name. Octopus Energy is the supplier for both.
 
-**Position:** continue building with prices only. Ask each supplier to confirm before the public launch, and record the answers here.
+**What is uncertain:** the terms we read for EDF and E.ON Next do not clearly permit republishing, and neither has confirmed it. Octopus's website terms say "You must not sell, licence, distribute or otherwise make available the content of our website." They do not mention the API, so we rely on its answer for prices and still copy nothing from its website. A collection of prices may also be protected by [database right](https://www.gov.uk/guidance/sui-generis-database-rights), even though each price is a fact.
+
+**Position:** use prices only. Octopus prices can be published. Do not publish EDF or E.ON Next prices until they confirm. Record the answers here.
 
 | Supplier       | Asked            | Answer                                                              |
 | -------------- | ---------------- | ------------------------------------------------------------------- |
-| Octopus Energy | 25 December 2026 | Waiting                                                             |
+| Octopus Energy | 25 December 2026 | Yes, for live tariff prices. By email, recorded on 30 December 2026 |
 | EDF            | 25 December 2026 | Waiting. The first reply was a standard request for account details |
 | E.ON Next      | 25 December 2026 | Waiting                                                             |
 
