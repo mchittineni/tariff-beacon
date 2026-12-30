@@ -60,7 +60,8 @@ jobs:
           SINCE: ${{ inputs.since }}
           TARIFF: ${{ inputs.tariff }}
         run: |
-          options=(--data "$DATA_DIR" --report "$REPORT")
+          # The data branch is public, so it gets only sources that agreed to it.
+          options=(--approved-only --data "$DATA_DIR" --report "$REPORT")
           case "$MODE" in
             next-day) options+=(--next-day) ;;
             backfill) options+=(--backfill "$SINCE" --tariff "$TARIFF") ;;
