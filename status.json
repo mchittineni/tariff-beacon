@@ -1,0 +1,11 @@
+{
+  "sources": {
+    "octopus": {
+      "name": "Octopus Energy, Co-op Energy and London Power",
+      "lastAttemptAt": "2026-12-31T15:13:53.663Z",
+      "lastSuccessAt": "2026-12-31T15:13:53.663Z",
+      "isStale": false,
+      "attention": []
+    }
+  }
+}
