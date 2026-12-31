@@ -39,7 +39,7 @@ flowchart LR
 ```
 
 - v0.5 has the only external date. Its research and client ([#32](https://github.com/mchittineni/tariff-beacon/issues/32), [#34](https://github.com/mchittineni/tariff-beacon/issues/34)) can start early against the sample supplier, alongside v0.3 and v0.4.
-- Fix [#121](https://github.com/mchittineni/tariff-beacon/issues/121), [#122](https://github.com/mchittineni/tariff-beacon/issues/122) and [#123](https://github.com/mchittineni/tariff-beacon/issues/123) before scheduled refreshes start again, because they could publish or store a wrong price. The refreshes are off. When turned on, they collect only from [approved suppliers](packages/collectors/README.md#approved-suppliers), which is Octopus Energy until the others confirm.
+- [#121](https://github.com/mchittineni/tariff-beacon/issues/121), [#122](https://github.com/mchittineni/tariff-beacon/issues/122) and [#123](https://github.com/mchittineni/tariff-beacon/issues/123) are fixed. When scheduled refreshes run, they collect only from [approved suppliers](packages/collectors/README.md#approved-suppliers), which is Octopus Energy until the others confirm.
 - The cost engine ([#25](https://github.com/mchittineni/tariff-beacon/issues/25)) depends only on the schema, so it can also start early.
 - Other milestones have an order, not dates.
 
@@ -118,15 +118,15 @@ Scheduled collection of up-to-date rates from suppliers with open APIs (Octopus,
 | [#15](https://github.com/mchittineni/tariff-beacon/issues/15) Store rate history                                                                | P2       | #13               | Done   |
 | [#79](https://github.com/mchittineni/tariff-beacon/issues/79) Join tariff versions into one continuous price history                            | P1       | #15, #9, #11      | Done   |
 | [#80](https://github.com/mchittineni/tariff-beacon/issues/80) Record tariff rules that the price APIs leave out                                 | P1       | #4                | Done   |
-| [#121](https://github.com/mchittineni/tariff-beacon/issues/121) A change of off-peak hours blocks a tariff for months                           | P1       | None              | To do  |
-| [#122](https://github.com/mchittineni/tariff-beacon/issues/122) History keeps a wrong price after a supplier corrects it                        | P1       | None              | To do  |
-| [#123](https://github.com/mchittineni/tariff-beacon/issues/123) The price-move check misses a price with an earlier start date                  | P1       | None              | To do  |
+| [#121](https://github.com/mchittineni/tariff-beacon/issues/121) A change of off-peak hours blocks a tariff for months                           | P1       | None              | Done   |
+| [#122](https://github.com/mchittineni/tariff-beacon/issues/122) History keeps a wrong price after a supplier corrects it                        | P1       | None              | Done   |
+| [#123](https://github.com/mchittineni/tariff-beacon/issues/123) The price-move check misses a price with an earlier start date                  | P1       | None              | Done   |
 | [#124](https://github.com/mchittineni/tariff-beacon/issues/124) Backfill leaves a gap in the history of time-of-use tariffs                     | P2       | None              | To do  |
 | [#125](https://github.com/mchittineni/tariff-beacon/issues/125) Backfill cannot complete a half-hourly day that was saved without its last hour | P2       | None              | To do  |
 | [#126](https://github.com/mchittineni/tariff-beacon/issues/126) Backfill rejects old time-of-use tariffs whose prices have ended                | P2       | None              | To do  |
 | [#127](https://github.com/mchittineni/tariff-beacon/issues/127) A successful refresh can be reported as not published                           | P2       | None              | To do  |
 | [#128](https://github.com/mchittineni/tariff-beacon/issues/128) The end-of-sale date of a tariff can be out of date                             | P2       | None              | To do  |
-| [#129](https://github.com/mchittineni/tariff-beacon/issues/129) Approving a lower product count also accepts an empty list                      | P2       | None              | To do  |
+| [#129](https://github.com/mchittineni/tariff-beacon/issues/129) Approving a lower product count also accepts an empty list                      | P2       | None              | Done   |
 | [#130](https://github.com/mchittineni/tariff-beacon/issues/130) An hourly refresh can cancel a waiting manual run                               | P3       | None              | To do  |
 | [#131](https://github.com/mchittineni/tariff-beacon/issues/131) Correct how the README describes the price-move limit                           | P3       | None              | To do  |
 
@@ -140,7 +140,7 @@ Region-first dashboard for every tracked supplier: today, tomorrow, trends and t
 | -------------------------------------------------------------------------------------------------------------------- | -------- | ---------- | ------ |
 | [#16](https://github.com/mchittineni/tariff-beacon/issues/16) Build the app shell and design system                  | P1       | #2         | Done   |
 | [#17](https://github.com/mchittineni/tariff-beacon/issues/17) Add region finder and region switcher                  | P1       | #16, #5    | Done   |
-| [#18](https://github.com/mchittineni/tariff-beacon/issues/18) Build the regional overview dashboard                  | P1       | #17, #13   | To do  |
+| [#18](https://github.com/mchittineni/tariff-beacon/issues/18) Build the regional overview dashboard                  | P1       | #17, #13   | Done   |
 | [#19](https://github.com/mchittineni/tariff-beacon/issues/19) Build the all-supplier rates table                     | P1       | #17, #13   | To do  |
 | [#20](https://github.com/mchittineni/tariff-beacon/issues/20) Add tariff detail pages                                | P2       | #19, #15   | To do  |
 | [#21](https://github.com/mchittineni/tariff-beacon/issues/21) Add half-hourly price view with cheapest windows       | P1       | #18        | To do  |
@@ -149,7 +149,7 @@ Region-first dashboard for every tracked supplier: today, tomorrow, trends and t
 | [#24](https://github.com/mchittineni/tariff-beacon/issues/24) Add a price cap page                                   | P2       | #12, #17   | To do  |
 | [#90](https://github.com/mchittineni/tariff-beacon/issues/90) Add price patterns and negative-price history          | P2       | #15, #21   | To do  |
 | [#91](https://github.com/mchittineni/tariff-beacon/issues/91) Compare rates across all 14 regions                    | P3       | #19, #24   | To do  |
-| [#118](https://github.com/mchittineni/tariff-beacon/issues/118) Prices that end in half a hundredth are rounded down | P1       | None       | To do  |
+| [#118](https://github.com/mchittineni/tariff-beacon/issues/118) Prices that end in half a hundredth are rounded down | P1       | None       | Done   |
 
 ### [v0.4 Compare and recommend](https://github.com/mchittineni/tariff-beacon/milestone/4)
 
