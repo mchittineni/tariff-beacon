@@ -9,6 +9,9 @@ updates:
     groups:
       actions:
         patterns: ["*"]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
     labels: [ci, dependencies]
     commit-message:
       prefix: ci
@@ -22,6 +25,11 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+      major:
+        update-types: [major]
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
     ignore:
       # typescript-eslint and @astrojs/check do not support TypeScript 7 yet.
       - dependency-name: typescript
